@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky-View — Thiên Đường Mây | Sổ Tay Cắm Trại & Dã Ngoại</title>
+  <meta name="description" content="Cẩm nang cắm trại, thuê lều, phòng nghỉ săn mây và tính chi phí chuyến đi theo nhóm tại Sky-View — Thiên Đường Mây.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --moss: #2D3B2D;
+      --moss-dark: #212C21;
+      --stone: #EDE9DF;
+      --stone-panel: #E4DFD2;
+      --stone-light: #F6F3EC;
+      --orange: #D94E1F;
+      --orange-deep: #B93E14;
+      --charcoal: #1B1E1B;
+      --muted: #4C524B;
+      --line: rgba(27, 30, 27, 0.18);
+      --line-strong: rgba(27, 30, 27, 0.82);
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1260px;
+      --pad-x: clamp(1rem, 3.6vw, 2.75rem);
+      --sec-y: clamp(3.5rem, 6.5vw, 5.75rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--stone);
+      color: var(--charcoal);
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.65;
+      background: var(--stone);
+      color: var(--charcoal);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* Sticky Field Guide Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--moss);
+      color: var(--stone-light);
+      border-bottom: 2px solid var(--charcoal);
+    }
+
+    .topbar-inner {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.65rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .back-demo {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.78rem;
+      background: var(--charcoal);
+      color: var(--stone-light);
+      border: 1px solid rgba(237, 233, 223, 0.28);
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-demo:hover {
+      background: var(--orange-deep);
+      border-color: var(--orange);
+    }
+
+    .site-id {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .site-id strong {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .site-id span {
+      font-size: 0.8rem;
+      color: rgba(237, 233, 223, 0.74);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+    }
+
+    .nav-list a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: rgba(237, 233, 223, 0.88);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      color: #FFFFFF;
+      border-bottom-color: var(--orange);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      background: var(--orange-deep);
+      color: #FFFFFF !important;
+      border-radius: 3px;
+      font-weight: 600 !important;
+      border-bottom: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      color: var(--stone-light);
+      border: 1px solid rgba(237, 233, 223, 0.35);
+      padding: 0.38rem 0.75rem;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      background: var(--moss-dark);
+      border-top: 1px solid rgba(237, 233, 223, 0.14);
+      padding: 0.75rem var(--pad-x) 1.25rem;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(237, 233, 223, 0.12);
+      color: var(--stone-light);
+      font-size: 0.92rem;
+    }
+
+    /* Split Field Guide Hero with Topographic SVG Contours */
+    .hero {
+      position: relative;
+      border-bottom: 2px solid var(--charcoal);
+      background-color: var(--stone);
+      overflow: hidden;
+    }
+
+    .topo-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    .hero-split {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      min-height: clamp(540px, 76vh, 740px);
+    }
+
+    .hero-left {
+      padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.25rem;
+      border-right: 1.5px solid var(--charcoal);
+      background: linear-gradient(180deg, rgba(237, 233, 223, 0.74), rgba(237, 233, 223, 0.58));
+    }
+
+    .hero-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--moss);
+      margin-bottom: 1rem;
+    }
+
+    .marker-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.5vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+      max-width: 15ch;
+    }
+
+    .hero-desc {
+      margin-top: 1.2rem;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-signal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.45rem;
+      background: var(--orange-deep);
+      color: #FFFFFF;
+      border: 1.5px solid var(--charcoal);
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-signal:hover {
+      background: var(--orange);
+    }
+
+    .btn-stone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.35rem;
+      background: var(--stone-light);
+      color: var(--charcoal);
+      border: 1.5px solid var(--charcoal);
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-stone:hover {
+      background: var(--moss);
+      color: var(--stone-light);
+    }
+
+    /* Field Guide Spec Strip */
+    .field-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1.5px solid var(--charcoal);
+      background: var(--stone-light);
+    }
+
+    .spec-cell {
+      padding: 0.9rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+    }
+
+    .spec-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .spec-val {
+      margin-top: 0.22rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--moss);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--moss);
+    }
+
+    .hero-photo-btn {
+      position: relative;
+      flex: 1;
+      border: none;
+      padding: 0;
+      background: var(--moss);
+      cursor: zoom-in;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .hero-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 34% 46%;
+    }
+
+    .hero-plate {
+      background: var(--moss);
+      color: var(--stone-light);
+      padding: 1.15rem 1.5rem;
+      border-top: 1.5px solid var(--charcoal);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-plate strong {
+      font-family: var(--font-display);
+      color: #FFFFFF;
+    }
+
+    .hero-plate-note {
+      color: rgba(237, 233, 223, 0.8);
+    }
+
+    /* Section Headers */
+    .sec {
+      padding: var(--sec-y) 0;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem 2.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--charcoal);
+    }
+
+    .sec-lead {
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.55rem;
+    }
+
+    /* Audience Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 0.95rem;
+      background: var(--stone-light);
+      color: var(--charcoal);
+      border: 1.5px solid rgba(27, 30, 27, 0.35);
+      border-radius: 3px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--charcoal);
+    }
+
+    .filter-btn.is-active {
+      background: var(--moss);
+      color: var(--stone-light);
+      border-color: var(--charcoal);
+    }
+
+    /* 4-Zone Visual Comparison Matrix */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1.5px solid var(--charcoal);
+      background: var(--stone-light);
+    }
+
+    .zone-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1.5px solid var(--charcoal);
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .zone-col:last-child {
+      border-right: none;
+    }
+
+    .zone-col.is-dimmed {
+      opacity: 0.45;
+    }
+
+    .zone-col.is-match {
+      background: #FFFFFF;
+      box-shadow: inset 0 4px 0 0 var(--orange);
+    }
+
+    .zone-top {
+      padding: 1.35rem 1.25rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .zone-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      background: var(--stone-panel);
+      color: var(--moss);
+      border: 1px solid rgba(45, 59, 45, 0.28);
+      border-radius: 2px;
+      margin-bottom: 0.7rem;
+    }
+
+    .zone-col.is-match .zone-badge {
+      background: var(--orange-deep);
+      color: #FFFFFF;
+      border-color: var(--orange-deep);
+    }
+
+    .zone-name {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--charcoal);
+    }
+
+    .zone-rate {
+      margin-top: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--orange-deep);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .zone-unit {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .zone-body {
+      padding: 1.15rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .zone-copy {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .zone-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+    }
+
+    .zone-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .zone-list li span {
+      color: var(--muted);
+    }
+
+    .zone-list li strong {
+      text-align: right;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .zone-foot {
+      padding: 1rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .zone-pick-btn {
+      width: 100%;
+      padding: 0.68rem 0.9rem;
+      background: var(--moss);
+      color: var(--stone-light);
+      border: 1.5px solid var(--charcoal);
+      border-radius: 3px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .zone-pick-btn:hover {
+      background: var(--orange-deep);
+    }
+
+    /* Compact Matrix Table */
+    .matrix-wrap {
+      margin-top: 1.75rem;
+      overflow-x: auto;
+      border: 1.5px solid var(--charcoal);
+      background: var(--stone-light);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.82rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .compare-table th:last-child,
+    .compare-table td:last-child {
+      border-right: none;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table thead th {
+      background: var(--stone-panel);
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .compare-table tbody th {
+      font-weight: 600;
+      color: var(--moss);
+      width: 24%;
+    }
+
+    /* Field Gear, Eco Ethics & Real Space Strip */
+    .eco-band {
+      background: var(--moss);
+      color: var(--stone-light);
+      border-bottom: 2px solid var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eco-band .sec-title {
+      color: var(--stone-light);
+    }
+
+    .eco-band .sec-lead {
+      color: rgba(237, 233, 223, 0.78);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .rule-box {
+      padding: 1.5rem;
+      background: var(--moss-dark);
+      border: 1px solid rgba(237, 233, 223, 0.2);
+      border-radius: 3px;
+    }
+
+    .rule-icon {
+      width: 34px;
+      height: 34px;
+      color: #F28C63;
+      margin-bottom: 0.9rem;
+    }
+
+    .rule-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.55rem;
+    }
+
+    .rule-box p {
+      font-size: 0.89rem;
+      color: rgba(237, 233, 223, 0.82);
+    }
+
+    /* Photo Log */
+    .photo-strip-head {
+      margin-top: 3rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .photo-strip-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+
+    .photo-strip-head span {
+      font-size: 0.84rem;
+      color: rgba(237, 233, 223, 0.72);
+    }
+
+    .photo-log {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .log-shot {
+      display: flex;
+      flex-direction: column;
+      background: var(--moss-dark);
+      border: 1px solid rgba(237, 233, 223, 0.2);
+      cursor: zoom-in;
+      padding: 0;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .log-shot-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .log-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .log-shot:hover img {
+      transform: scale(1.04);
+    }
+
+    .log-shot-cap {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.8rem;
+      color: rgba(237, 233, 223, 0.88);
+    }
+
+    /* Outdoor Grill & Hotpot Menu */
+    .camp-menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .camp-tab {
+      padding: 0.58rem 1rem;
+      background: var(--stone-light);
+      color: var(--charcoal);
+      border: 1.5px solid var(--charcoal);
+      border-radius: 3px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .camp-tab.is-active {
+      background: var(--orange-deep);
+      color: #FFFFFF;
+      border-color: var(--charcoal);
+    }
+
+    .camp-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1.5px solid var(--charcoal);
+      background: var(--stone-light);
+    }
+
+    .camp-dish {
+      padding: 1.15rem 1.3rem;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .camp-dish:nth-child(2n) {
+      border-right: none;
+    }
+
+    .camp-dish-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .camp-dish-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .camp-dish-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--orange-deep);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .menu-bottom-bar {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--stone-panel);
+      border: 1.5px solid var(--charcoal);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* Group Trip Cost Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .calc-card {
+      background: var(--stone-light);
+      border: 1.5px solid var(--charcoal);
+      padding: clamp(1.25rem, 3vw, 1.9rem);
+    }
+
+    .calc-block-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--moss);
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 1rem;
+    }
+
+    .calc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(27, 30, 27, 0.35);
+      border-radius: 3px;
+      font-size: 0.9rem;
+    }
+
+    .qty-list {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qty-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.78rem 0.9rem;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+
+    .qty-row.is-active {
+      border-color: var(--orange);
+      background: #FFFBF8;
+    }
+
+    .qty-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .qty-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--charcoal);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--stone-light);
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: var(--stone-panel);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .stepper button:hover {
+      background: var(--moss);
+      color: #FFFFFF;
+    }
+
+    .stepper input {
+      width: 44px;
+      height: 34px;
+      border: none;
+      border-inline: 1px solid var(--line);
+      text-align: center;
+      background: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      padding: 0.75rem 0.85rem;
+      background: var(--stone-panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .check-box input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--orange-deep);
+      flex-shrink: 0;
+    }
+
+    /* Sticky Calculation Output Sheet */
+    .receipt {
+      background: var(--moss);
+      color: var(--stone-light);
+      border: 1.5px solid var(--charcoal);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      position: sticky;
+      top: 78px;
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(237, 233, 223, 0.2);
+    }
+
+    .receipt-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #FFFFFF;
+    }
+
+    .receipt-lines {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: rgba(237, 233, 223, 0.86);
+    }
+
+    .r-line strong {
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .receipt-totals {
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1.5px solid rgba(237, 233, 223, 0.25);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .total-box {
+      padding: 0.85rem;
+      background: var(--moss-dark);
+      border: 1px solid rgba(237, 233, 223, 0.16);
+      border-radius: 3px;
+    }
+
+    .total-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(237, 233, 223, 0.74);
+    }
+
+    .total-box strong {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #FF9E75;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .zalo-out {
+      margin-top: 1.2rem;
+      padding: 0.95rem;
+      background: #172017;
+      border: 1px solid rgba(237, 233, 223, 0.16);
+      border-radius: 3px;
+      font-size: 0.81rem;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      max-height: 210px;
+      overflow-y: auto;
+      color: rgba(237, 233, 223, 0.92);
+    }
+
+    .receipt-actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .receipt-actions .btn-signal {
+      flex: 1 1 200px;
+    }
+
+    .copy-msg {
+      margin-top: 0.65rem;
+      min-height: 1.25em;
+      font-size: 0.82rem;
+      color: #FFBE9F;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(237, 233, 223, 0.76);
+      padding: 2.5rem 0;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--stone-light);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(27, 30, 27, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lb-box {
+      max-width: min(1060px, 94vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .lb-box img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 2px solid var(--stone);
+    }
+
+    .lb-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--stone-light);
+      font-size: 0.86rem;
+    }
+
+    .lb-btns {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .lb-btn {
+      padding: 0.42rem 0.82rem;
+      background: var(--moss);
+      color: var(--stone-light);
+      border: 1px solid rgba(237, 233, 223, 0.35);
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: var(--orange-deep);
+    }
+
+    @media (max-width: 1080px) {
+      .zones-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .zone-col:nth-child(2) {
+        border-right: none;
+      }
+
+      .zone-col:nth-child(1),
+      .zone-col:nth-child(2) {
+        border-bottom: 1.5px solid var(--charcoal);
+      }
+
+      .photo-log {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .hero-split > *,
+    .calc-layout > *,
+    .calc-meta-grid > *,
+    .extras-grid > *,
+    .zones-grid > *,
+    .rules-grid > *,
+    .camp-menu-grid > * {
+      min-width: 0;
+    }
+
+    .field select {
+      max-width: 100%;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 900px) {
+      .topbar nav,
+      .nav-list { display: none; }
+      .menu-btn { display: inline-flex; }
+      .site-id span { display: none; }
+
+      .hero-split,
+      .calc-layout,
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        border-right: none;
+        border-bottom: 1.5px solid var(--charcoal);
+        padding-right: var(--pad-x);
+      }
+
+      .camp-menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .camp-dish {
+        border-right: none;
+      }
+
+      .receipt {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .zones-grid,
+      .field-specs,
+      .calc-meta-grid,
+      .extras-grid,
+      .receipt-totals {
+        grid-template-columns: 1fr;
+      }
+
+      .zone-col {
+        border-right: none;
+        border-bottom: 1.5px solid var(--charcoal);
+      }
+
+      .zone-col:last-child {
+        border-bottom: none;
+      }
+
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .spec-cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .log-shot img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <a class="back-demo" href="index.html">← 10 Mẫu Demo</a>
+        <a class="site-id" href="#top">
+          <strong>Sky-View</strong>
+          <span>Thiên Đường Mây · Field Guide</span>
+        </a>
+      </div>
+      <nav aria-label="Điều hướng">
+        <ul class="nav-list">
+          <li><a href="#so-sanh">So sánh 4 khu</a></li>
+          <li><a href="#quy-tac">Đồ trại &amp; Đồi xanh</a></li>
+          <li><a href="#bep-da-ngoai">Nướng &amp; Lẩu</a></li>
+          <li><a class="nav-cta" href="#tinh-chi-phi">Tính chi phí</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav">Mục lục</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#so-sanh">So sánh 4 khu trại &amp; phòng</a>
+      <a href="#quy-tac">Mượn đồ camping &amp; Giữ đồi xanh</a>
+      <a href="#bep-da-ngoai">Thực đơn nướng &amp; lẩu dã ngoại</a>
+      <a href="#tinh-chi-phi">Công cụ tính chi phí chuyến đi</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Split Expedition Hero -->
+    <section class="hero">
+      <!-- Subtle SVG Topographic Contour Lines -->
+      <svg class="topo-bg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#2D3B2D" stroke-width="1.2">
+          <path d="M-80 140 C160 80, 290 240, 520 190 C760 135, 920 20, 1280 95"/>
+          <path d="M-80 220 C190 155, 310 315, 550 265 C790 215, 955 95, 1280 175"/>
+          <path d="M-80 305 C215 245, 355 390, 590 340 C835 288, 985 180, 1280 265"/>
+          <path d="M-80 410 C180 360, 395 480, 650 420 C880 365, 1020 290, 1280 375"/>
+          <path d="M-80 520 C165 485, 420 580, 700 505 C920 445, 1055 405, 1280 490"/>
+          <path d="M-80 640 C210 595, 460 675, 760 610 C980 560, 1110 530, 1280 605"/>
+          <ellipse cx="265" cy="230" rx="180" ry="88"/>
+          <ellipse cx="265" cy="230" rx="115" ry="52"/>
+          <ellipse cx="265" cy="230" rx="54" ry="24"/>
+          <ellipse cx="520" cy="540" rx="220" ry="95"/>
+          <ellipse cx="520" cy="540" rx="130" ry="54"/>
+        </g>
+      </svg>
+
+      <div class="hero-split">
+        <div class="hero-left">
+          <div>
+            <div class="hero-marker">
+              <span class="marker-dot" aria-hidden="true"></span>
+              <span>Cẩm nang cắm trại &amp; lưu trú của anh Công</span>
+            </div>
+            <h1 class="hero-title">Dựng trại trên triền mây, rõ từng mức giá</h1>
+            <p class="hero-desc">Từ bãi tự túc miễn phí 0đ cho dân phượt đủ đồ, bãi Nhà gỗ 100k/người, lều dựng sẵn đủ chăn nệm đến phòng kính săn mây và bếp nướng lẩu ngay tại Sky-View — Thiên Đường Mây.</p>
+            <div class="hero-actions">
+              <a class="btn-signal" href="#tinh-chi-phi">Tính chi phí nhóm ngay</a>
+              <a class="btn-stone" href="#so-sanh">So sánh 4 khu trại &amp; phòng</a>
+            </div>
+          </div>
+
+          <div class="field-specs" aria-label="Thông số nhanh Sky-View">
+            <div class="spec-cell">
+              <span class="spec-label">Bãi cắm tự túc</span>
+              <div class="spec-val">Miễn phí 0đ</div>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Thuê lều đủ đồ</span>
+              <div class="spec-val">300k – 350k</div>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Phòng &amp; Nguyên căn</span>
+              <div class="spec-val">500k – 1,5tr</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <button class="hero-photo-btn" type="button" data-lightbox-src="assets/hero-ban-cong-may.jpg" data-lightbox-caption="Ban công gỗ 6 ghế hướng thung lũng mây tại Sky-View — Thiên Đường Mây">
+            <img src="assets/hero-ban-cong-may.jpg" alt="Ban công gỗ nhìn ra thung lũng mây và đồi núi tại Sky-View — Thiên Đường Mây">
+          </button>
+          <div class="hero-plate">
+            <div>
+              <strong>Sky-View — Thiên Đường Mây</strong>
+              <span class="hero-plate-note"> · Mở đón khách cắm trại tự túc, thuê lều &amp; lưu trú phòng gỗ kính</span>
+            </div>
+            <button class="lb-btn" type="button" data-lightbox-src="assets/menu-am-thuc.jpg" data-lightbox-caption="Ảnh Menu Ẩm Thực chính thức của Sky-View — Thiên Đường Mây">Xem menu gốc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Zone Visual Comparison -->
+    <section class="sec" id="so-sanh">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">So sánh trực quan 4 khu trại &amp; phòng</h2>
+            <p class="sec-lead">Chọn nhanh nhu cầu chuyến đi để đối chiếu bãi phù hợp nhất, sau đó bấm thêm thẳng vào bảng tính chi phí bên dưới.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Lọc khu phù hợp">
+            <button class="filter-btn is-active" type="button" data-filter="all">Xem tất cả</button>
+            <button class="filter-btn" type="button" data-filter="tu-tuc">Đi phượt đủ đồ</button>
+            <button class="filter-btn" type="button" data-filter="nhom-leu">Nhóm bạn thuê lều</button>
+            <button class="filter-btn" type="button" data-filter="gia-dinh">Gia đình ở phòng</button>
+          </div>
+        </div>
+
+        <div class="zones-grid" id="zonesGrid">
+          <!-- Zone 1 -->
+          <article class="zone-col" data-tags="tu-tuc">
+            <div class="zone-top">
+              <span class="zone-badge">Khu A · Tự túc</span>
+              <h3 class="zone-name">Khu Cắm Tự Túc</h3>
+              <div class="zone-rate">Miễn phí 0đ <span class="zone-unit">dành cho khách mang đủ đồ riêng</span></div>
+            </div>
+            <div class="zone-body">
+              <p class="zone-copy">Không gian thoáng cho anh em cắm trại chuyên nghiệp tự dựng lều, tự lo dụng cụ và giữ bãi sạch như lúc mới đến.</p>
+              <ul class="zone-list">
+                <li><span>WC khu pha chế</span><strong>Miễn phí</strong></li>
+                <li><span>Dịch vụ tắm rửa</span><strong>Phụ thu 50.000đ/người</strong></li>
+                <li><span>Quy tắc bãi</span><strong>Chơi xong dọn sạch rác</strong></li>
+              </ul>
+            </div>
+            <div class="zone-foot">
+              <button class="zone-pick-btn" type="button" data-quick-add="tu_tuc">Đưa vào bảng tính</button>
+            </div>
+          </article>
+
+          <!-- Zone 2 -->
+          <article class="zone-col" data-tags="tu-tuc nhom-leu">
+            <div class="zone-top">
+              <span class="zone-badge">Khu B · Tiện nghi bãi</span>
+              <h3 class="zone-name">Bãi Nhà Gỗ &amp; Khu Pha Chế</h3>
+              <div class="zone-rate">100.000đ <span class="zone-unit">mỗi người / đêm</span></div>
+            </div>
+            <div class="zone-body">
+              <p class="zone-copy">Hạ trại ngay gần khu nhà gỗ và quầy pha chế, thuận tiện sinh hoạt chung cho nhóm mang lều riêng nhưng cần nhà tắm sạch.</p>
+              <ul class="zone-list">
+                <li><span>Nhà tắm &amp; WC chung</span><strong>Đã bao gồm</strong></li>
+                <li><span>Vị trí</span><strong>Gần nhà gỗ &amp; pha chế</strong></li>
+                <li><span>Mượn đồ camping</span><strong>Hỗ trợ / phụ thu linh hoạt</strong></li>
+              </ul>
+            </div>
+            <div class="zone-foot">
+              <button class="zone-pick-btn" type="button" data-quick-add="bai_nha_go">Đưa vào bảng tính</button>
+            </div>
+          </article>
+
+          <!-- Zone 3 -->
+          <article class="zone-col" data-tags="nhom-leu">
+            <div class="zone-top">
+              <span class="zone-badge">Khu C · Lều dựng sẵn</span>
+              <h3 class="zone-name">Thuê Lều Đủ Đồ</h3>
+              <div class="zone-rate">300k – 350k <span class="zone-unit">mỗi lều / đêm</span></div>
+            </div>
+            <div class="zone-body">
+              <p class="zone-copy">Đi nhẹ không cần mang vác lều trại cồng kềnh. Sky-View chuẩn bị sẵn lều cùng đầy đủ chăn, nệm, gối ấm áp cho đêm lạnh.</p>
+              <ul class="zone-list">
+                <li><span>Lều nhỏ (2 người)</span><strong>300.000đ / lều</strong></li>
+                <li><span>Lều lớn (3 người)</span><strong>350.000đ / lều</strong></li>
+                <li><span>Trang bị sẵn</span><strong>Đủ chăn, nệm, gối</strong></li>
+              </ul>
+            </div>
+            <div class="zone-foot">
+              <button class="zone-pick-btn" type="button" data-quick-add="leu_lon">Đưa vào bảng tính</button>
+            </div>
+          </article>
+
+          <!-- Zone 4 -->
+          <article class="zone-col" data-tags="gia-dinh">
+            <div class="zone-top">
+              <span class="zone-badge">Khu D · Nhà gỗ &amp; Kính</span>
+              <h3 class="zone-name">Phòng Nghỉ &amp; Nguyên Căn</h3>
+              <div class="zone-rate">500k – 1,5tr <span class="zone-unit">tùy hạng phòng / đêm</span></div>
+            </div>
+            <div class="zone-body">
+              <p class="zone-copy">Ngủ ấm trong phòng kính săn mây cho gia đình có trẻ nhỏ hoặc nhóm muốn nghỉ dưỡng trọn vẹn.</p>
+              <ul class="zone-list">
+                <li><span>Phòng WC ngoài</span><strong>500.000đ / phòng</strong></li>
+                <li><span>Phòng WC trong (4–6 người)</span><strong>800.000đ (kèm sáng &amp; cà phê)</strong></li>
+                <li><span>Nguyên căn WC trong</span><strong>1.500.000đ (kèm sáng &amp; cà phê)</strong></li>
+              </ul>
+            </div>
+            <div class="zone-foot">
+              <button class="zone-pick-btn" type="button" data-quick-add="phong_wc_trong">Đưa vào bảng tính</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Detailed Quick-Scan Matrix -->
+        <div class="matrix-wrap">
+          <table class="compare-table" aria-label="Bảng đối chiếu tiện nghi 4 khu Sky-View">
+            <thead>
+              <tr>
+                <th>Hạng mục đối chiếu</th>
+                <th>Tự túc (0đ)</th>
+                <th>Bãi Nhà Gỗ (100k/người)</th>
+                <th>Thuê Lều (300k–350k)</th>
+                <th>Phòng &amp; Nguyên căn (500k–1,5tr)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Đồ cắm trại &amp; giường</th>
+                <td>Khách tự mang đủ lều, tấm cách nhiệt, chăn</td>
+                <td>Khách tự mang lều hoặc mượn đồ linh hoạt</td>
+                <td>Lều dựng sẵn kèm đủ chăn, nệm, gối</td>
+                <td>Giường nệm phòng kín cửa kính view núi mây</td>
+              </tr>
+              <tr>
+                <th>WC &amp; Nhà tắm</th>
+                <td>WC khu pha chế miễn phí; tắm +50.000đ/người</td>
+                <td>Có nhà tắm &amp; WC chung</td>
+                <td>Sử dụng nhà tắm &amp; WC chung</td>
+                <td>WC ngoài (500k) hoặc WC khép kín (800k &amp; 1,5tr)</td>
+              </tr>
+              <tr>
+                <th>Ăn sáng &amp; Cà phê</th>
+                <td>Tự túc hoặc gọi tại khu pha chế</td>
+                <td>Gọi thêm theo nhu cầu</td>
+                <td>Gọi thêm theo nhu cầu</td>
+                <td>Bao ăn sáng &amp; cà phê cho phòng WC trong &amp; nguyên căn</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Camping Gear, Eco Rules & Photo Field Log -->
+    <section class="sec eco-band" id="quy-tac">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Hướng dẫn mượn đồ &amp; Giữ đồi mây xanh</h2>
+            <p class="sec-lead">Sky-View mở rộng bãi cắm tự túc miễn phí nhờ sự chung tay văn minh của mỗi nhóm khách. Anh Công luôn sẵn sàng hỗ trợ để chuyến đi nhẹ nhàng nhất.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-box">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3L3 20h18L12 3z"/>
+              <path d="M12 11v9"/>
+            </svg>
+            <h3>Mượn đồ camping linh hoạt</h3>
+            <p>Thiếu bàn ghế gấp, đèn trại hay dụng cụ nấu nướng? Anh Công hỗ trợ cho mượn hoặc phụ thu linh hoạt tùy quy mô nhóm — chỉ cần báo trước khi lên đồi.</p>
+          </article>
+
+          <article class="rule-box">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 19h16"/>
+              <path d="M7 15c0-4 2.5-8 5-10 2.5 2 5 6 5 10"/>
+              <path d="M12 15v4"/>
+            </svg>
+            <h3>Chơi xong dọn sạch rác</h3>
+            <p>Với khu tự túc 0đ và mọi điểm hạ trại, vui lòng thu gom toàn bộ túi nilon, vỏ lon, thức ăn thừa vào điểm tập kết để giữ sườn đồi sạch đẹp cho đoàn sau.</p>
+          </article>
+
+          <article class="rule-box">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 15a4 4 0 0 1 4-4h1a5 5 0 0 1 9.7-1.2A3.5 3.5 0 0 1 18.5 16H7a4 4 0 0 1-4-1z"/>
+              <path d="M8 20h8"/>
+            </svg>
+            <h3>Combo ăn uống &amp; sinh hoạt rõ ràng</h3>
+            <p>WC dưới khu pha chế luôn miễn phí. Tắm rửa cho khách bãi tự túc phụ thu 50.000đ/người. Có nhận đặt combo nướng/lẩu theo đúng số người đi.</p>
+          </article>
+        </div>
+
+        <div class="photo-strip-head">
+          <h3>Ảnh thực địa nhà gỗ, bếp chung và phòng nghỉ</h3>
+          <span>Bấm vào ảnh để phóng to kiểm tra không gian thực tế</span>
+        </div>
+
+        <div class="photo-log">
+          <button class="log-shot" type="button" data-lightbox-src="assets/phong-khach-san-may.jpg" data-lightbox-caption="Phòng khách 3 mặt kính đón mây sương dày buổi sáng">
+            <div class="log-shot-img"><img src="assets/phong-khach-san-may.jpg" alt="Phòng khách 3 mặt kính săn mây"></div>
+            <span class="log-shot-cap">Phòng khách kính 3 mặt săn mây</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/noi-that-phong-go.jpg" data-lightbox-caption="Phòng ốp gỗ cửa kính nhìn ra thung lũng mây">
+            <div class="log-shot-img"><img src="assets/noi-that-phong-go.jpg" alt="Phòng ốp gỗ cửa kính"></div>
+            <span class="log-shot-cap">Phòng ốp gỗ WC trong</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/bep-mo-ra-ban-cong.jpg" data-lightbox-caption="Khu bếp riêng mở thẳng ra ban công săn mây">
+            <div class="log-shot-img"><img src="assets/bep-mo-ra-ban-cong.jpg" alt="Bếp mở ra ban công săn mây"></div>
+            <span class="log-shot-cap">Bếp riêng mở ra ban công</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/hanh-lang-bep-go.jpg" data-lightbox-caption="Hành lang ốp gỗ đèn lồng vàng & bếp">
+            <div class="log-shot-img"><img src="assets/hanh-lang-bep-go.jpg" alt="Hành lang ốp gỗ và bếp"></div>
+            <span class="log-shot-cap">Hành lang gỗ đèn lồng &amp; bếp</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/phong-go-cua-kinh.jpg" data-lightbox-caption="Phòng ngủ ốp gỗ ấm cúng">
+            <div class="log-shot-img"><img src="assets/phong-go-cua-kinh.jpg" alt="Phòng ngủ ốp gỗ ấm cúng"></div>
+            <span class="log-shot-cap">Phòng ngủ gỗ ấm buổi tối</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/phong-trang-cua-kinh.jpg" data-lightbox-caption="Phòng tông trắng cửa kính view núi">
+            <div class="log-shot-img"><img src="assets/phong-trang-cua-kinh.jpg" alt="Phòng tông trắng cửa kính"></div>
+            <span class="log-shot-cap">Phòng trắng cửa kính view núi</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/phong-trang-giuong.jpg" data-lightbox-caption="Giường đôi & tủ treo gọn gàng phòng trắng">
+            <div class="log-shot-img"><img src="assets/phong-trang-giuong.jpg" alt="Giường đôi phòng trắng"></div>
+            <span class="log-shot-cap">Giường đôi &amp; giá treo gỗ</span>
+          </button>
+
+          <button class="log-shot" type="button" data-lightbox-src="assets/phong-trang-ban-trang-diem.jpg" data-lightbox-caption="Bàn trang điểm gương tròn view đồi">
+            <div class="log-shot-img"><img src="assets/phong-trang-ban-trang-diem.jpg" alt="Bàn trang điểm gương tròn"></div>
+            <span class="log-shot-cap">Góc gương tròn bên cửa kính</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outdoor Grill & Hotpot Menu -->
+    <section class="sec" id="bep-da-ngoai">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Thực đơn nướng &amp; lẩu dã ngoại</h2>
+            <p class="sec-lead">Lên đồi tối se lạnh, gọi ngay mẹt nướng than hồng hoặc nồi lẩu nóng hổi. Có nhận sắp xếp combo theo đúng số người của đoàn.</p>
+          </div>
+          <button class="btn-stone" type="button" data-lightbox-src="assets/menu-am-thuc.jpg" data-lightbox-caption="Ảnh Menu Ẩm Thực chính thức của Sky-View — Thiên Đường Mây">Xem ảnh thực đơn gốc</button>
+        </div>
+
+        <div class="camp-menu-tabs" role="tablist" aria-label="Nhóm món Sky-View">
+          <button class="camp-tab is-active" type="button" role="tab" aria-selected="true" data-cat="mon_nuong">Món nướng</button>
+          <button class="camp-tab" type="button" role="tab" aria-selected="false" data-cat="nhung_lau">Nhúng – Lẩu</button>
+          <button class="camp-tab" type="button" role="tab" aria-selected="false" data-cat="khai_vi">Khai vị</button>
+          <button class="camp-tab" type="button" role="tab" aria-selected="false" data-cat="xao_chien">Xào – Chiên</button>
+          <button class="camp-tab" type="button" role="tab" aria-selected="false" data-cat="mon_no">Món no</button>
+          <button class="camp-tab" type="button" role="tab" aria-selected="false" data-cat="dac_san">Đặc sản đặt trước</button>
+        </div>
+
+        <div class="camp-menu-grid" id="campMenuGrid" role="tabpanel" aria-live="polite"></div>
+
+        <div class="menu-bottom-bar">
+          <span>Muốn xem đầy đủ các món đặc sản đặt trước theo thời giá (Gà H'mông, Gà tre, Gà ta &amp; đặc sản địa phương)?</span>
+          <button class="btn-signal" type="button" data-lightbox-src="assets/menu-am-thuc.jpg" data-lightbox-caption="Ảnh Menu Ẩm Thực chính thức của Sky-View — Thiên Đường Mây">Mở ảnh Menu gốc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Group Trip Cost Calculator -->
+    <section class="sec" id="tinh-chi-phi">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Tính chi phí chuyến đi cho cả nhóm</h2>
+            <p class="sec-lead">Cộng dồn nhiều hạng mục cùng lúc (lều + bãi trại + phòng nghỉ + phụ thu tắm rửa nếu tự túc) để biết ngay tổng tiền và chi phí chia đều mỗi người.</p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-card">
+            <h3 class="calc-block-title">Thông tin đoàn &amp; lịch trình</h3>
+            <div class="calc-meta-grid">
+              <div class="field">
+                <label for="groupSize">Tổng số người đi</label>
+                <input id="groupSize" type="number" min="1" max="60" value="6">
+              </div>
+              <div class="field">
+                <label for="tripNights">Số đêm</label>
+                <input id="tripNights" type="number" min="1" max="14" value="1">
+              </div>
+              <div class="field">
+                <label for="tripDate">Ngày lên đồi</label>
+                <input id="tripDate" type="date">
+              </div>
+            </div>
+
+            <h3 class="calc-block-title">Chọn số lượng bãi trại, lều &amp; phòng (có thể ghép nhiều loại)</h3>
+            <div class="qty-list" id="qtyList">
+              <div class="qty-row" data-key="tu_tuc">
+                <div>
+                  <div class="qty-name">Khu cắm tự túc (khách đủ đồ riêng)</div>
+                  <span class="qty-sub">Miễn phí 0đ · WC khu pha chế miễn phí · Dọn sạch rác</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm người tự túc">−</button>
+                  <input type="number" min="0" max="50" value="0" data-qty-input="tu_tuc" aria-label="Số người cắm tự túc">
+                  <button type="button" data-step="1" aria-label="Tăng người tự túc">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="tam_tu_tuc">
+                <div>
+                  <div class="qty-name">Phụ thu tắm rửa (cho khách khu tự túc)</div>
+                  <span class="qty-sub">50.000đ / người / đêm</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm lượt tắm">−</button>
+                  <input type="number" min="0" max="50" value="0" data-qty-input="tam_tu_tuc" aria-label="Số người tắm khu tự túc">
+                  <button type="button" data-step="1" aria-label="Tăng lượt tắm">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="bai_nha_go">
+                <div>
+                  <div class="qty-name">Bãi Nhà gỗ &amp; Khu pha chế</div>
+                  <span class="qty-sub">100.000đ / người / đêm · Có nhà tắm &amp; WC chung</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm người bãi nhà gỗ">−</button>
+                  <input type="number" min="0" max="50" value="0" data-qty-input="bai_nha_go" aria-label="Số người bãi nhà gỗ">
+                  <button type="button" data-step="1" aria-label="Tăng người bãi nhà gỗ">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="leu_nho">
+                <div>
+                  <div class="qty-name">Thuê lều nhỏ (2 người)</div>
+                  <span class="qty-sub">300.000đ / lều / đêm · Đủ chăn, nệm, gối</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm lều nhỏ">−</button>
+                  <input type="number" min="0" max="20" value="0" data-qty-input="leu_nho" aria-label="Số lều nhỏ">
+                  <button type="button" data-step="1" aria-label="Tăng lều nhỏ">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row is-active" data-key="leu_lon">
+                <div>
+                  <div class="qty-name">Thuê lều lớn (3 người)</div>
+                  <span class="qty-sub">350.000đ / lều / đêm · Đủ chăn, nệm, gối</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm lều lớn">−</button>
+                  <input type="number" min="0" max="20" value="2" data-qty-input="leu_lon" aria-label="Số lều lớn">
+                  <button type="button" data-step="1" aria-label="Tăng lều lớn">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="phong_wc_ngoai">
+                <div>
+                  <div class="qty-name">Phòng WC ngoài</div>
+                  <span class="qty-sub">500.000đ / phòng / đêm</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm phòng WC ngoài">−</button>
+                  <input type="number" min="0" max="10" value="0" data-qty-input="phong_wc_ngoai" aria-label="Số phòng WC ngoài">
+                  <button type="button" data-step="1" aria-label="Tăng phòng WC ngoài">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="phong_wc_trong">
+                <div>
+                  <div class="qty-name">Phòng WC trong (4–6 người)</div>
+                  <span class="qty-sub">800.000đ / phòng / đêm · Bao ăn sáng &amp; cà phê</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm phòng WC trong">−</button>
+                  <input type="number" min="0" max="10" value="0" data-qty-input="phong_wc_trong" aria-label="Số phòng WC trong">
+                  <button type="button" data-step="1" aria-label="Tăng phòng WC trong">+</button>
+                </div>
+              </div>
+
+              <div class="qty-row" data-key="nguyen_can">
+                <div>
+                  <div class="qty-name">Nguyên căn (WC trong)</div>
+                  <span class="qty-sub">1.500.000đ / đêm · Bao ăn sáng &amp; cà phê</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm nguyên căn">−</button>
+                  <input type="number" min="0" max="5" value="0" data-qty-input="nguyen_can" aria-label="Số nguyên căn">
+                  <button type="button" data-step="1" aria-label="Tăng nguyên căn">+</button>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="calc-block-title">Ăn uống, đồ trại &amp; liên hệ</h3>
+            <div class="extras-grid">
+              <div class="field">
+                <label for="mealPlan">Dự kiến ăn uống tại Sky-View</label>
+                <select id="mealPlan">
+                  <option value="0|Đặt combo nướng & lẩu theo số người (nhờ anh Công báo giá)">Combo nướng/lẩu theo nhóm (báo giá linh hoạt)</option>
+                  <option value="700000|Gợi ý 1 set nướng (~350k) + 1 nồi lẩu (~350k)">Ước tính nhanh: 1 món nướng + 1 lẩu (~700k)</option>
+                  <option value="1100000|Gợi ý tiệc nướng 2 món + rau khoai + 1 nồi lẩu (~1.100k)">Ước tính nhanh: Tiệc nướng &amp; lẩu nhóm (~1,1tr)</option>
+                  <option value="0|Tự chuẩn bị đồ ăn">Nhóm tự chuẩn bị đồ ăn</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="leaderName">Tên trưởng nhóm &amp; SĐT</label>
+                <input id="leaderName" type="text" placeholder="Ví dụ: Nam — 09xx xxx xxx">
+              </div>
+              <label class="check-box" style="grid-column: 1 / -1;">
+                <input id="needGear" type="checkbox">
+                <span>Nhóm cần hỏi mượn thêm đồ camping (hỗ trợ hoặc phụ thu linh hoạt theo nhóm)</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="receipt" aria-live="polite">
+            <div class="receipt-head">
+              <h3>Phiếu dự toán chuyến đi</h3>
+              <span id="nightSummary">1 đêm · 6 người</span>
+            </div>
+
+            <div class="receipt-lines" id="receiptLines"></div>
+
+            <div class="receipt-totals">
+              <div class="total-box">
+                <span>Tổng dự toán</span>
+                <strong id="grandTotal">700.000đ</strong>
+              </div>
+              <div class="total-box">
+                <span>Bình quân / người</span>
+                <strong id="perPerson">117.000đ</strong>
+              </div>
+            </div>
+
+            <div class="zalo-out" id="zaloMsg"></div>
+
+            <div class="receipt-actions">
+              <button class="btn-signal" id="copyBtn" type="button">Sao chép tin nhắn gửi Zalo</button>
+              <button class="btn-stone" id="clearBtn" type="button">Xóa chọn</button>
+            </div>
+            <div class="copy-msg" id="copyMsg" role="status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Sky-View — Thiên Đường Mây</strong>
+        <p>Sổ tay cắm trại, thuê lều, phòng gỗ kính săn mây và bếp dã ngoại — Chủ trại: anh Công.</p>
+      </div>
+      <a class="back-demo" href="index.html">← 10 Mẫu Demo</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-meta">
+        <span id="lbCap"></span>
+        <div class="lb-btns">
+          <button class="lb-btn" id="lbPrev" type="button">Trước</button>
+          <button class="lb-btn" id="lbNext" type="button">Sau</button>
+          <button class="lb-btn" id="lbClose" type="button">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Mobile menu
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileNav = document.getElementById('mobileNav');
+      menuBtn.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileNav.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 4-Zone Audience Filter
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var zoneCols = document.querySelectorAll('.zone-col');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+
+          zoneCols.forEach(function (col) {
+            if (target === 'all') {
+              col.classList.remove('is-dimmed', 'is-match');
+            } else {
+              var tags = (col.getAttribute('data-tags') || '').split(' ');
+              if (tags.indexOf(target) !== -1) {
+                col.classList.add('is-match');
+                col.classList.remove('is-dimmed');
+              } else {
+                col.classList.remove('is-match');
+                col.classList.add('is-dimmed');
+              }
+            }
+          });
+        });
+      });
+
+      // Camp Menu Data
+      var MENU = {
+        mon_nuong: [
+          { name: 'Ba chỉ heo nướng', price: '250.000đ – 350.000đ', sub: 'Ướp đậm đà, nướng than hồng ngoài trời' },
+          { name: 'Nầm nướng', price: '250.000đ – 350.000đ', sub: 'Giòn thơm, cực hợp không khí lửa trại' },
+          { name: 'Tôm nướng', price: '300.000đ – 400.000đ', sub: 'Tôm tươi nướng nóng tại bãi' },
+          { name: 'Bò nướng tảng', price: '300.000đ – 400.000đ', sub: 'Mềm mọng, cắt tảng cho nhóm chia nhau' },
+          { name: 'Rau, khoai, bắp, tráng miệng', price: '350.000đ', sub: 'Đủ rau ăn kèm, khoai bắp nướng & tráng miệng' }
+        ],
+        nhung_lau: [
+          { name: 'Bò nhúng mẻ', price: '300.000đ – 400.000đ', sub: 'Chua dịu ấm bụng cho đêm gió núi' },
+          { name: 'Bò nhúng giấm', price: '300.000đ – 400.000đ', sub: 'Thanh ngọt, dễ ăn cho cả đoàn' },
+          { name: 'Lẩu ổ qua thác lác', price: '350.000đ – 450.000đ', sub: 'Nước lẩu trong ngọt, cá thác lác dai' },
+          { name: 'Lẩu cá bớp măng chua', price: '350.000đ – 450.000đ', sub: 'Nóng hổi, đậm vị măng chua' },
+          { name: 'Lẩu hải sản', price: '350.000đ – 450.000đ', sub: 'Nồi lớn đầy đặn cho nhóm cắm trại' },
+          { name: 'Lẩu bao tử hầm tiêu', price: '350.000đ – 450.000đ', sub: 'Cay ấm hương tiêu xanh xua lạnh đêm' }
+        ],
+        khai_vi: [
+          { name: 'Ổ qua chà bông', price: '180.000đ', sub: 'Món lai rai mát giòn đầu bữa' },
+          { name: 'Gỏi tôm thịt ngó sen', price: '250.000đ', sub: 'Chua ngọt cân bằng cùng món nướng' },
+          { name: 'Gỏi xoài cá kim', price: '250.000đ', sub: 'Bắt vị cho bàn nhóm bạn' },
+          { name: 'Củ hủ dừa trộn', price: '250.000đ', sub: 'Giòn ngọt thanh mát' }
+        ],
+        xao_chien: [
+          { name: 'Bao tử xào dưa chua', price: '150.000đ', sub: 'Giòn thơm, đưa cơm buổi tối' },
+          { name: 'Rau bép xào tỏi', price: '150.000đ', sub: 'Rau rừng xào lửa lớn giữ vị ngọt' },
+          { name: 'Bí nụ xào tỏi', price: '150.000đ', sub: 'Xanh giòn nóng hổi' },
+          { name: 'Cá thác lác chiên', price: '180.000đ', sub: 'Chiên vàng giòn ăn nóng' }
+        ],
+        mon_no: [
+          { name: 'Cơm chiên Hải sản / Dưa bò / Cá mặn', price: '180.000đ', sub: 'Chắc bụng sau chặng đường lên đồi' },
+          { name: 'Mì xào Bò / Ốc móng tay / Hải sản', price: '180.000đ', sub: 'Phần lớn chia dễ cho 3–4 người' }
+        ],
+        dac_san: [
+          { name: 'Bồ câu xúc bánh đa', price: '250.000đ', sub: 'Đặt trước để bếp chuẩn bị nóng giòn' },
+          { name: 'Cháo bồ câu', price: '350.000đ – 400.000đ', sub: 'Ấm bụng cho đoàn có trẻ nhỏ hoặc ăn khuya' },
+          { name: "Gà H'mông / Gà tre / Gà ta & đặc sản địa phương", price: 'Theo thời giá', sub: 'Đặt trước với anh Công — xem chi tiết trên ảnh Menu gốc' }
+        ]
+      };
+
+      var campMenuGrid = document.getElementById('campMenuGrid');
+      var campTabs = document.querySelectorAll('.camp-tab');
+
+      function renderCampMenu(cat) {
+        var list = MENU[cat] || [];
+        campMenuGrid.innerHTML = list.map(function (d) {
+          return '<div class="camp-dish">' +
+            '<div><div class="camp-dish-name">' + d.name + '</div>' +
+            '<span class="camp-dish-sub">' + d.sub + '</span></div>' +
+            '<div class="camp-dish-price">' + d.price + '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      campTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          campTabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          renderCampMenu(tab.getAttribute('data-cat'));
+        });
+      });
+      renderCampMenu('mon_nuong');
+
+      // Group Cost Calculator
+      var ITEMS = {
+        tu_tuc: { name: 'Khu cắm tự túc', unit: 'người', rate: 0 },
+        tam_tu_tuc: { name: 'Phụ thu tắm rửa (tự túc)', unit: 'người', rate: 50000 },
+        bai_nha_go: { name: 'Bãi Nhà gỗ & Khu pha chế', unit: 'người', rate: 100000 },
+        leu_nho: { name: 'Lều nhỏ 2 người', unit: 'lều', rate: 300000 },
+        leu_lon: { name: 'Lều lớn 3 người', unit: 'lều', rate: 350000 },
+        phong_wc_ngoai: { name: 'Phòng WC ngoài', unit: 'phòng', rate: 500000 },
+        phong_wc_trong: { name: 'Phòng WC trong (4–6 người)', unit: 'phòng', rate: 800000 },
+        nguyen_can: { name: 'Nguyên căn WC trong', unit: 'nguyên căn', rate: 1500000 }
+      };
+
+      var groupSizeEl = document.getElementById('groupSize');
+      var tripNightsEl = document.getElementById('tripNights');
+      var tripDateEl = document.getElementById('tripDate');
+      var mealPlanEl = document.getElementById('mealPlan');
+      var leaderNameEl = document.getElementById('leaderName');
+      var needGearEl = document.getElementById('needGear');
+      var receiptLinesEl = document.getElementById('receiptLines');
+      var nightSummaryEl = document.getElementById('nightSummary');
+      var grandTotalEl = document.getElementById('grandTotal');
+      var perPersonEl = document.getElementById('perPerson');
+      var zaloMsgEl = document.getElementById('zaloMsg');
+      var copyMsgEl = document.getElementById('copyMsg');
+
+      var defaultDate = new Date();
+      defaultDate.setDate(defaultDate.getDate() + 2);
+      tripDateEl.value = defaultDate.toISOString().split('T')[0];
+
+      function fmtVND(n) {
+        return Math.round(n).toLocaleString('vi-VN') + 'đ';
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return 'Chưa chốt ngày';
+        var a = iso.split('-');
+        return a.length === 3 ? (a[2] + '/' + a[1] + '/' + a[0]) : iso;
+      }
+
+      function recalc() {
+        var people = Math.max(1, parseInt(groupSizeEl.value, 10) || 1);
+        var nights = Math.max(1, parseInt(tripNightsEl.value, 10) || 1);
+        nightSummaryEl.textContent = nights + ' đêm · ' + people + ' người';
+
+        var lines = [];
+        var msgItems = [];
+        var stayTotal = 0;
+
+        Object.keys(ITEMS).forEach(function (key) {
+          var input = document.querySelector('[data-qty-input="' + key + '"]');
+          var row = document.querySelector('.qty-row[data-key="' + key + '"]');
+          var qty = Math.max(0, parseInt(input.value, 10) || 0);
+          row.classList.toggle('is-active', qty > 0);
+
+          if (qty > 0) {
+            var meta = ITEMS[key];
+            var sub = qty * meta.rate * nights;
+            stayTotal += sub;
+            var label = meta.name + ' (' + qty + ' ' + meta.unit + ' × ' + nights + ' đêm)';
+            var valText = meta.rate === 0 ? 'Miễn phí 0đ' : fmtVND(sub);
+            lines.push({ k: label, v: valText });
+            msgItems.push('  • ' + label + ': ' + valText);
+          }
+        });
+
+        var mealParts = mealPlanEl.value.split('|');
+        var mealCost = parseInt(mealParts[0], 10) || 0;
+        var mealDesc = mealParts[1] || '';
+
+        if (mealCost > 0) {
+          lines.push({ k: 'Dự trù ăn uống tham khảo', v: fmtVND(mealCost) });
+        }
+
+        if (lines.length === 0) {
+          receiptLinesEl.innerHTML = '<div class="r-line"><span>Chưa chọn khu trại hoặc phòng. Hãy nhấn + ở bên trái.</span><strong>0đ</strong></div>';
+        } else {
+          receiptLinesEl.innerHTML = lines.map(function (l) {
+            return '<div class="r-line"><span>' + l.k + '</span><strong>' + l.v + '</strong></div>';
+          }).join('');
+        }
+
+        var grand = stayTotal + mealCost;
+        var each = grand / people;
+        grandTotalEl.textContent = grand === 0 && lines.length > 0 ? 'Miễn phí 0đ' : fmtVND(grand);
+        perPersonEl.textContent = grand === 0 ? '0đ' : fmtVND(each);
+
+        var msg = [
+          'Chào anh Công — Sky-View (Thiên Đường Mây),',
+          'Nhóm mình dự định lên trại với kế hoạch sau:',
+          '- Ngày đến: ' + fmtDate(tripDateEl.value) + ' (' + nights + ' đêm · ' + people + ' người)',
+          '- Hạng mục dự kiến:'
+        ];
+        if (msgItems.length > 0) {
+          msg = msg.concat(msgItems);
+        } else {
+          msg.push('  • Chưa chọn cụ thể, nhờ anh Công tư vấn bãi/phòng phù hợp');
+        }
+        msg.push('- Ăn uống: ' + mealDesc);
+        if (needGearEl.checked) {
+          msg.push('- Mượn đồ camping: Có nhu cầu mượn thêm đồ, nhờ anh tư vấn phụ thu/hỗ trợ');
+        }
+        msg.push('- Dự toán tạm tính: ' + (grand === 0 && msgItems.length > 0 ? 'Miễn phí 0đ' : fmtVND(grand)) + ' (~' + fmtVND(each) + '/người)');
+        if (leaderNameEl.value.trim()) {
+          msg.push('- Liên hệ trưởng nhóm: ' + leaderNameEl.value.trim());
+        }
+        msg.push('Nhờ anh Công xác nhận lịch trống giúp nhóm mình nhé!');
+
+        zaloMsgEl.textContent = msg.join('\n');
+      }
+
+      // Stepper controls
+      document.querySelectorAll('.qty-row').forEach(function (row) {
+        var input = row.querySelector('input');
+        row.querySelectorAll('[data-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var delta = parseInt(btn.getAttribute('data-step'), 10);
+            var cur = parseInt(input.value, 10) || 0;
+            var next = Math.max(0, Math.min(parseInt(input.max, 10) || 50, cur + delta));
+            input.value = next;
+            recalc();
+          });
+        });
+        input.addEventListener('input', recalc);
+      });
+
+      [groupSizeEl, tripNightsEl, tripDateEl, mealPlanEl, leaderNameEl, needGearEl].forEach(function (el) {
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+
+      // Quick-add buttons from 4-Zone comparison
+      document.querySelectorAll('[data-quick-add]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-quick-add');
+          var targetInput = document.querySelector('[data-qty-input="' + key + '"]');
+          if (targetInput) {
+            var cur = parseInt(targetInput.value, 10) || 0;
+            targetInput.value = cur === 0 ? (key === 'tu_tuc' || key === 'bai_nha_go' ? Math.max(2, parseInt(groupSizeEl.value, 10) || 2) : 1) : cur + 1;
+            recalc();
+          }
+          document.getElementById('tinh-chi-phi').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', function () {
+        document.querySelectorAll('[data-qty-input]').forEach(function (inp) { inp.value = 0; });
+        needGearEl.checked = false;
+        leaderNameEl.value = '';
+        mealPlanEl.selectedIndex = 0;
+        copyMsgEl.textContent = '';
+        recalc();
+      });
+
+      // Clipboard Copy with file:// fallback
+      function copyText(text, cb) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { fallback(text, cb); });
+        } else {
+          fallback(text, cb);
+        }
+      }
+      function fallback(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        cb(ok);
+      }
+
+      var copyBtn = document.getElementById('copyBtn');
+      copyBtn.addEventListener('click', function () {
+        copyText(zaloMsgEl.textContent, function (ok) {
+          if (ok) {
+            copyBtn.textContent = 'Đã sao chép';
+            copyMsgEl.textContent = 'Đã chép phiếu dự toán — dán trực tiếp vào Zalo gửi anh Công.';
+            setTimeout(function () { copyBtn.textContent = 'Sao chép tin nhắn gửi Zalo'; }, 2400);
+          } else {
+            copyMsgEl.textContent = 'Không thể tự sao chép; hãy chọn trực tiếp văn bản trong khung phía trên.';
+          }
+        });
+      });
+
+      recalc();
+
+      // Lightbox
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      var lbPrev = document.getElementById('lbPrev');
+      var lbNext = document.getElementById('lbNext');
+      var lbClose = document.getElementById('lbClose');
+
+      var items = [];
+      var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-src]'));
+      triggers.forEach(function (el) {
+        var src = el.getAttribute('data-lightbox-src');
+        var cap = el.getAttribute('data-lightbox-caption') || '';
+        if (!items.some(function (i) { return i.src === src; })) {
+          items.push({ src: src, cap: cap });
+        }
+      });
+
+      var curIdx = 0;
+      function openLb(idx) {
+        curIdx = (idx + items.length) % items.length;
+        lbImg.src = items[curIdx].src;
+        lbImg.alt = items[curIdx].cap;
+        lbCap.textContent = items[curIdx].cap + ' (' + (curIdx + 1) + '/' + items.length + ')';
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+      function closeLb() {
+        lb.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      triggers.forEach(function (el) {
+        el.addEventListener('click', function () {
+          var src = el.getAttribute('data-lightbox-src');
+          var idx = items.findIndex(function (i) { return i.src === src; });
+          openLb(idx >= 0 ? idx : 0);
+        });
+      });
+
+      lbPrev.addEventListener('click', function () { openLb(curIdx - 1); });
+      lbNext.addEventListener('click', function () { openLb(curIdx + 1); });
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') openLb(curIdx - 1);
+        if (e.key === 'ArrowRight') openLb(curIdx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>

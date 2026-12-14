@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Phiếu 12 Bảng Câu Hỏi Chốt Luật — Sky-View Thiên Đường Mây (Anh Công)</title>
+<style>
+  :root {
+    --bg: #f4f7f4;
+    --surface: #ffffff;
+    --border: #dce4dc;
+    --ink: #1a241e;
+    --muted: #58695e;
+    --accent: #1d5c42;
+    --accent-soft: #e6f2ec;
+    --gold: #c9862b;
+    --rec-bg: #eef9f2;
+    --rec-border: #7fc49b;
+    --rec-ink: #15623a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .sticky-bar { position: sticky; top: 0; z-index: 25; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .prog-wrap { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+  .prog-track { width: 170px; height: 10px; background: #e1eae4; border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #2e9e6b); transition: width .2s; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 13px; }
+  button.rec-btn { background: var(--rec-bg); color: var(--rec-ink); border-color: var(--rec-border); }
+  button.zalo-btn { background: #0068ff; color: #fff; border-color: #0068ff; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .wrap { max-width: 960px; margin: 20px auto 96px; padding: 0 16px; }
+  .hero { background: linear-gradient(135deg, #133c2b, #1d5c42 60%, #2a7152); color: #fff; border-radius: 18px; padding: 24px 26px; margin-bottom: 18px; }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+  .hero p { margin: 6px 0; color: rgba(255,255,255,0.9); font-size: 14.5px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat-pill { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 10px 14px; }
+  .stat-pill b { display: block; font-size: 18px; color: #ffe099; }
+  .stat-pill span { font-size: 12.5px; color: rgba(255,255,255,0.88); }
+  .nav-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; background: var(--surface); padding: 12px; border-radius: 14px; border: 1px solid var(--border); }
+  .nav-chip { text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 99px; }
+  .nav-chip:hover { background: var(--accent); color: #fff; }
+  .sec-block { margin-bottom: 30px; scroll-margin-top: 78px; }
+  .sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+  .sec-head h2 { margin: 0; font-size: 18.5px; color: var(--accent); }
+  .sec-desc { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+  .sec-badge { font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .q-card.done { border-left: 4px solid var(--rec-ink); }
+  .q-top { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .q-code { background: var(--accent); color: #fff; font-weight: 700; font-size: 12.5px; padding: 3px 9px; border-radius: 6px; }
+  .q-title { margin: 0; font-size: 15.5px; flex: 1; min-width: 220px; }
+  .q-ask { margin: 0 0 10px; font-size: 14.5px; font-weight: 500; }
+  .ex-box { background: #f8faf8; border: 1px dashed #c8d6cc; border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 13px; color: #435348; }
+  .ex-tag { font-weight: 700; color: var(--accent); }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .opt-row.is-rec { background: var(--rec-bg); border-color: var(--rec-border); }
+  .opt-row input { margin-top: 3px; transform: scale(1.18); accent-color: var(--accent); }
+  .opt-letter { font-weight: 700; color: var(--accent); min-width: 18px; }
+  .star-pill { display: inline-block; background: var(--rec-ink); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; margin-right: 4px; }
+  .custom-box { margin-top: 10px; }
+  .custom-box label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .custom-box input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; }
+  .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: var(--rec-ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 600; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.22); z-index: 99; display: none; white-space: nowrap; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; padding: 20px; box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+  .modal-box h3 { margin: 0 0 6px; font-size: 17px; color: var(--accent); }
+  .modal-box p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+  .modal-box textarea { width: 100%; height: 240px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #f8faf8; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+  @media print { .sticky-bar, .nav-strip, .modal-bg, .toast { display: none !important; } .q-card { break-inside: avoid; } }
+  @media (max-width: 680px) {
+    .sticky-bar { padding: 10px 12px; }
+    .prog-track { width: 110px; }
+    .btn-row { width: 100%; }
+    .btn-row button { flex: 1; padding: 9px 8px; font-size: 12px; }
+    .wrap { padding: 0 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="sticky-bar">
+  <div class="prog-wrap">
+    <span id="prog-text">0 / 72 câu</span>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+  <div class="btn-row">
+    <a href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;padding:8px 12px;border-radius:9px;border:1px solid #dce4dc;background:#f4f7f4;color:#1d5c42;font-weight:700;font-size:13px;">← 10 Web Demo</a>
+    <button class="rec-btn" onclick="selectAllRecommended()">★ Chọn hết gợi ý</button>
+    <button class="zalo-btn" onclick="copyForZalo()">📋 Copy gửi Zalo</button>
+    <button class="primary" onclick="window.print()">🖨️ In / PDF</button>
+    <button onclick="resetAll()">Làm lại</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Phiếu 12 Bảng Câu Hỏi Chốt Luật — Sky-View Thiên Đường Mây</h1>
+    <p>Thiết kế riêng cho mô hình <b>Camping tự túc (0đ / 100k) · Thuê Lều (300k–350k) · Phòng nghỉ (500k–1,5tr) · Ẩm thực</b> của <b>Anh Công</b>.</p>
+    <p>Anh Công có thể bấm <b>★ Chọn hết gợi ý</b> rồi chỉ chỉnh lại vài mục có quy định riêng, xong bấm <b>📋 Copy gửi Zalo</b> là xong trong 5 phút!</p>
+    <div class="stats-grid">
+      <div class="stat-pill"><b>12 Bảng chuyên sâu</b><span>Phủ sạch mọi ngóc ngách vận hành</span></div>
+      <div class="stat-pill"><b>72 câu chốt nhanh</b><span>Chọn A/B/C + tự động lưu nháp</span></div>
+      <div class="stat-pill"><b>Dựa trên dữ liệu thật</b><span>Bảng giá &amp; Menu Ẩm Thực Sky-View</span></div>
+      <div class="stat-pill"><b>Đồng bộ 4 hệ thống</b><span>Zalo AI · App Booking · Web · FB</span></div>
+    </div>
+  </div>
+
+  <div class="nav-strip"><a href="#bang-1" class="nav-chip">Bảng 01</a><a href="#bang-2" class="nav-chip">Bảng 02</a><a href="#bang-3" class="nav-chip">Bảng 03</a><a href="#bang-4" class="nav-chip">Bảng 04</a><a href="#bang-5" class="nav-chip">Bảng 05</a><a href="#bang-6" class="nav-chip">Bảng 06</a><a href="#bang-7" class="nav-chip">Bảng 07</a><a href="#bang-8" class="nav-chip">Bảng 08</a><a href="#bang-9" class="nav-chip">Bảng 09</a><a href="#bang-10" class="nav-chip">Bảng 10</a><a href="#bang-11" class="nav-chip">Bảng 11</a><a href="#bang-12" class="nav-chip">Bảng 12</a></div>
+
+  
+    <section class="sec-block" id="bang-1">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 01 — Thông tin Cơ bản, Nhận diện &amp; Thương hiệu Sky-View</h2>
+          <p class="sec-desc">Chốt các thông tin gốc hiển thị trên Website, App Booking, Zalo AI &amp; Fanpage.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q01" data-q="Q01" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q01</span>
+            <h3 class="q-title">Tên hiển thị chính thức &amp; Tên gọi Trợ lý AI</h3>
+          </div>
+          <p class="q-ask">Trên Website, Zalo và Fanpage mình dùng tên chuẩn nào, và đặt tên Trợ lý AI trực khách là gì?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Hiện trên ảnh Menu ghi &#x27;Sky-View — Thiên Đường Mây&#x27;. Khách thường gọi ngắn gọn hơn khi chat Zalo.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q01" value="A" data-rec="1" onchange="saveChoice('Q01', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Thương hiệu: Sky-View — Thiên Đường Mây · Trợ lý AI: Bé Mây / Trợ lý Sky-View (xưng em/anh chị).</span></label><label class="opt-row"><input type="radio" name="Q01" value="B" data-rec="0" onchange="saveChoice('Q01', 'B')"><span class="opt-letter">B.</span><span>Thương hiệu: Sky-View Camping &amp; Homestay · Trợ lý AI: CSKH Sky-View.</span></label><label class="opt-row"><input type="radio" name="Q01" value="C" data-rec="0" onchange="saveChoice('Q01', 'C')"><span class="opt-letter">C.</span><span>Dùng tên khác anh Công tự chọn (ghi rõ ở ô ý riêng bên dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q01">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q01" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q01..." oninput="saveNote('Q01', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q02" data-q="Q02" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q02</span>
+            <h3 class="q-title">Địa chỉ chính xác, Link Google Maps &amp; Hotline trực khách</h3>
+          </div>
+          <p class="q-ask">Địa chỉ hiển thị trên Website/Zalo, đường link Google Maps chuẩn và số Hotline chính thức là gì?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách nhắn Zalo hay hỏi ngay: &#x27;Gửi em định vị Google Maps với số điện thoại liên hệ khi lên tới nơi&#x27;.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q02" value="A" data-rec="1" onchange="saveChoice('Q02', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Gửi kèm 1 số Hotline/Zalo chính chủ + link Google Maps định vị thẳng cổng Sky-View (ghi ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q02" value="B" data-rec="0" onchange="saveChoice('Q02', 'B')"><span class="opt-letter">B.</span><span>Dùng 2 số tách biệt: 1 số Zalo tư vấn/đặt phòng + 1 số điều phối tại bãi.</span></label><label class="opt-row"><input type="radio" name="Q02" value="C" data-rec="0" onchange="saveChoice('Q02', 'C')"><span class="opt-letter">C.</span><span>Tạm ẩn địa chỉ chi tiết trên web, chỉ gửi định vị Zalo khi khách hỏi đường.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q02">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q02" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q02..." oninput="saveNote('Q02', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q03" data-q="Q03" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q03</span>
+            <h3 class="q-title">Tài khoản Ngân hàng nhận cọc &amp; Zalo 1:1 báo chốt cọc cho Anh Công</h3>
+          </div>
+          <p class="q-ask">Khi khách chốt cọc, AI gửi số tài khoản nào và bắn thông báo riêng về nick Zalo nào của anh Công?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nguyên tắc vận hành chuẩn: Mọi cảnh báo chốt cọc/khẩn cấp chỉ báo riêng 1:1 về Zalo chủ để bảo mật tuyệt đối.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q03" value="A" data-rec="1" onchange="saveChoice('Q03', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Gửi đúng 1 STK ngân hàng chính chủ anh Công + báo chốt cọc 1:1 về Zalo cá nhân anh Công (điền STK ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q03" value="B" data-rec="0" onchange="saveChoice('Q03', 'B')"><span class="opt-letter">B.</span><span>Gửi mã QR VietQR cố định kèm nội dung chuyển khoản chuẩn (Tên + SĐT + Ngày đi).</span></label><label class="opt-row"><input type="radio" name="Q03" value="C" data-rec="0" onchange="saveChoice('Q03', 'C')"><span class="opt-letter">C.</span><span>AI chưa tự gửi STK — chỉ báo 1:1 cho anh Công duyệt xong mới gửi STK.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q03">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q03" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q03..." oninput="saveNote('Q03', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q04" data-q="Q04" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q04</span>
+            <h3 class="q-title">Tên miền Website mong muốn &amp; Link Fanpage Facebook</h3>
+          </div>
+          <p class="q-ask">Anh Công đã mua tên miền website hay có sẵn Fanpage Facebook chưa?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Hệ thống sẽ gắn tên miền riêng cho Website đặt phòng trực tiếp và kết nối đăng bài tự động lên Fanpage.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q04" value="A" data-rec="1" onchange="saveChoice('Q04', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Đã có Fanpage (dán link ở ô dưới) · Tên miền dự kiến: skyviewthienduongmay.com hoặc skyviewcamping.vn.</span></label><label class="opt-row"><input type="radio" name="Q04" value="B" data-rec="0" onchange="saveChoice('Q04', 'B')"><span class="opt-letter">B.</span><span>Đã có sẵn cả tên miền &amp; Fanpage — gửi thông tin để bên anh Thiện trỏ DNS.</span></label><label class="opt-row"><input type="radio" name="Q04" value="C" data-rec="0" onchange="saveChoice('Q04', 'C')"><span class="opt-letter">C.</span><span>Nhờ bên anh Thiện tư vấn chọn &amp; mua mới tên miền đẹp, gọn, dễ nhớ.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q04">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q04" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q04..." oninput="saveNote('Q04', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q05" data-q="Q05" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q05</span>
+            <h3 class="q-title">Danh sách nhân sự dùng App Booking &amp; Phân quyền</h3>
+          </div>
+          <p class="q-ask">Ngoài anh Công (tài khoản Chủ/Admin), có nhân viên lễ tân/bếp/dọn phòng nào cần cấp tài khoản xem lịch &amp; việc không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> App Booking cho phép phân quyền: Chủ xem đầy đủ cả Thu Chi &amp; Cài đặt; Nhân viên chỉ thấy Lịch phòng, Hôm nay &amp; Việc dọn phòng.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q05" value="A" data-rec="1" onchange="saveChoice('Q05', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Tạm thời chỉ 1 tài khoản Admin của anh Công (sau này cần thêm nhân viên sẽ mở sau).</span></label><label class="opt-row"><input type="radio" name="Q05" value="B" data-rec="0" onchange="saveChoice('Q05', 'B')"><span class="opt-letter">B.</span><span>Cấp thêm 1–2 tài khoản Nhân viên (chỉ xem lịch &amp; dọn phòng, ẩn doanh thu/thu chi).</span></label><label class="opt-row"><input type="radio" name="Q05" value="C" data-rec="0" onchange="saveChoice('Q05', 'C')"><span class="opt-letter">C.</span><span>Cấp thêm 1 tài khoản Đồng quản lý (xem đủ lịch + thu chi giống chủ).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q05">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q05" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q05..." oninput="saveNote('Q05', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q06" data-q="Q06" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q06</span>
+            <h3 class="q-title">Xác nhận phân loại bộ ảnh phòng trắng (#08–#10) &amp; Bổ sung ảnh Lều/Bãi</h3>
+          </div>
+          <p class="q-ask">Trong 10 ảnh anh gửi, 3 ảnh phòng tông trắng cửa kính (#08–#10) là Phòng WC ngoài (500k) hay Phòng lẻ WC trong (800k)?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cần phân loại chính xác để AI gửi đúng ảnh khi khách hỏi từng hạng, đồng thời bổ sung thêm ảnh Lều &amp; Bãi cắm trại.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q06" value="A" data-rec="1" onchange="saveChoice('Q06', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Ảnh phòng trắng (#08–#10) là Phòng WC ngoài (500k); ảnh ốp gỗ (#03–#07) là Phòng WC trong/Nguyên căn (800k–1,5tr).</span></label><label class="opt-row"><input type="radio" name="Q06" value="B" data-rec="0" onchange="saveChoice('Q06', 'B')"><span class="opt-letter">B.</span><span>Cả hai đều thuộc khu Phòng WC trong (800k/1,5tr); Phòng WC ngoài 500k sẽ gửi ảnh riêng sau.</span></label><label class="opt-row"><input type="radio" name="Q06" value="C" data-rec="0" onchange="saveChoice('Q06', 'C')"><span class="opt-letter">C.</span><span>Khác — ghi rõ phân loại từng ảnh &amp; gửi thêm album ảnh Lều nhỏ, Lều lớn, Bãi cắm trại.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q06">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q06" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q06..." oninput="saveNote('Q06', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-2">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 02 — Quy mô Số lượng Lều, Phòng &amp; Cơ cấu Nguyên căn (App Booking)</h2>
+          <p class="sec-desc">Số lượng từng hạng để hệ thống App Booking và Zalo AI đếm phòng trống thật 100% không bao giờ trùng lịch.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q07" data-q="Q07" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q07</span>
+            <h3 class="q-title">Tổng số lượng Lều nhỏ (300k) &amp; Lều lớn (350k)</h3>
+          </div>
+          <p class="q-ask">Sky-View hiện có sẵn tổng cộng bao nhiêu Lều nhỏ (2 người) và bao nhiêu Lều lớn (3 người)?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đoàn 10–15 người rất hay hỏi: &#x27;Cuối tuần còn đủ 5 lều lớn dựng cạnh nhau không anh?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q07" value="A" data-rec="1" onchange="saveChoice('Q07', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Ghi rõ số lượng cố định (vd: 5 lều nhỏ, 5 lều lớn — điền số thật ở ô dưới) để App tự đếm trống.</span></label><label class="opt-row"><input type="radio" name="Q07" value="B" data-rec="0" onchange="saveChoice('Q07', 'B')"><span class="opt-letter">B.</span><span>Có sẵn số lượng lều linh hoạt, có thể mượn/dựng thêm nếu đoàn đặt trước ≥3 ngày.</span></label><label class="opt-row"><input type="radio" name="Q07" value="C" data-rec="0" onchange="saveChoice('Q07', 'C')"><span class="opt-letter">C.</span><span>Chỉ nhận tối đa số lều cố định, hết là AI báo hết lều ngay.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q07">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q07" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q07..." oninput="saveNote('Q07', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q08" data-q="Q08" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q08</span>
+            <h3 class="q-title">Tổng số lượng Phòng WC ngoài (500k) &amp; Sức chứa chuẩn</h3>
+          </div>
+          <p class="q-ask">Có tổng cộng bao nhiêu Phòng WC ngoài (500k/phòng) và mỗi phòng ở chuẩn/tối đa bao nhiêu người?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Bảng giá ghi &#x27;phòng nhà vệ sinh ngoài 500k/1 phòng&#x27; nhưng chưa ghi số người — khách sẽ hỏi ngay 2 người hay 4 người ở chung được không.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q08" value="A" data-rec="1" onchange="saveChoice('Q08', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Chuẩn 2 người lớn/phòng (tối đa 3 người hoặc 2 NL + 1 bé, phụ thu thêm người) — điền số lượng phòng ở ô dưới.</span></label><label class="opt-row"><input type="radio" name="Q08" value="B" data-rec="0" onchange="saveChoice('Q08', 'B')"><span class="opt-letter">B.</span><span>Ở chuẩn 2–4 người/phòng (cùng 1 giá 500k/phòng không tính đầu người).</span></label><label class="opt-row"><input type="radio" name="Q08" value="C" data-rec="0" onchange="saveChoice('Q08', 'C')"><span class="opt-letter">C.</span><span>Chỉ đúng 2 người/phòng, không nhận ở ghép thêm người.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q08">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q08" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q08..." oninput="saveNote('Q08', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q09" data-q="Q09" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q09</span>
+            <h3 class="q-title">Cơ cấu Nguyên căn (1,5 triệu) &amp; Phòng WC trong lẻ (800k)</h3>
+          </div>
+          <p class="q-ask">Nguyên căn 1,5 triệu gồm đúng 2 phòng WC trong (mỗi phòng lẻ 800k) đúng không? Tổng sức chứa Nguyên căn tối đa bao nhiêu người?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Bảng giá ghi &#x27;phòng nhà vệ sinh trong nguyên căn 1,5 triệu, lẻ 800k/1 phòng chỉ ở 4 người nếu có con nhỏ thì 6 người ở được&#x27;.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q09" value="A" data-rec="1" onchange="saveChoice('Q09', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Nguyên căn 1,5tr gồm 2 phòng WC trong + phòng khách + bếp + ban công; ở chuẩn 8 NL (tối đa 10–12 người nếu có bé nhỏ).</span></label><label class="opt-row"><input type="radio" name="Q09" value="B" data-rec="0" onchange="saveChoice('Q09', 'B')"><span class="opt-letter">B.</span><span>Nguyên căn 1,5tr gồm 2 phòng ngủ + không gian chung; ở tối đa cố định 8 người (kể cả trẻ em).</span></label><label class="opt-row"><input type="radio" name="Q09" value="C" data-rec="0" onchange="saveChoice('Q09', 'C')"><span class="opt-letter">C.</span><span>Cấu trúc khác (vd có 3 phòng hoặc sức chứa khác — anh Công ghi cụ thể ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q09">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q09" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q09..." oninput="saveNote('Q09', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q10" data-q="Q10" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q10</span>
+            <h3 class="q-title">Quy tắc khóa lịch khi có khách thuê lẻ 1 Phòng WC trong (800k)</h3>
+          </div>
+          <p class="q-ask">Khi 1 nhóm đã đặt lẻ 1 Phòng WC trong (800k), phòng WC trong còn lại trong căn có mở bán cho nhóm khách lạ khác không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tránh mâu thuẫn: khách đặt lẻ tưởng được bao trọn phòng khách &amp; ban công gỗ, tới nơi thấy nhóm lạ ở phòng kế bên!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q10" value="A" data-rec="1" onchange="saveChoice('Q10', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Vẫn bán phòng lẻ còn lại bình thường, và AI nói rõ ngay lúc tư vấn là dùng chung phòng khách/ban công/bếp (muốn riêng tư 100% thì thuê Nguyên căn 1,5tr).</span></label><label class="opt-row"><input type="radio" name="Q10" value="B" data-rec="0" onchange="saveChoice('Q10', 'B')"><span class="opt-letter">B.</span><span>Phòng nào có lối đi &amp; WC tách biệt hoàn toàn, chỉ dùng chung ban công ngoài trời.</span></label><label class="opt-row"><input type="radio" name="Q10" value="C" data-rec="0" onchange="saveChoice('Q10', 'C')"><span class="opt-letter">C.</span><span>Cuối tuần ưu tiên bán Nguyên căn 1,5tr; chỉ bán lẻ 800k vào ngày thường hoặc sát ngày.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q10">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q10" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q10..." oninput="saveNote('Q10', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q11" data-q="Q11" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q11</span>
+            <h3 class="q-title">Quyền sử dụng Khu bếp gỗ &amp; Ban công bàn ăn 6 ghế (#02, #06, #07)</h3>
+          </div>
+          <p class="q-ask">Khu bếp gas ốp gỗ &amp; ban công săn mây trong ảnh dành riêng cho khách thuê Nguyên căn/Phòng WC trong, hay khách Phòng WC ngoài &amp; Lều cũng lên ngồi được?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Ảnh ban công săn mây #02 rất đẹp nên khách thuê lều 300k cũng sẽ hỏi có được lên chụp ảnh, ngồi ăn uống ở đó không.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q11" value="A" data-rec="1" onchange="saveChoice('Q11', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Khu bếp &amp; ban công gắn với Nguyên căn/Phòng WC trong ưu tiên khách phòng đó; khách lều/cắm trại có sân chung &amp; khu pha chế riêng.</span></label><label class="opt-row"><input type="radio" name="Q11" value="B" data-rec="0" onchange="saveChoice('Q11', 'B')"><span class="opt-letter">B.</span><span>Ban công là khu sinh hoạt chung ngắm mây cho toàn bộ khách, riêng bếp chỉ dành cho khách thuê Nguyên căn.</span></label><label class="opt-row"><input type="radio" name="Q11" value="C" data-rec="0" onchange="saveChoice('Q11', 'C')"><span class="opt-letter">C.</span><span>Khách thuê Nguyên căn 1,5tr được bao trọn riêng tư 100% cả ban công + phòng khách + bếp.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q11">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q11" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q11..." oninput="saveNote('Q11', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q12" data-q="Q12" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q12</span>
+            <h3 class="q-title">Sức chứa tối đa Bãi Nhà gỗ, Bãi Khu pha chế &amp; Khu Miễn phí</h3>
+          </div>
+          <p class="q-ask">Mỗi khu bãi cắm trại (Nhà gỗ, Khu pha chế 100k, và Khu miễn phí 0đ) chứa tối đa khoảng bao nhiêu lều / bao nhiêu khách để tránh quá tải?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Giúp AI biết lúc nào bãi đã đông để báo trước cho khách khỏi thất vọng khi tới nơi không còn chỗ bằng phẳng dựng lều.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q12" value="A" data-rec="1" onchange="saveChoice('Q12', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Bãi thu phí (Nhà gỗ + Pha chế): tối đa ~30–40 khách; Khu miễn phí: rộng thoáng ~50+ khách (điền con số thực tế ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q12" value="B" data-rec="0" onchange="saveChoice('Q12', 'B')"><span class="opt-letter">B.</span><span>Sức chứa rất rộng, không giới hạn lều miễn khách báo trước khi lên.</span></label><label class="opt-row"><input type="radio" name="Q12" value="C" data-rec="0" onchange="saveChoice('Q12', 'C')"><span class="opt-letter">C.</span><span>Giới hạn số lượng lều cuối tuần để giữ không gian yên tĩnh (ghi số lều tối đa ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q12">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q12" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q12..." oninput="saveNote('Q12', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-3">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 03 — Bảng giá Lưu trú, Cuối tuần, Lễ/Tết &amp; Phụ thu Người / Trẻ em</h2>
+          <p class="sec-desc">Khóa chặt mọi công thức tính tiền để AI báo 100 ca chuẩn cả 100, không bao giờ sai giá.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q13" data-q="Q13" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q13</span>
+            <h3 class="q-title">Phòng WC ngoài (500k) có bao ăn sáng &amp; cà phê không?</h3>
+          </div>
+          <p class="q-ask">Bảng giá ghi Phòng WC trong (800k/1,5tr) bao ăn sáng + cà phê; vậy Phòng WC ngoài (500k) chỉ lưu trú hay có kèm ăn sáng + cà phê?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách hay so sánh: &#x27;Phòng 500k với 800k khác nhau mỗi WC hay khác cả bữa sáng vậy shop?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q13" value="A" data-rec="1" onchange="saveChoice('Q13', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Phòng WC ngoài 500k chỉ gồm lưu trú (chưa bao gồm ăn sáng &amp; cà phê — khách có thể gọi thêm tại khu pha chế).</span></label><label class="opt-row"><input type="radio" name="Q13" value="B" data-rec="0" onchange="saveChoice('Q13', 'B')"><span class="opt-letter">B.</span><span>Phòng WC ngoài 500k vẫn bao ăn sáng + cà phê cho 2 khách.</span></label><label class="opt-row"><input type="radio" name="Q13" value="C" data-rec="0" onchange="saveChoice('Q13', 'C')"><span class="opt-letter">C.</span><span>Phòng WC ngoài 500k bao cà phê sáng, chưa gồm đồ ăn sáng.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q13">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q13" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q13..." oninput="saveNote('Q13', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q14" data-q="Q14" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q14</span>
+            <h3 class="q-title">Giá Thứ 7, Cuối tuần &amp; Các dịp Lễ lớn (30/4, 2/9, 1/1)</h3>
+          </div>
+          <p class="q-ask">Bảng giá anh cung cấp áp dụng đồng giá mọi ngày trong tuần, hay Thứ 7 và các dịp Lễ lớn có phụ thu tăng giá?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> 90% khách hỏi đặt phòng Thứ 7 sẽ hỏi ngay câu đầu: &#x27;Giá này là ngày thường hay cuối tuần cũng vậy ạ?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q14" value="A" data-rec="1" onchange="saveChoice('Q14', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Ngày thường &amp; Thứ 7/CN đồng giá như bảng niêm yết; riêng Lễ lớn (30/4, 2/9, 1/1) phụ thu nhẹ +10%–20%.</span></label><label class="opt-row"><input type="radio" name="Q14" value="B" data-rec="0" onchange="saveChoice('Q14', 'B')"><span class="opt-letter">B.</span><span>Đồng giá 100% tất cả các ngày thường, cuối tuần và Lễ (chỉ riêng Tết Âm lịch có thể điều chỉnh).</span></label><label class="opt-row"><input type="radio" name="Q14" value="C" data-rec="0" onchange="saveChoice('Q14', 'C')"><span class="opt-letter">C.</span><span>Thứ 7 tăng nhẹ (ghi mức tăng từng hạng phòng/lều ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q14">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q14" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q14..." oninput="saveNote('Q14', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q15" data-q="Q15" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q15</span>
+            <h3 class="q-title">Chính sách giá dịp Tết Âm lịch</h3>
+          </div>
+          <p class="q-ask">Dịp Tết Nguyên Đán (từ 29/30 Tết đến Mùng 5–6 Tết) bên Sky-View có mở cửa đón khách không và mức giá tính thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đặt phòng Tết thường hỏi rất sớm từ tháng 11–12 để chốt lịch gia đình.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q15" value="A" data-rec="1" onchange="saveChoice('Q15', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Mở cửa xuyên Tết; phụ thu +20% (hoặc áp bảng giá Tết riêng) từ Mùng 1 đến Mùng 5 Tết.</span></label><label class="opt-row"><input type="radio" name="Q15" value="B" data-rec="0" onchange="saveChoice('Q15', 'B')"><span class="opt-letter">B.</span><span>Mở cửa từ Mùng 2 Tết, giữ nguyên giá niêm yết không tăng.</span></label><label class="opt-row"><input type="radio" name="Q15" value="C" data-rec="0" onchange="saveChoice('Q15', 'C')"><span class="opt-letter">C.</span><span>Chưa chốt giá Tết — AI ghi nhận nhu cầu khách và chuyển anh Công báo giá trực tiếp.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q15">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q15" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q15..." oninput="saveNote('Q15', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q16" data-q="Q16" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q16</span>
+            <h3 class="q-title">Phụ thu thêm người lớn vượt sức chứa chuẩn</h3>
+          </div>
+          <p class="q-ask">Nếu khách ở vượt sức chứa tiêu chuẩn (vd: Phòng WC trong 800k muốn ở 5 người lớn, hoặc Lều lớn 350k ở 4 người) thì có nhận không và phụ thu bao nhiêu?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách nhóm 5 bạn thân rất hay muốn ở chung 1 phòng WC trong 800k cho vui thay vì thuê 2 phòng.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q16" value="A" data-rec="1" onchange="saveChoice('Q16', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Không nhận quá 4 người lớn ở Phòng WC trong lẻ (mời thuê thêm lều 300k hoặc lên Nguyên căn 1,5tr để đảm bảo thoải mái).</span></label><label class="opt-row"><input type="radio" name="Q16" value="B" data-rec="0" onchange="saveChoice('Q16', 'B')"><span class="opt-letter">B.</span><span>Linh động kê thêm nệm tối đa +1 người lớn, phụ thu 150k–200k/người (đã gồm ăn sáng + cà phê).</span></label><label class="opt-row"><input type="radio" name="Q16" value="C" data-rec="0" onchange="saveChoice('Q16', 'C')"><span class="opt-letter">C.</span><span>Nhận thêm người ở ghép, phụ thu cố định 100k/người (chưa gồm ăn sáng).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q16">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q16" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q16..." oninput="saveNote('Q16', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q17" data-q="Q17" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q17</span>
+            <h3 class="q-title">Chính sách Trẻ em theo từng mốc tuổi</h3>
+          </div>
+          <p class="q-ask">Trẻ em tính phụ thu theo mốc tuổi nào cho (1) Phòng nghỉ có ăn sáng, (2) Bãi cắm trại 100k/người, và (3) Phí tắm 50k?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách gia đình có con 4 tuổi, 8 tuổi, 12 tuổi luôn hỏi rất kỹ để tính tổng tiền tránh phát sinh.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q17" value="A" data-rec="1" onchange="saveChoice('Q17', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Dưới 6 tuổi: miễn phí hoàn toàn · 6–11 tuổi: 50% phí bãi/ăn sáng (50k bãi, miễn phí ngủ chung phòng bố mẹ trong hạn mức 6 người) · Từ 12 tuổi tính như người lớn.</span></label><label class="opt-row"><input type="radio" name="Q17" value="B" data-rec="0" onchange="saveChoice('Q17', 'B')"><span class="opt-letter">B.</span><span>Dưới 10 tuổi: miễn phí toàn bộ phí bãi &amp; ngủ cùng bố mẹ; chỉ tính nếu gọi suất ăn riêng.</span></label><label class="opt-row"><input type="radio" name="Q17" value="C" data-rec="0" onchange="saveChoice('Q17', 'C')"><span class="opt-letter">C.</span><span>Mốc tuổi khác (anh Công ghi rõ mốc tuổi &amp; mức tiền ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q17">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q17" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q17..." oninput="saveNote('Q17', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q18" data-q="Q18" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q18</span>
+            <h3 class="q-title">Ưu đãi ở nhiều đêm (2+ đêm) &amp; Đoàn lớn bao trọn khu</h3>
+          </div>
+          <p class="q-ask">Khách ở từ 2–3 đêm liên tiếp hoặc đoàn công ty/nhóm bạn 15–25 người đặt nhiều phòng + lều + ăn uống có chính sách chiết khấu không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Đoàn đông thường mặc cả: &#x27;Đoàn tụi anh 20 người vừa thuê nguyên căn, vừa thuê 4 lều, vừa đặt tiệc 4 triệu có giảm 10% không em?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q18" value="A" data-rec="1" onchange="saveChoice('Q18', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> AI báo đúng giá niêm yết chuẩn; riêng đoàn lớn ≥15 khách hoặc ở ≥3 đêm chuyển anh Công duyệt ưu đãi riêng (không tự hứa giảm).</span></label><label class="opt-row"><input type="radio" name="Q18" value="B" data-rec="0" onchange="saveChoice('Q18', 'B')"><span class="opt-letter">B.</span><span>Giảm tự động 10% tiền phòng/lều từ đêm thứ 2 trở đi (ngày thường, không áp dụng Lễ/Tết).</span></label><label class="opt-row"><input type="radio" name="Q18" value="C" data-rec="0" onchange="saveChoice('Q18', 'C')"><span class="opt-letter">C.</span><span>Giữ đúng giá niêm yết mọi trường hợp, tặng thêm tiện ích hỗ trợ (than/bếp/tráng miệng) cho đoàn đông.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q18">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q18" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q18..." oninput="saveNote('Q18', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-4">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 04 — Cắm trại Tự túc Miễn phí (0đ), Bãi Thu phí (100k) &amp; Thuê Lều</h2>
+          <p class="sec-desc">Giải quyết dứt điểm mọi câu hỏi dễ gây hiểu nhầm nhất của mô hình Camping + Homestay.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q19" data-q="Q19" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q19</span>
+            <h3 class="q-title">Thuê Lều 300k / 350k ĐÃ GỒM phí bãi (100k/người) &amp; nhà tắm WC chưa?</h3>
+          </div>
+          <p class="q-ask">Đây là câu hỏi số 1 khách sẽ hỏi: &#x27;Em thuê 1 lều nhỏ 2 người 300k là tổng đúng 300k đã gồm bãi + tắm WC luôn, hay phải cộng thêm 200k phí bãi (100k × 2 người) nữa?&#x27;</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cần chốt rõ 100% ngay từ đầu để AI không bao giờ tính sai gấp đôi tiền của khách!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q19" value="A" data-rec="1" onchange="saveChoice('Q19', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> ĐÃ BAO GỒM trọn gói (thuê lều nhỏ 300k/2 người hoặc lều lớn 350k/3 người là trọn gói lều + chăn nệm gối + chỗ dựng bãi + nhà tắm WC chung, KHÔNG cộng thêm 100k/người).</span></label><label class="opt-row"><input type="radio" name="Q19" value="B" data-rec="0" onchange="saveChoice('Q19', 'B')"><span class="opt-letter">B.</span><span>Giá 300k/350k chỉ là tiền thuê lều + chăn nệm; vẫn tính thêm 100k/người phí bãi Nhà gỗ/Khu pha chế.</span></label><label class="opt-row"><input type="radio" name="Q19" value="C" data-rec="0" onchange="saveChoice('Q19', 'C')"><span class="opt-letter">C.</span><span>Lều dựng sẵn ở bãi riêng đã gồm phí bãi; nếu yêu cầu dựng ngay bãi Nhà gỗ VIP mới tính thêm phụ thu.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q19">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q19" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q19..." oninput="saveNote('Q19', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q20" data-q="Q20" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q20</span>
+            <h3 class="q-title">Khách thuê Lều (300k / 350k) có bao ăn sáng &amp; cà phê không?</h3>
+          </div>
+          <p class="q-ask">Giá thuê lều đã bao gồm ăn sáng/cà phê chưa, hay chỉ riêng Phòng WC trong (800k/1,5tr) mới bao ăn sáng + cà phê?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đọc bảng giá lướt nhanh hay tưởng thuê lều cũng được tặng ăn sáng + cà phê giống phòng.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q20" value="A" data-rec="1" onchange="saveChoice('Q20', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Thuê lều chưa gồm ăn sáng &amp; cà phê (khách gọi nước &amp; đồ ăn sáng riêng tại khu pha chế).</span></label><label class="opt-row"><input type="radio" name="Q20" value="B" data-rec="0" onchange="saveChoice('Q20', 'B')"><span class="opt-letter">B.</span><span>Thuê lều có tặng kèm 1 ly cà phê/trà sáng cho mỗi khách.</span></label><label class="opt-row"><input type="radio" name="Q20" value="C" data-rec="0" onchange="saveChoice('Q20', 'C')"><span class="opt-letter">C.</span><span>Có bán gói nâng cấp Lều + Ăn sáng/Cà phê (ghi mức giá gói ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q20">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q20" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q20..." oninput="saveNote('Q20', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q21" data-q="Q21" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q21</span>
+            <h3 class="q-title">Điều kiện &amp; cách đăng ký vào Khu cắm trại Miễn phí (0đ)</h3>
+          </div>
+          <p class="q-ask">Khách tự mang đủ đồ lên khu cắm trại miễn phí có cần nhắn Zalo đăng ký trước không, có giới hạn số người hay giờ lên không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách phượt tự túc rất thích khu 0đ và hay hỏi: &#x27;Tụi em chạy thẳng lên cắm đại hay phải báo anh trước? Có bị ép mua đồ ăn nước uống không?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q21" value="A" data-rec="1" onchange="saveChoice('Q21', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Hoàn toàn miễn phí &amp; không ép mua đồ ăn; chỉ cần nhắn Zalo báo trước số người + giờ lên để bên anh hướng dẫn đúng vị trí bãi &amp; giữ an ninh.</span></label><label class="opt-row"><input type="radio" name="Q21" value="B" data-rec="0" onchange="saveChoice('Q21', 'B')"><span class="opt-letter">B.</span><span>Tới nơi đăng ký trực tiếp tại quầy pha chế (nhận khai báo tạm trú) rồi vào bãi tự chọn vị trí.</span></label><label class="opt-row"><input type="radio" name="Q21" value="C" data-rec="0" onchange="saveChoice('Q21', 'C')"><span class="opt-letter">C.</span><span>Miễn phí bãi, khuyến khích mỗi người ủng hộ 1 phần nước tại khu pha chế (không bắt buộc).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q21">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q21" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q21..." oninput="saveNote('Q21', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q22" data-q="Q22" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q22</span>
+            <h3 class="q-title">Thu phí tắm rửa (50k/người) ở Khu miễn phí &amp; Giờ mở nhà tắm</h3>
+          </div>
+          <p class="q-ask">Khách ở khu miễn phí muốn tắm rửa phụ thu 50k/người là tính trọn chuyến (1 đêm) hay tính mỗi lần tắm? Nhà tắm chung có nước nóng không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách cắm trại hay hỏi: &#x27;50k tắm là tắm chiều 1 lần, sáng 1 lần vẫn 50k hay tính thành 100k vậy anh?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q22" value="A" data-rec="1" onchange="saveChoice('Q22', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> 50k/người tính trọn 1 đêm lưu trú (tắm chiều + sáng thoải mái), đã có nước nóng sạch sẽ; đi WC khu pha chế miễn phí.</span></label><label class="opt-row"><input type="radio" name="Q22" value="B" data-rec="0" onchange="saveChoice('Q22', 'B')"><span class="opt-letter">B.</span><span>50k/lượt tắm (khách đóng tại khu pha chế để lấy chìa khóa/vào khu tắm nước nóng).</span></label><label class="opt-row"><input type="radio" name="Q22" value="C" data-rec="0" onchange="saveChoice('Q22', 'C')"><span class="opt-letter">C.</span><span>50k/người/đêm (nước thường mát hoặc nước nóng theo khung giờ — ghi chi tiết ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q22">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q22" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q22..." oninput="saveNote('Q22', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q23" data-q="Q23" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q23</span>
+            <h3 class="q-title">Quy định dọn rác bắt buộc tại Khu cắm trại Miễn phí</h3>
+          </div>
+          <p class="q-ask">Bảng giá ghi &#x27;chơi xong dọn sạch rác về là được&#x27; — bên mình có phát túi đựng rác / điểm tập kết rác hay khách tự mang rác ra khỏi khu, và có thu tiền cọc vệ sinh không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Rất nhiều khu cắm trại miễn phí bị khách xả rác bừa bãi nếu không có quy tắc rõ ràng ngay từ tin nhắn đầu.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q23" value="A" data-rec="1" onchange="saveChoice('Q23', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Phát sẵn túi rác lớn + chỉ rõ điểm tập kết rác cuối bãi; không thu cọc vệ sinh nhưng nhắc lịch sự trước khi nhận bãi.</span></label><label class="opt-row"><input type="radio" name="Q23" value="B" data-rec="0" onchange="saveChoice('Q23', 'B')"><span class="opt-letter">B.</span><span>Thu cọc vệ sinh 100k–200k/nhóm lúc nhận bãi, sáng check-out kiểm tra bãi sạch sẽ hoàn trả lại 100%.</span></label><label class="opt-row"><input type="radio" name="Q23" value="C" data-rec="0" onchange="saveChoice('Q23', 'C')"><span class="opt-letter">C.</span><span>Khách tự gom rác gọn gàng mang theo về khỏi khu đồi (không để lại rác tại bãi).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q23">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q23" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q23..." oninput="saveNote('Q23', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q24" data-q="Q24" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q24</span>
+            <h3 class="q-title">So sánh nhanh Khu Miễn phí (0đ) vs Bãi Nhà gỗ / Khu pha chế (100k/người)</h3>
+          </div>
+          <p class="q-ask">Khách hỏi: &#x27;Bãi 100k/người khác gì bãi miễn phí 0đ mà phải trả thêm 100k?&#x27; — AI nên nhấn mạnh điểm khác biệt nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cần 1 câu giải thích cực mượt giúp khách thấy bỏ 100k/người vào bãi Nhà gỗ/Khu pha chế rất xứng đáng!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q24" value="A" data-rec="1" onchange="saveChoice('Q24', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Bãi 100k ngay sát Nhà gỗ &amp; Khu pha chế: view đẹp/địa hình bằng phẳng hơn, gần nguồn điện–nước, gần nhà tắm nước nóng &amp; WC tiện đi lại ban đêm, bao sẵn phí tắm rửa.</span></label><label class="opt-row"><input type="radio" name="Q24" value="B" data-rec="0" onchange="saveChoice('Q24', 'B')"><span class="opt-letter">B.</span><span>Bãi 100k có nền gỗ/cỏ chăm sóc kỹ + mái che/đèn sân sẵn + bao tắm rửa WC; khu 0đ là bãi đất/cỏ tự nhiên hoàn toàn.</span></label><label class="opt-row"><input type="radio" name="Q24" value="C" data-rec="0" onchange="saveChoice('Q24', 'C')"><span class="opt-letter">C.</span><span>Điểm khác biệt cụ thể anh Công muốn nhấn mạnh (ghi thêm ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q24">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q24" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q24..." oninput="saveNote('Q24', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-5">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 05 — Cho mượn Đồ Camping, Phụ thu Dụng cụ &amp; Điện/Nước ngoài bãi</h2>
+          <p class="sec-desc">Chốt khung hỗ trợ &amp; phụ thu đồ dùng để AI không báo &#x27;tùy&#x27; quá mơ hồ khiến khách ngại hỏi tiếp.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q25" data-q="Q25" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q25</span>
+            <h3 class="q-title">Chính sách mượn đồ cho khách đã thuê Lều / Phòng</h3>
+          </div>
+          <p class="q-ask">Khách đã thuê Lều (300k–350k) hoặc Phòng (500k–1,5tr) muốn mượn thêm bếp nướng, bàn ghế xếp, chén đũa, ấm siêu tốc thì miễn phí hay phụ thu?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Bảng giá ghi &#x27;tùy theo trường hợp khách đặt lều, phòng mình hỗ trợ hoặc phụ thu&#x27;.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q25" value="A" data-rec="1" onchange="saveChoice('Q25', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Khách đặt Phòng/Lều được hỗ trợ miễn phí bàn ghế, bếp nướng, chén đũa cơ bản; chỉ tính tiền than/cồn nếu mua tại home.</span></label><label class="opt-row"><input type="radio" name="Q25" value="B" data-rec="0" onchange="saveChoice('Q25', 'B')"><span class="opt-letter">B.</span><span>Hỗ trợ miễn phí chén đũa/nước sôi; riêng bếp nướng + than phụ thu nhẹ 50k–100k/bộ.</span></label><label class="opt-row"><input type="radio" name="Q25" value="C" data-rec="0" onchange="saveChoice('Q25', 'C')"><span class="opt-letter">C.</span><span>Khách đặt đồ ăn/combo của bếp Sky-View thì miễn phí 100% bếp, than, chén đũa; nếu tự mang đồ ăn mới phụ thu.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q25">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q25" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q25..." oninput="saveNote('Q25', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q26" data-q="Q26" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q26</span>
+            <h3 class="q-title">Khung giá thuê/mượn lẻ dụng cụ cho khách cắm trại tự túc</h3>
+          </div>
+          <p class="q-ask">Khách cắm tự túc thiếu vài món (bếp nướng, than, bàn ghế, đèn, bạt tăng, chăn gối lẻ) muốn thuê thêm thì có khung giá tham khảo không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đi tự túc rất hay quên than, thiếu 1 cái bếp nướng hoặc thiếu 2 chiếc ghế xếp.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q26" value="A" data-rec="1" onchange="saveChoice('Q26', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Có khung giá nhẹ tham khảo (vd: bếp nướng 50k, than 20k–30k/kg, bàn/ghế 20k–30k/cái, chăn/túi ngủ 50k — chỉnh số thật ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q26" value="B" data-rec="0" onchange="saveChoice('Q26', 'B')"><span class="opt-letter">B.</span><span>Tính trọn gói phụ thu hỗ trợ theo quy mô nhóm (nhóm nhỏ 2–4 người ~100k, nhóm đông 5–10 người ~200k–300k).</span></label><label class="opt-row"><input type="radio" name="Q26" value="C" data-rec="0" onchange="saveChoice('Q26', 'C')"><span class="opt-letter">C.</span><span>Không báo giá cứng trên Zalo — AI hỏi khách cần món gì + mấy người rồi chuyển anh Công báo trực tiếp.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q26">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q26" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q26..." oninput="saveNote('Q26', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q27" data-q="Q27" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q27</span>
+            <h3 class="q-title">Sử dụng điện chiếu sáng &amp; sạc thiết bị ngoài bãi cắm trại</h3>
+          </div>
+          <p class="q-ask">Khách cắm trại tự túc (0đ hoặc bãi 100k) muốn kéo dây điện thắp sáng lều, dùng quạt nhỏ hay sạc điện thoại có được không và có tính phí không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách hay mang theo quạt tích điện, đèn dây LED trang trí, ấm đun mini.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q27" value="A" data-rec="1" onchange="saveChoice('Q27', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Sạc điện thoại tại khu pha chế miễn phí; kéo dây điện chiếu sáng ra bãi 100k hỗ trợ miễn phí/phụ thu nhẹ (không dùng thiết bị công suất lớn như bếp từ/nồi lẩu điện).</span></label><label class="opt-row"><input type="radio" name="Q27" value="B" data-rec="0" onchange="saveChoice('Q27', 'B')"><span class="opt-letter">B.</span><span>Kéo điện ra bãi phụ thu 50k/lều/đêm (chỉ dùng đèn &amp; sạc pin, cấm bếp điện).</span></label><label class="opt-row"><input type="radio" name="Q27" value="C" data-rec="0" onchange="saveChoice('Q27', 'C')"><span class="opt-letter">C.</span><span>Bãi cắm trại không kéo điện lưới — khách tự mang đèn pin &amp; sạc dự phòng (sạc nhờ tại quầy pha chế).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q27">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q27" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q27..." oninput="saveNote('Q27', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q28" data-q="Q28" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q28</span>
+            <h3 class="q-title">Hỗ trợ nước sôi, đá viên, bảo quản đồ tươi trong tủ lạnh</h3>
+          </div>
+          <p class="q-ask">Khách tự mang thịt ướp BBQ hoặc sữa cho bé muốn gửi nhờ tủ lạnh, xin nước sôi pha mì/sữa hoặc mua đá viên thì tính thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tình huống cực hay gặp ở khách gia đình có em bé và nhóm cắm trại tự túc.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q28" value="A" data-rec="1" onchange="saveChoice('Q28', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Nước sôi pha sữa/trà cho bé &amp; gửi nhờ ít đồ nhỏ miễn phí; đá viên/đá cây bán đúng giá tạp hóa.</span></label><label class="opt-row"><input type="radio" name="Q28" value="B" data-rec="0" onchange="saveChoice('Q28', 'B')"><span class="opt-letter">B.</span><span>Hỗ trợ miễn phí toàn bộ cho khách thuê phòng/lều; khách bãi tự túc phụ thu nhẹ tiền đá/điện tủ mát.</span></label><label class="opt-row"><input type="radio" name="Q28" value="C" data-rec="0" onchange="saveChoice('Q28', 'C')"><span class="opt-letter">C.</span><span>Khách tự chuẩn bị thùng đá giữ nhiệt, home chỉ bán đá lạnh và nước uống.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q28">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q28" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q28..." oninput="saveNote('Q28', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q29" data-q="Q29" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q29</span>
+            <h3 class="q-title">Quy định bảo quản &amp; đền bù hư hỏng Lều / Đồ mượn</h3>
+          </div>
+          <p class="q-ask">Nếu khách vô tình làm rách lều, cháy tàn than thủng bạt/chăn nệm hoặc làm vỡ đồ dùng thì xử lý thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nên có quy tắc rõ để AI nhắc nhẹ khách giữ gìn đồ khi thuê lều.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q29" value="A" data-rec="1" onchange="saveChoice('Q29', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Không thu cọc thế chân khi nhận lều; nếu làm hư hỏng/rách cháy do bất cẩn thì đền theo chi phí sửa chữa/thay mới thực tế.</span></label><label class="opt-row"><input type="radio" name="Q29" value="B" data-rec="0" onchange="saveChoice('Q29', 'B')"><span class="opt-letter">B.</span><span>Giữ 1 CCCD đại diện khi mượn đồ/thuê lều, kiểm tra đồ nguyên vẹn khi trả.</span></label><label class="opt-row"><input type="radio" name="Q29" value="C" data-rec="0" onchange="saveChoice('Q29', 'C')"><span class="opt-letter">C.</span><span>Ghi rõ mức đền bù cụ thể theo bảng nội quy tại bãi.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q29">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q29" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q29..." oninput="saveNote('Q29', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q30" data-q="Q30" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q30</span>
+            <h3 class="q-title">Nguyên tắc AI báo giá các khoản &#x27;linh hoạt theo nhóm&#x27;</h3>
+          </div>
+          <p class="q-ask">Với những mục linh hoạt (như mượn nhiều đồ, thuê bãi đoàn lớn), anh Công muốn AI xử lý theo cách nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tránh việc AI tự bịa ra một con số không khớp ý anh Công lúc thanh toán.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q30" value="A" data-rec="1" onchange="saveChoice('Q30', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> AI báo mức tham khảo (nếu có) kèm câu &#x27;tùy số lượng người &amp; đồ mượn, anh Công sẽ báo mức hỗ trợ tốt nhất cho nhóm mình&#x27; rồi chuyển anh Công chốt.</span></label><label class="opt-row"><input type="radio" name="Q30" value="B" data-rec="0" onchange="saveChoice('Q30', 'B')"><span class="opt-letter">B.</span><span>AI gom đủ nhu cầu (số người + danh sách đồ cần mượn) rồi báo 1:1 về Zalo anh Công duyệt giá trước khi trả lời.</span></label><label class="opt-row"><input type="radio" name="Q30" value="C" data-rec="0" onchange="saveChoice('Q30', 'C')"><span class="opt-letter">C.</span><span>Chốt 1 bảng giá thuê lẻ cố định mọi món để AI tự tính 100% không cần hỏi lại.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q30">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q30" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q30..." oninput="saveNote('Q30', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-6">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 06 — Ẩm thực, Menu Món ăn Sky-View, Combo Đoàn &amp; Đồ ăn ngoài</h2>
+          <p class="sec-desc">Khai thác tối đa thế mạnh Menu Ẩm Thực cực ngon của Sky-View để tăng doanh thu ăn uống!</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q31" data-q="Q31" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q31</span>
+            <h3 class="q-title">Xác nhận dòng &#x27;Rau, khoai, bắp, tráng miệng: 350.000đ&#x27; trên Menu</h3>
+          </div>
+          <p class="q-ask">Trên ảnh Menu Ẩm Thực, dòng cuối mục Món Nướng ghi &#x27;Rau, khoai, bắp, tráng miệng ...... 350.000&#x27; — đây là combo rau củ + trái cây cho đoàn lớn hay có nhầm số 0/mức giá không ạ?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách soi menu rất kỹ, nếu 2 người thấy rau khoai bắp 350k sẽ thắc mắc ngay!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q31" value="A" data-rec="1" onchange="saveChoice('Q31', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Đúng là set đầy đủ rau củ nướng + khoai bắp + đĩa trái cây tráng miệng lớn cho bàn/đoàn (AI sẽ giải thích rõ khẩu phần khi khách hỏi).</span></label><label class="opt-row"><input type="radio" name="Q31" value="B" data-rec="0" onchange="saveChoice('Q31', 'B')"><span class="opt-letter">B.</span><span>Mức giá thực tế thấp hơn (vd 150k / theo phần — ghi giá chuẩn ở ô dưới để cập nhật AI &amp; Website).</span></label><label class="opt-row"><input type="radio" name="Q31" value="C" data-rec="0" onchange="saveChoice('Q31', 'C')"><span class="opt-letter">C.</span><span>Tính theo khẩu phần nhỏ/lớn từ 150k–350k tùy số người.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q31">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q31" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q31..." oninput="saveNote('Q31', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q32" data-q="Q32" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q32</span>
+            <h3 class="q-title">Khung giá Combo Ăn uống theo số người (BBQ / Lẩu / Tiệc)</h3>
+          </div>
+          <p class="q-ask">Bảng giá có ghi &#x27;ăn uống có combo tùy theo số lượng người&#x27; — anh Công có các gói mẫu (vd 200k–300k/người) để AI gợi ý nhanh cho khách không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách nhóm 6–10 người rất thích câu trả lời gọn kiểu: &#x27;Nhóm 6 người em gợi ý combo nướng + lẩu tầm 250k/người là ăn no nê luôn ạ!&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q32" value="A" data-rec="1" onchange="saveChoice('Q32', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Có khung gợi ý mẫu: Combo Nướng + Lẩu từ 200k–300k/người (nhóm từ 4 người trở lên) hoặc gọi lẻ đúng theo Menu đính kèm.</span></label><label class="opt-row"><input type="radio" name="Q32" value="B" data-rec="0" onchange="saveChoice('Q32', 'B')"><span class="opt-letter">B.</span><span>Khách tự chọn món trực tiếp trên ảnh Menu Ẩm Thực (AI gửi ảnh Menu + hỗ trợ tính tổng tiền bàn ăn).</span></label><label class="opt-row"><input type="radio" name="Q32" value="C" data-rec="0" onchange="saveChoice('Q32', 'C')"><span class="opt-letter">C.</span><span>Ghi rõ 2–3 gói combo cố định (Combo Cặp đôi / Combo Gia đình 4–6 người / Combo Đoàn) ở ô dưới.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q32">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q32" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q32..." oninput="saveNote('Q32', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q33" data-q="Q33" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q33</span>
+            <h3 class="q-title">Quy định đặt trước các món &#x27;Đặc sản Đồ Rừng / Gà đồi theo thời giá&#x27;</h3>
+          </div>
+          <p class="q-ask">Các món Gà H&#x27;mông, Gà tre, Gà ta, Bồ câu, đặc sản địa phương trên Menu cần đặt trước tối thiểu mấy tiếng, và AI báo &#x27;theo thời giá&#x27; thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách lên tới nơi 18h tối mới đòi ăn Gà H&#x27;mông tiềm ớt hiểm hoặc Cháo bồ câu thì bếp không kịp làm nếu chưa báo trước.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q33" value="A" data-rec="1" onchange="saveChoice('Q33', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Bắt buộc đặt trước tối thiểu 4–6 tiếng (hoặc từ hôm trước) để bếp chuẩn bị đồ tươi; AI báo rõ &#x27;theo thời giá hôm đó&#x27; và hỏi anh Công báo giá chính xác trước khi khách chốt.</span></label><label class="opt-row"><input type="radio" name="Q33" value="B" data-rec="0" onchange="saveChoice('Q33', 'B')"><span class="opt-letter">B.</span><span>Đặt trước tối thiểu 1 ngày và cọc trước 50% tiền đồ ăn đối với món đặc sản theo thời giá.</span></label><label class="opt-row"><input type="radio" name="Q33" value="C" data-rec="0" onchange="saveChoice('Q33', 'C')"><span class="opt-letter">C.</span><span>Chỉ cần báo trước lúc check-in 14h là kịp chuẩn bị cho bữa tối 18h–19h.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q33">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q33" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q33..." oninput="saveNote('Q33', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q34" data-q="Q34" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q34</span>
+            <h3 class="q-title">Thực đơn Ăn sáng &amp; Cà phê (giờ phục vụ &amp; giá bán lẻ)</h3>
+          </div>
+          <p class="q-ask">Bữa sáng + cà phê bao kèm cho Phòng WC trong (800k/1,5tr) gồm những món gì, phục vụ từ mấy giờ đến mấy giờ, và khách lều/phòng 500k muốn mua thêm thì giá bao nhiêu?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách dậy sớm 5h30 săn mây rất hay hỏi: &#x27;Mấy giờ có cà phê nóng với đồ ăn sáng vậy em?&#x27;</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q34" value="A" data-rec="1" onchange="saveChoice('Q34', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Phục vụ 6h30–9h30 sáng (mì/phở/bánh mì ốp la + 1 ly cà phê/trà nóng); khách lều/phòng 500k mua lẻ tầm 40k–60k/món + nước 25k–45k.</span></label><label class="opt-row"><input type="radio" name="Q34" value="B" data-rec="0" onchange="saveChoice('Q34', 'B')"><span class="opt-letter">B.</span><span>Phục vụ sớm từ 6h00 đón khách săn mây (ghi cụ thể món sáng &amp; giá lẻ ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q34" value="C" data-rec="0" onchange="saveChoice('Q34', 'C')"><span class="opt-letter">C.</span><span>Ăn sáng linh động theo món có sẵn tại khu pha chế (báo giá trực tiếp tại quầy).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q34">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q34" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q34..." oninput="saveNote('Q34', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q35" data-q="Q35" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q35</span>
+            <h3 class="q-title">Khách tự mang đồ ăn tươi sống / bia rượu từ ngoài vào</h3>
+          </div>
+          <p class="q-ask">Khách thuê Phòng hoặc thuê Lều tự mua thịt, hải sản, thùng bia mang từ ngoài vào tự nướng có thu phụ thu (phí dọn dẹp / phí mang đồ ngoài) không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Một trong những câu hỏi nhiều nhất của khách đi homestay &amp; camping ở Việt Nam!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q35" value="A" data-rec="1" onchange="saveChoice('Q35', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Khách cắm trại tự túc hoàn toàn miễn phí mang đồ ăn; khách thuê Phòng/Lều mang đồ ngoài tự nướng không thu phụ thu (hoặc chỉ phụ thu nhẹ 100k–200k nếu mượn bếp/nhờ dọn rửa nhiều).</span></label><label class="opt-row"><input type="radio" name="Q35" value="B" data-rec="0" onchange="saveChoice('Q35', 'B')"><span class="opt-letter">B.</span><span>Thoải mái mang đồ ăn &amp; nước uống ngoài vào miễn phí 100% cho mọi hạng khách, chỉ cần giữ vệ sinh chung.</span></label><label class="opt-row"><input type="radio" name="Q35" value="C" data-rec="0" onchange="saveChoice('Q35', 'C')"><span class="opt-letter">C.</span><span>Thu phụ thu mang đồ ăn ngoài cố định (ghi mức phụ thu theo nhóm/phòng ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q35">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q35" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q35..." oninput="saveNote('Q35', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q36" data-q="Q36" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q36</span>
+            <h3 class="q-title">Khách ăn chay, dị ứng thực phẩm &amp; đồ ăn cho trẻ nhỏ</h3>
+          </div>
+          <p class="q-ask">Bếp Sky-View có nhận làm món chay (rau bép xào tỏi, bí nụ, cơm chiên chay, lẩu nấm chay) hoặc nấu cháo trắng/trứng cho bé nhỏ không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nhiều gia đình có ông bà ăn chay hoặc bé 1–3 tuổi đi cùng rất quan tâm điểm này.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q36" value="A" data-rec="1" onchange="saveChoice('Q36', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Có — nhận làm các món rau xào, cơm/mì chay, lẩu chay và cháo cho bé nếu khách báo trước lúc đặt phòng.</span></label><label class="opt-row"><input type="radio" name="Q36" value="B" data-rec="0" onchange="saveChoice('Q36', 'B')"><span class="opt-letter">B.</span><span>Có các món rau sẵn trên Menu (rau bép, bí nụ xào tỏi), chưa làm được thực đơn thuần chay/Halal riêng biệt.</span></label><label class="opt-row"><input type="radio" name="Q36" value="C" data-rec="0" onchange="saveChoice('Q36', 'C')"><span class="opt-letter">C.</span><span>Khách ăn chay/có bé nhỏ có thể mượn khu bếp tự nấu đồ riêng theo khẩu vị.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q36">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q36" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q36..." oninput="saveNote('Q36', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-7">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 07 — Chính sách Đặt cọc, Đổi lịch, Hủy phòng &amp; Thời tiết Mưa bão</h2>
+          <p class="sec-desc">Bảo vệ doanh thu cho anh Công nhưng vẫn rõ ràng, công bằng để khách tin tưởng chuyển cọc ngay.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q37" data-q="Q37" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q37</span>
+            <h3 class="q-title">Mức đặt cọc giữ chỗ cho từng hạng mục</h3>
+          </div>
+          <p class="q-ask">Khách đặt Phòng (500k/800k/1,5tr), đặt Lều (300k–350k), Bãi 100k hoặc đặt trước Tiệc ăn uống cần cọc trước bao nhiêu?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cần 1 quy tắc dễ nhớ để AI tự động tính đúng số tiền cọc gửi khách ngay khi khách muốn chốt.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q37" value="A" data-rec="1" onchange="saveChoice('Q37', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Phòng/Nguyên căn: cọc 50% (hoặc 300k–500k/phòng) · Lều: cọc 50% (150k–200k/lều) · Bãi 100k/Đặt ăn đoàn: cọc 30%–50%.</span></label><label class="opt-row"><input type="radio" name="Q37" value="B" data-rec="0" onchange="saveChoice('Q37', 'B')"><span class="opt-letter">B.</span><span>Áp chung 1 mức gọn: Cọc 50% tổng tiền dự kiến cho tất cả các đơn đặt phòng, lều và đặt bàn tiệc.</span></label><label class="opt-row"><input type="radio" name="Q37" value="C" data-rec="0" onchange="saveChoice('Q37', 'C')"><span class="opt-letter">C.</span><span>Mức cọc riêng theo từng loại (anh Công ghi rõ ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q37">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q37" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q37..." oninput="saveNote('Q37', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q38" data-q="Q38" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q38</span>
+            <h3 class="q-title">Có giữ phòng/lều không cọc không? Thời hạn chờ chuyển cọc</h3>
+          </div>
+          <p class="q-ask">Nếu khách nói &#x27;giữ giùm anh 1 căn/2 lều tới tối anh chuyển khoản&#x27; hoặc &#x27;lên nơi trả tiền mặt 100%&#x27; thì AI trả lời thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cuối tuần rất hay gặp khách xin giữ chỗ miệng rồi tới sát giờ hủy làm mất khách khác.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q38" value="A" data-rec="1" onchange="saveChoice('Q38', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Chỉ chốt giữ phòng/lều khi nhận được tiền cọc; tạm giữ tối đa 1–2 tiếng trong lúc khách thao tác chuyển khoản, sau đó hệ thống tự nhả nếu chưa cọc.</span></label><label class="opt-row"><input type="radio" name="Q38" value="B" data-rec="0" onchange="saveChoice('Q38', 'B')"><span class="opt-letter">B.</span><span>Ngày thường có thể linh động giữ không cọc nếu khách xác nhận chắc chắn; Thứ 7/CN &amp; Lễ bắt buộc cọc trước.</span></label><label class="opt-row"><input type="radio" name="Q38" value="C" data-rec="0" onchange="saveChoice('Q38', 'C')"><span class="opt-letter">C.</span><span>Mọi đơn đặt phòng/lều đều bắt buộc chuyển cọc trước mới khóa lịch trên App Booking.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q38">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q38" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q38..." oninput="saveNote('Q38', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q39" data-q="Q39" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q39</span>
+            <h3 class="q-title">Chính sách Đổi ngày &amp; Hủy phòng / Bảo lưu cọc</h3>
+          </div>
+          <p class="q-ask">Khách đã cọc nhưng bận đột xuất muốn dời ngày hoặc hủy thì phải báo trước mấy ngày? Tiền cọc được bảo lưu bao lâu?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Quy định rõ ngay trước khi cọc giúp giảm 95% tranh cãi khi khách đổi ý.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q39" value="A" data-rec="1" onchange="saveChoice('Q39', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Báo trước ≥3 ngày: hỗ trợ dời lịch 1 lần miễn phí (bảo lưu cọc trong 30–60 ngày, trừ Lễ/Tết) · Báo dưới 3 ngày hoặc không đến: không hoàn cọc.</span></label><label class="opt-row"><input type="radio" name="Q39" value="B" data-rec="0" onchange="saveChoice('Q39', 'B')"><span class="opt-letter">B.</span><span>Báo trước ≥5–7 ngày: hỗ trợ đổi ngày 1 lần hoặc hoàn 50% cọc · Dưới 5 ngày: không hoàn/không dời.</span></label><label class="opt-row"><input type="radio" name="Q39" value="C" data-rec="0" onchange="saveChoice('Q39', 'C')"><span class="opt-letter">C.</span><span>Không hoàn tiền cọc trong mọi trường hợp; chỉ hỗ trợ dời ngày nếu báo trước ≥3 ngày (không áp dụng cuối tuần/Lễ).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q39">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q39" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q39..." oninput="saveNote('Q39', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q40" data-q="Q40" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q40</span>
+            <h3 class="q-title">Xử lý khi Trời mưa lớn / Bão khiến khách không cắm trại được</h3>
+          </div>
+          <p class="q-ask">Đặc thù cắm trại: nếu khách đã cọc Lều (300k–350k) hoặc Bãi (100k) mà đúng tối đó trời mưa bão lớn không ngủ lều được thì xử lý sao?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Đây là nỗi lo số 1 của khách đặt cắm trại — có chính sách rõ sẽ giúp khách chốt cọc cực nhanh!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q40" value="A" data-rec="1" onchange="saveChoice('Q40', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Nếu còn phòng trống: ưu tiên chuyển khách lên Phòng WC ngoài (500k) hoặc WC trong (800k) chỉ bù phần chênh lệch; nếu hết phòng hoặc đường sạt lở thì bảo lưu cọc dời ngày miễn phí.</span></label><label class="opt-row"><input type="radio" name="Q40" value="B" data-rec="0" onchange="saveChoice('Q40', 'B')"><span class="opt-letter">B.</span><span>Bảo lưu cọc dời sang ngày nắng đẹp trong vòng 60 ngày (hoặc chuyển lên phòng nếu còn trống).</span></label><label class="opt-row"><input type="radio" name="Q40" value="C" data-rec="0" onchange="saveChoice('Q40', 'C')"><span class="opt-letter">C.</span><span>Mưa nhẹ vẫn dựng lều có bạt tăng chống mưa; chỉ cho dời ngày khi có cảnh báo mưa bão lớn/nguy hiểm.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q40">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q40" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q40..." oninput="saveNote('Q40', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q41" data-q="Q41" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q41</span>
+            <h3 class="q-title">Thay đổi tăng/giảm số người sát ngày check-in</h3>
+          </div>
+          <p class="q-ask">Nhóm đặt 6 người (phòng/bãi/combo ăn) nhưng sát ngày bận còn 4 người — hoặc phát sinh thêm 2 người đi ké — tính tiền thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đoàn trẻ hay chốt 8 người lúc đặt rồi phút chót rớt mất 2 bạn.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q41" value="A" data-rec="1" onchange="saveChoice('Q41', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Tiền bãi/người tính đúng theo số người thực tế tới; riêng phần đồ ăn đã đặt trước báo giảm trước ≥24h mới điều chỉnh (sát giờ bếp đã mua đồ vẫn tính đủ).</span></label><label class="opt-row"><input type="radio" name="Q41" value="B" data-rec="0" onchange="saveChoice('Q41', 'B')"><span class="opt-letter">B.</span><span>Linh động tính đúng số người thực tế đến, miễn báo trước ít nhất 12 tiếng.</span></label><label class="opt-row"><input type="radio" name="Q41" value="C" data-rec="0" onchange="saveChoice('Q41', 'C')"><span class="opt-letter">C.</span><span>Tiền phòng/lều cố định theo số căn đã chốt; tiền đồ ăn giảm sát ngày vẫn thu 50%–100% chi phí nguyên liệu.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q41">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q41" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q41..." oninput="saveNote('Q41', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q42" data-q="Q42" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q42</span>
+            <h3 class="q-title">Xác minh biên lai chuyển khoản &amp; Lỗi chuyển thiếu/chuyển nhầm</h3>
+          </div>
+          <p class="q-ask">Khi khách nhắn &#x27;đã chuyển cọc rồi&#x27; nhưng chưa gửi ảnh biên lai (hoặc tiền chưa nổi tài khoản), AI xác nhận thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Chống bẫy giả bill hoặc khách chuyển nhầm STK.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q42" value="A" data-rec="1" onchange="saveChoice('Q42', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> AI luôn xin ảnh biên lai chuyển khoản và báo &#x27;chờ anh Công xác nhận tiền nổi tài khoản xong bên em gửi tin nhắn chốt phòng chính thức ngay ạ&#x27; (AI không bao giờ tự xác nhận đã nhận tiền).</span></label><label class="opt-row"><input type="radio" name="Q42" value="B" data-rec="0" onchange="saveChoice('Q42', 'B')"><span class="opt-letter">B.</span><span>Gửi kèm mã QR tự động đối soát, chỉ xác nhận khi chủ home tick đã nhận trên App Booking.</span></label><label class="opt-row"><input type="radio" name="Q42" value="C" data-rec="0" onchange="saveChoice('Q42', 'C')"><span class="opt-letter">C.</span><span>Cả A và B — khóa chặt nguyên tắc 2 lớp: Khách gửi bill + Chủ xác nhận tiền vào tài khoản.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q42">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q42" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q42..." oninput="saveNote('Q42', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-8">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 08 — Giờ giấc Check-in / Check-out, Nhận sớm / Trả trễ &amp; Khách ghé chơi</h2>
+          <p class="sec-desc">Rõ ràng khung giờ để vận hành trơn tru, kịp dọn phòng &amp; dựng lều cho lượt khách kế tiếp.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q43" data-q="Q43" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q43</span>
+            <h3 class="q-title">Giờ Check-in &amp; Check-out chuẩn cho Phòng và cho Lều/Bãi</h3>
+          </div>
+          <p class="q-ask">Giờ nhận – trả tiêu chuẩn của Phòng nghỉ và của Lều/Bãi cắm trại là mấy giờ?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách cắm trại thường muốn lên sớm từ 14h–15h để kịp dựng lều đón hoàng hôn và sáng hôm sau 9h–10h săn mây xong mới nhổ trại.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q43" value="A" data-rec="1" onchange="saveChoice('Q43', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Nhận phòng/lều từ 14h00 · Trả phòng/lều trước 11h00–12h00 hôm sau (linh động nếu không kẹt lượt khách tiếp theo).</span></label><label class="opt-row"><input type="radio" name="Q43" value="B" data-rec="0" onchange="saveChoice('Q43', 'B')"><span class="opt-letter">B.</span><span>Phòng nghỉ: 14h00–12h00 · Lều/Bãi cắm trại: thoải mái từ 13h00 đến 11h00 hôm sau.</span></label><label class="opt-row"><input type="radio" name="Q43" value="C" data-rec="0" onchange="saveChoice('Q43', 'C')"><span class="opt-letter">C.</span><span>Khung giờ riêng của Sky-View (anh Công ghi rõ ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q43">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q43" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q43..." oninput="saveNote('Q43', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q44" data-q="Q44" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q44</span>
+            <h3 class="q-title">Khách đi xe đêm tới sớm (5h–9h sáng) săn mây &amp; gửi đồ</h3>
+          </div>
+          <p class="q-ask">Khách từ Sài Gòn đi xe đêm lên tới lúc 6h–7h sáng muốn gửi balo, rửa mặt, uống cà phê đợi nhận phòng/lều (hoặc xin nhận sớm luôn) tính thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tình huống cực phổ biến với các điểm săn mây vùng cao.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q44" value="A" data-rec="1" onchange="saveChoice('Q44', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Gửi hành lý &amp; ngồi khu pha chế uống cà phê ngắm mây miễn phí; nếu phòng/lều đã trống cho nhận sớm linh động (từ 10h–11h miễn phí; sớm 5h–9h phụ thu 30%–50% giá phòng).</span></label><label class="opt-row"><input type="radio" name="Q44" value="B" data-rec="0" onchange="saveChoice('Q44', 'B')"><span class="opt-letter">B.</span><span>Nếu đêm trước trống phòng thì hỗ trợ cho vào nghỉ sớm miễn phí (hoặc phụ thu nhẹ 100k–200k tiền dọn sớm).</span></label><label class="opt-row"><input type="radio" name="Q44" value="C" data-rec="0" onchange="saveChoice('Q44', 'C')"><span class="opt-letter">C.</span><span>Nhận sớm trước 9h tính 50% giá phòng/lều; từ 9h–12h tính 30% giá phòng/lều.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q44">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q44" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q44..." oninput="saveNote('Q44', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q45" data-q="Q45" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q45</span>
+            <h3 class="q-title">Phụ thu trả phòng / trả lều trễ</h3>
+          </div>
+          <p class="q-ask">Khách muốn ở chơi thêm tới 14h–17h chiều mới về (nếu hôm đó không có khách mới đặt nối tiếp) tính phí ra sao?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nhiều nhóm muốn ăn trưa xong ngủ trưa 1 giấc rồi chiều mát mới chạy xe về.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q45" value="A" data-rec="1" onchange="saveChoice('Q45', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Trễ 1 tiếng miễn phí nếu trống lịch; trễ tới 15h phụ thu 30%, tới 18h phụ thu 50%, sau 18h tính 100% đêm mới.</span></label><label class="opt-row"><input type="radio" name="Q45" value="B" data-rec="0" onchange="saveChoice('Q45', 'B')"><span class="opt-letter">B.</span><span>Phụ thu cố định theo giờ: 50k/giờ đối với lều, 100k/giờ đối với phòng (nếu không kẹt khách mới).</span></label><label class="opt-row"><input type="radio" name="Q45" value="C" data-rec="0" onchange="saveChoice('Q45', 'C')"><span class="opt-letter">C.</span><span>Cuối tuần phải trả đúng giờ để kịp dọn dẹp; ngày thường linh động báo anh Công duyệt.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q45">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q45" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q45..." oninput="saveNote('Q45', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q46" data-q="Q46" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q46</span>
+            <h3 class="q-title">Nhận phòng / dựng lều khuya (sau 22h đêm)</h3>
+          </div>
+          <p class="q-ask">Khách chạy xe từ xa lên trễ lúc 22h30–23h30 mới tới nơi thì còn người mở cổng, giao phòng/lều không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tránh việc khách đặt rồi chạy đêm tới nơi cổng khóa không gọi được ai.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q46" value="A" data-rec="1" onchange="saveChoice('Q46', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Vẫn nhận nếu khách đã đặt cọc và báo trước giờ đến để nhân viên thức chờ; ưu tiên nhận trước 22h để tránh ồn khu lều.</span></label><label class="opt-row"><input type="radio" name="Q46" value="B" data-rec="0" onchange="saveChoice('Q46', 'B')"><span class="opt-letter">B.</span><span>Có người trực 24/24 đón khách mọi giờ, chỉ cần gọi Hotline trước 30 phút khi gần tới.</span></label><label class="opt-row"><input type="radio" name="Q46" value="C" data-rec="0" onchange="saveChoice('Q46', 'C')"><span class="opt-letter">C.</span><span>Ngưng nhận khách dựng lều mới sau 21h30 (tối khó dựng &amp; ồn); riêng khách Phòng có cọc trước vẫn đón tới 23h.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q46">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q46" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q46..." oninput="saveNote('Q46', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q47" data-q="Q47" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q47</span>
+            <h3 class="q-title">Khách vãng lai chỉ ghé uống cà phê / săn mây / ăn trưa không ngủ lại</h3>
+          </div>
+          <p class="q-ask">Khách đi ngang chỉ muốn ghé khu pha chế uống cà phê săn mây sáng, chụp ảnh hoặc đặt bàn ăn trưa theo Menu (không lưu trú qua đêm) có đón không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Đây là nguồn thu rất tốt cho khu pha chế &amp; bếp Ẩm Thực ban ngày!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q47" value="A" data-rec="1" onchange="saveChoice('Q47', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Hoan nghênh đón khách vãng lai uống cà phê, săn mây &amp; đặt bàn ăn theo Menu mỗi ngày (không thu vé cổng, chỉ tính tiền nước/món ăn).</span></label><label class="opt-row"><input type="radio" name="Q47" value="B" data-rec="0" onchange="saveChoice('Q47', 'B')"><span class="opt-letter">B.</span><span>Có đón khách cà phê &amp; ăn uống, nhưng chỉ tiếp ở khu pha chế/sân chung (không vào khu phòng ngủ).</span></label><label class="opt-row"><input type="radio" name="Q47" value="C" data-rec="0" onchange="saveChoice('Q47', 'C')"><span class="opt-letter">C.</span><span>Chỉ nhận khách đặt bàn ăn/cà phê có hẹn trước để đảm bảo không gian yên tĩnh cho khách lưu trú.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q47">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q47" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q47..." oninput="saveNote('Q47', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q48" data-q="Q48" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q48</span>
+            <h3 class="q-title">Bạn bè của khách ở lại ăn tối cùng rồi về (không ngủ qua đêm)</h3>
+          </div>
+          <p class="q-ask">Khách đang thuê Phòng/Lều có bạn bè ở gần ghé lên ăn tối chung từ 18h–21h rồi về không ngủ lại thì có phụ thu không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách rất hay rủ thêm 1–2 người bạn địa phương lên nhậu tối chung.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q48" value="A" data-rec="1" onchange="saveChoice('Q48', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Hoàn toàn được nếu đăng ký trước với chủ bãi và về trước 22h: gọi đồ ăn/nước bình thường, không thu thêm phí lưu trú (nếu tự mang đồ ăn ngoài thì phụ thu 50k–100k/người).</span></label><label class="opt-row"><input type="radio" name="Q48" value="B" data-rec="0" onchange="saveChoice('Q48', 'B')"><span class="opt-letter">B.</span><span>Phụ thu khách ghé chơi ban đêm 50k–100k/người và bắt buộc rời khu trước 22h.</span></label><label class="opt-row"><input type="radio" name="Q48" value="C" data-rec="0" onchange="saveChoice('Q48', 'C')"><span class="opt-letter">C.</span><span>Không nhận khách ngoài vào khu vực phòng ngủ/lều sau 20h tối.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q48">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q48" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q48..." oninput="saveNote('Q48', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-9">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 09 — Tiện nghi Phòng ốc, Khu Bếp riêng, Nhà tắm chung &amp; Wi-Fi</h2>
+          <p class="sec-desc">Trả lời chính xác từng chi tiết nhỏ khách hay hỏi trước khi chốt để không bị hụt hẫng khi tới nơi.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q49" data-q="Q49" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q49</span>
+            <h3 class="q-title">Danh mục tiện nghi thật bên trong Phòng WC trong &amp; Phòng WC ngoài</h3>
+          </div>
+          <p class="q-ask">Phòng WC trong (800k) và Phòng WC ngoài (500k) có sẵn những tiện nghi nào (máy lạnh, quạt, nước nóng, máy sấy tóc, khăn tắm, dầu gội, bàn chải, ấm đun, tủ lạnh)?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách nữ và gia đình có bé nhỏ hỏi cực kỹ về máy sấy tóc, máy lạnh/quạt và nước nóng!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q49" value="A" data-rec="1" onchange="saveChoice('Q49', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Khí hậu mát mẻ quanh năm nên dùng quạt (không máy lạnh), có đủ nước nóng, khăn tắm, đồ vệ sinh cá nhân, ấm siêu tốc &amp; máy sấy tóc (ghi cụ thể thêm ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q49" value="B" data-rec="0" onchange="saveChoice('Q49', 'B')"><span class="opt-letter">B.</span><span>Có đầy đủ cả máy lạnh 2 chiều/quạt, nước nóng, máy sấy tóc, tủ lạnh mini, khăn &amp; đồ cá nhân.</span></label><label class="opt-row"><input type="radio" name="Q49" value="C" data-rec="0" onchange="saveChoice('Q49', 'C')"><span class="opt-letter">C.</span><span>Phòng WC trong có đủ tiện nghi cao cấp + bếp riêng; Phòng WC ngoài tiện nghi cơ bản (ghi rõ ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q49">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q49" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q49..." oninput="saveNote('Q49', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q50" data-q="Q50" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q50</span>
+            <h3 class="q-title">Quy định sử dụng Khu bếp gas riêng trong ảnh (#06–#07)</h3>
+          </div>
+          <p class="q-ask">Khách thuê Nguyên căn / Phòng WC trong dùng bếp gas, nồi chảo, chén bát có sẵn trong căn để tự nấu ăn có tính phụ thu gas/dọn rửa không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nhìn ảnh #06–#07 thấy bếp gas âm &amp; bồn rửa rất sạch đẹp nên khách gia đình chắc chắn sẽ hỏi ngay!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q50" value="A" data-rec="1" onchange="saveChoice('Q50', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Miễn phí sử dụng bếp để nấu ăn nhẹ / nấu cháo cho bé, khách tự dọn rửa sạch sẽ sau khi dùng (nếu nhờ nhân viên dọn rửa phụ thu 100k–150k).</span></label><label class="opt-row"><input type="radio" name="Q50" value="B" data-rec="0" onchange="saveChoice('Q50', 'B')"><span class="opt-letter">B.</span><span>Miễn phí 100% bếp gas &amp; dụng cụ nấu nướng cho khách thuê Nguyên căn 1,5tr.</span></label><label class="opt-row"><input type="radio" name="Q50" value="C" data-rec="0" onchange="saveChoice('Q50', 'C')"><span class="opt-letter">C.</span><span>Phụ thu phí gas &amp; vệ sinh bếp 100k–200k/đêm nếu khách tự nấu tiệc lớn.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q50">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q50" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q50..." oninput="saveNote('Q50', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q51" data-q="Q51" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q51</span>
+            <h3 class="q-title">Chất lượng Khu nhà tắm &amp; WC chung cho Bãi cắm trại &amp; Phòng 500k</h3>
+          </div>
+          <p class="q-ask">Khu nhà tắm &amp; WC chung có tổng cộng mấy buồng, có máy nước nóng 24/24 và đèn chiếu sáng ban đêm không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nỗi lo lớn nhất của khách đi cắm trại &amp; ở phòng WC ngoài là nhà tắm lạnh, thiếu buồng phải xếp hàng hoặc tối om ban đêm.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q51" value="A" data-rec="1" onchange="saveChoice('Q51', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Có đủ nhiều buồng sạch sẽ, máy nước nóng ổn định 24/24, lối đi có đèn sáng an toàn ban đêm (ghi số buồng ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q51" value="B" data-rec="0" onchange="saveChoice('Q51', 'B')"><span class="opt-letter">B.</span><span>Có nước nóng đầy đủ, tách riêng khu nam/nữ (hoặc tách nhà tắm và WC riêng để không phải chờ lâu).</span></label><label class="opt-row"><input type="radio" name="Q51" value="C" data-rec="0" onchange="saveChoice('Q51', 'C')"><span class="opt-letter">C.</span><span>Chi tiết thực tế số buồng &amp; khoảng cách từ bãi/phòng WC ngoài tới nhà tắm (ghi ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q51">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q51" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q51..." oninput="saveNote('Q51', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q52" data-q="Q52" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q52</span>
+            <h3 class="q-title">Tốc độ Wi-Fi &amp; Sóng điện thoại 4G tại Phòng và ngoài Bãi lều</h3>
+          </div>
+          <p class="q-ask">Wi-Fi có phủ tốt trong tất cả các phòng và ngoài bãi cắm trại không? Khách làm việc từ xa (họp Zoom/gửi file) có ổn không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nhiều khách đi workation ngày thường hoặc livestream săn mây hỏi rất kỹ sóng Wi-Fi/4G.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q52" value="A" data-rec="1" onchange="saveChoice('Q52', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Wi-Fi tốc độ cao phủ mạnh toàn bộ khu phòng &amp; khu pha chế; ngoài bãi lều có Wi-Fi khu gần nhà gỗ &amp; sóng 4G Viettel/Vina/Mobi rất mạnh.</span></label><label class="opt-row"><input type="radio" name="Q52" value="B" data-rec="0" onchange="saveChoice('Q52', 'B')"><span class="opt-letter">B.</span><span>Wi-Fi chỉ phủ trong khu phòng &amp; khu pha chế; ngoài bãi cắm trại khách dùng 4G ổn định.</span></label><label class="opt-row"><input type="radio" name="Q52" value="C" data-rec="0" onchange="saveChoice('Q52', 'C')"><span class="opt-letter">C.</span><span>Có Wi-Fi phủ khắp cả bãi lẫn phòng, làm việc online/Zoom thoải mái.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q52">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q52" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q52..." oninput="saveNote('Q52', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q53" data-q="Q53" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q53</span>
+            <h3 class="q-title">Khí hậu ban đêm, côn trùng &amp; độ ấm của chăn nệm trong Lều</h3>
+          </div>
+          <p class="q-ask">Nhiệt độ ban đêm ở Sky-View thường khoảng bao nhiêu độ? Chăn nệm trong lều có đủ ấm không và khách cần chuẩn bị thêm gì?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> AI tư vấn thật tâm kiểu &#x27;đêm xuống tầm 16–18 độ hơi se lạnh, anh chị mang thêm áo khoác mỏng nha&#x27; cực kỳ ghi điểm với khách!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q53" value="A" data-rec="1" onchange="saveChoice('Q53', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Đêm se lạnh dễ chịu (~16–19°C), lều đã trang bị sẵn nệm dày + chăn ấm + gối; khuyên khách mang áo khoác nhẹ &amp; vớ khi đi săn mây sớm.</span></label><label class="opt-row"><input type="radio" name="Q53" value="B" data-rec="0" onchange="saveChoice('Q53', 'B')"><span class="opt-letter">B.</span><span>Trời mát mẻ không quá lạnh (~18–22°C), chăn nệm lều gọn nhẹ sạch sẽ, có sẵn nhang/xịt chống muỗi hỗ trợ.</span></label><label class="opt-row"><input type="radio" name="Q53" value="C" data-rec="0" onchange="saveChoice('Q53', 'C')"><span class="opt-letter">C.</span><span>Ghi rõ nhiệt độ thực tế &amp; lưu ý đặc thù mùa mưa/mùa khô của khu anh Công ở ô dưới.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q53">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q53" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q53..." oninput="saveNote('Q53', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q54" data-q="Q54" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q54</span>
+            <h3 class="q-title">Đồ khách để quên &amp; Hỗ trợ gửi trả sau Check-out</h3>
+          </div>
+          <p class="q-ask">Nếu khách về tới nhà mới phát hiện để quên ví, sạc điện thoại, áo khoác tại Sky-View thì bên mình hỗ trợ gửi lại thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tạo sự chuyên nghiệp và tin cậy ngay từ khâu hậu mãi.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q54" value="A" data-rec="1" onchange="saveChoice('Q54', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Nhân viên kiểm tra cất giữ cẩn thận, chụp ảnh xác nhận qua Zalo và gửi chuyển phát nhanh/nhà xe về tận nơi (khách thanh toán phí ship).</span></label><label class="opt-row"><input type="radio" name="Q54" value="B" data-rec="0" onchange="saveChoice('Q54', 'B')"><span class="opt-letter">B.</span><span>Giữ đồ tối đa 30 ngày tại quầy, gửi nhà xe khách chỉ định khi khách liên hệ.</span></label><label class="opt-row"><input type="radio" name="Q54" value="C" data-rec="0" onchange="saveChoice('Q54', 'C')"><span class="opt-letter">C.</span><span>Hỗ trợ gửi trả ngay trong ngày nếu là giấy tờ quan trọng (CCCD/ví/điện thoại).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q54">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q54" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q54..." oninput="saveNote('Q54', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-10">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 10 — Đường đi, Bãi đậu xe, Phương tiện &amp; Điểm tham quan gần Sky-View</h2>
+          <p class="sec-desc">Giúp khách hình dung rõ đường lên đồi, yên tâm lái xe nhà hoặc bắt xe khách tới tận nơi.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q55" data-q="Q55" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q55</span>
+            <h3 class="q-title">Đường vào Sky-View — Xe 4 chỗ, 7 chỗ, 16 chỗ vào tận nơi được không?</h3>
+          </div>
+          <p class="q-ask">Đường vào Sky-View là đường nhựa/bê tông hay đường đất? Xe sedan gầm thấp, xe 7 chỗ, xe 16 chỗ có chạy thẳng vào tận sân/bãi được không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Câu hỏi quyết định với các gia đình đi xe riêng hoặc đoàn công ty thuê xe 16 chỗ!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q55" value="A" data-rec="1" onchange="saveChoice('Q55', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Xe máy, ô tô 4–7 chỗ (kể cả gầm thấp) chạy thẳng tận sân dễ dàng; xe 16 chỗ vào tận nơi / dừng cách bao nhiêu mét (ghi rõ ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q55" value="B" data-rec="0" onchange="saveChoice('Q55', 'B')"><span class="opt-letter">B.</span><span>Đường bê tông thoáng rộng, tất cả các loại xe từ xe máy đến 16–29 chỗ vào tận bãi thoải mái.</span></label><label class="opt-row"><input type="radio" name="Q55" value="C" data-rec="0" onchange="saveChoice('Q55', 'C')"><span class="opt-letter">C.</span><span>Đoạn cuối hơi dốc/hẹp — xe máy &amp; ô tô gầm cao (7 chỗ/bán tải) vào tận nơi, xe 16 chỗ/gầm thấp đậu bãi ngoài có xe trung chuyển.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q55">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q55" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q55..." oninput="saveNote('Q55', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q56" data-q="Q56" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q56</span>
+            <h3 class="q-title">Bãi đậu xe qua đêm, an ninh &amp; Sạc xe điện (VinFast)</h3>
+          </div>
+          <p class="q-ask">Bãi đậu xe ô tô &amp; xe máy tại Sky-View có miễn phí, an toàn qua đêm không? Có hỗ trợ cắm sạc chậm (220V) cho xe ô tô điện VinFast không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Lượng khách lái xe điện VinFast đi du lịch cuối tuần đang tăng rất nhanh.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q56" value="A" data-rec="1" onchange="saveChoice('Q56', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Đậu xe ô tô/xe máy ngay trong khuôn viên miễn phí &amp; có người trông/camera an ninh; hỗ trợ cắm sạc xe điện 220V (phụ thu nhẹ tiền điện hoặc miễn phí).</span></label><label class="opt-row"><input type="radio" name="Q56" value="B" data-rec="0" onchange="saveChoice('Q56', 'B')"><span class="opt-letter">B.</span><span>Đậu xe miễn phí an toàn 100%, nhưng hiện chưa hỗ trợ sạc ô tô điện (AI chỉ trạm sạc VinFast gần nhất).</span></label><label class="opt-row"><input type="radio" name="Q56" value="C" data-rec="0" onchange="saveChoice('Q56', 'C')"><span class="opt-letter">C.</span><span>Ghi chi tiết sức chứa bãi đậu xe (tối đa mấy ô tô) ở ô dưới.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q56">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q56" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q56..." oninput="saveNote('Q56', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q57" data-q="Q57" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q57</span>
+            <h3 class="q-title">Hướng dẫn di chuyển bằng Xe khách / Limousine / Sân bay</h3>
+          </div>
+          <p class="q-ask">Khách không đi xe riêng mà đi xe khách (Thành Bưởi / Phương Trang / Limousine từ TP.HCM hoặc từ sân bay gần nhất) thì xuống bến nào, đi taxi/xe ôm vào hết bao nhiêu phút?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Rất nhiều nhóm bạn trẻ &amp; cặp đôi đi xe khách lên cần hướng dẫn đoạn cuối cực chi tiết.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q57" value="A" data-rec="1" onchange="saveChoice('Q57', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Điền tên bến xe gần nhất + khoảng cách (km/phút) + hỗ trợ gọi taxi/xe trung chuyển uy tín giá hợp lý cho khách.</span></label><label class="opt-row"><input type="radio" name="Q57" value="B" data-rec="0" onchange="saveChoice('Q57', 'B')"><span class="opt-letter">B.</span><span>Có dịch vụ xe đón/tiễn từ trung tâm/bến xe với mức phí cố định (ghi giá ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q57" value="C" data-rec="0" onchange="saveChoice('Q57', 'C')"><span class="opt-letter">C.</span><span>Xe Limousine trung chuyển đưa đón tận cổng Sky-View.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q57">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q57" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q57..." oninput="saveNote('Q57', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q58" data-q="Q58" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q58</span>
+            <h3 class="q-title">Đoàn Mô tô phân khối lớn (PKL) &amp; Phượt thủ xe máy</h3>
+          </div>
+          <p class="q-ask">Nhóm phượt xe máy hoặc đoàn mô tô phân khối lớn (8–10 xe) muốn lên cắm trại có nhận không và lưu ý gì?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách PKL chi tiêu ăn uống rất tốt nhưng cần quy tắc không nẹt pô khu nghỉ dưỡng.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q58" value="A" data-rec="1" onchange="saveChoice('Q58', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Hoan nghênh đón đoàn xe máy/PKL — có bãi đậu gọn gàng; chỉ nhắc nhẹ tắt máy/không nẹt pô trong khuôn viên từ 21h–7h sáng để tôn trọng khách phòng.</span></label><label class="opt-row"><input type="radio" name="Q58" value="B" data-rec="0" onchange="saveChoice('Q58', 'B')"><span class="opt-letter">B.</span><span>Nhận nhóm nhỏ tối đa 5–6 xe máy để đảm bảo yên tĩnh.</span></label><label class="opt-row"><input type="radio" name="Q58" value="C" data-rec="0" onchange="saveChoice('Q58', 'C')"><span class="opt-letter">C.</span><span>Thoải mái đón đoàn lớn nếu bao nguyên khu hoặc cắm ở khu bãi riêng.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q58">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q58" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q58..." oninput="saveNote('Q58', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q59" data-q="Q59" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q59</span>
+            <h3 class="q-title">Top 3–5 điểm tham quan / check-in gần Sky-View</h3>
+          </div>
+          <p class="q-ask">Xung quanh Sky-View (bán kính 5–20 phút chạy xe) có những điểm chơi, thác, đồi chè, chùa, hồ hay quán ăn nào nổi tiếng để AI gợi ý lịch trình cho khách?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> AI gợi ý lịch trình 2N1Đ chu đáo sẽ tăng tỷ lệ khách chốt phòng lên rất cao!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q59" value="A" data-rec="1" onchange="saveChoice('Q59', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Điền 3–5 địa điểm gần nhất + khoảng thời gian chạy xe (phút) ở ô ý riêng bên dưới để nạp vào cẩm nang AI.</span></label><label class="opt-row"><input type="radio" name="Q59" value="B" data-rec="0" onchange="saveChoice('Q59', 'B')"><span class="opt-letter">B.</span><span>Điểm nhấn chính là săn mây, nghỉ dưỡng &amp; tiệc nướng ngay tại Sky-View (ít cần đi xa) + 1–2 điểm nổi tiếng lân cận.</span></label><label class="opt-row"><input type="radio" name="Q59" value="C" data-rec="0" onchange="saveChoice('Q59', 'C')"><span class="opt-letter">C.</span><span>Nhờ bên anh Thiện tự tra bản đồ quanh tọa độ Google Maps của Sky-View rồi gửi anh Công duyệt.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q59">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q59" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q59..." oninput="saveNote('Q59', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q60" data-q="Q60" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q60</span>
+            <h3 class="q-title">Quy tắc tư vấn về &#x27;Săn mây&#x27; &amp; Thời tiết (chống cam kết 100%)</h3>
+          </div>
+          <p class="q-ask">Khách hay hỏi: &#x27;Tuần này lên chắc chắn có biển mây không em? Không có mây có giảm giá không?&#x27; — AI trả lời theo hướng nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Luật sống còn để tránh khách quay lại khiếu nại đòi hoàn tiền nếu hôm đó trời trong không có mây.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q60" value="A" data-rec="1" onchange="saveChoice('Q60', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Tư vấn trung thực: Sky-View có góc view săn mây cực đẹp (đặc biệt sáng sớm 5h30–7h sau ngày có sương/mưa nhẹ), nhưng mây phụ thuộc thời tiết tự nhiên nên không cam kết 100% và không hoàn tiền nếu không có mây.</span></label><label class="opt-row"><input type="radio" name="Q60" value="B" data-rec="0" onchange="saveChoice('Q60', 'B')"><span class="opt-letter">B.</span><span>Giống phương án A + chủ động cập nhật tình hình thời tiết/mây thực tế 1–2 ngày trước chuyến đi nếu khách hỏi.</span></label><label class="opt-row"><input type="radio" name="Q60" value="C" data-rec="0" onchange="saveChoice('Q60', 'C')"><span class="opt-letter">C.</span><span>Giữ ngắn gọn: báo mùa mây đẹp nhất trong năm và khung giờ săn mây lý tưởng 5h30–7h.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q60">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q60" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q60..." oninput="saveNote('Q60', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-11">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 11 — Pháp lý, CCCD, An ninh, Loa kéo, Lửa trại, Thú cưng &amp; PCCC</h2>
+          <p class="sec-desc">Hàng rào pháp lý &amp; an toàn bảo vệ anh Công và giữ trải nghiệm văn minh cho mọi khách.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q61" data-q="Q61" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q61</span>
+            <h3 class="q-title">Bắt buộc CCCD / Hộ chiếu &amp; Khai báo tạm trú (cả Phòng lẫn Lều)</h3>
+          </div>
+          <p class="q-ask">Tất cả khách lưu trú qua đêm (kể cả khách cắm trại khu miễn phí 0đ) đều bắt buộc trình CCCD/VNeID hoặc Hộ chiếu để khai báo tạm trú đúng pháp luật đúng không ạ?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Khách đôi khi hỏi &#x27;không cần đưa CCCD được không em?&#x27; — AI phải từ chối dứt khoát và lịch sự.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q61" value="A" data-rec="1" onchange="saveChoice('Q61', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> BẮT BUỘC 100% mọi khách qua đêm (cả phòng, lều và bãi miễn phí) phải xuất trình CCCD/VNeID/Hộ chiếu để khai báo tạm trú (chụp xong trả lại giấy tờ ngay).</span></label><label class="opt-row"><input type="radio" name="Q61" value="B" data-rec="0" onchange="saveChoice('Q61', 'B')"><span class="opt-letter">B.</span><span>Bắt buộc trình giấy tờ cho khách phòng &amp; thuê lều; khu bãi cũng đăng ký đầy đủ thông tin đại diện &amp; thành viên theo quy định địa phương.</span></label><label class="opt-row"><input type="radio" name="Q61" value="C" data-rec="0" onchange="saveChoice('Q61', 'C')"><span class="opt-letter">C.</span><span>Yêu cầu giữ 1 CCCD bản chính đến lúc trả phòng/lều (hoặc chụp lưu hệ thống theo luật).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q61">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q61" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q61..." oninput="saveNote('Q61', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q62" data-q="Q62" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q62</span>
+            <h3 class="q-title">Nhóm học sinh / khách chưa đủ 18 tuổi tự đi cắm trại</h3>
+          </div>
+          <p class="q-ask">Nhóm học sinh cấp 3 (16–17 tuổi) tự đi cắm trại hoặc thuê phòng không có người lớn đi kèm thì Sky-View có nhận không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Rủi ro pháp lý rất lớn nếu không có luật cứng cho AI.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q62" value="A" data-rec="1" onchange="saveChoice('Q62', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> KHÔNG nhận khách dưới 18 tuổi lưu trú qua đêm nếu không có cha mẹ/người giám hộ đi cùng (hoặc văn bản/xác nhận trực tiếp của phụ huynh + đủ CCCD theo quy định).</span></label><label class="opt-row"><input type="radio" name="Q62" value="B" data-rec="0" onchange="saveChoice('Q62', 'B')"><span class="opt-letter">B.</span><span>Tuyệt đối chỉ nhận người đại diện đặt phòng/lều đủ 18 tuổi trở lên và có CCCD hợp lệ.</span></label><label class="opt-row"><input type="radio" name="Q62" value="C" data-rec="0" onchange="saveChoice('Q62', 'C')"><span class="opt-letter">C.</span><span>Chuyển trực tiếp anh Công xét duyệt từng trường hợp, AI không tự nhận.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q62">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q62" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q62..." oninput="saveNote('Q62', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q63" data-q="Q63" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q63</span>
+            <h3 class="q-title">Quy định Loa kéo / Âm thanh &amp; Giờ yên tĩnh ban đêm</h3>
+          </div>
+          <p class="q-ask">Khách cắm trại và khách phòng có được mang loa kéo hát karaoke không? Nếu có thì tắt lúc mấy giờ để không ảnh hưởng khu phòng nghỉ &amp; hàng xóm?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nguồn gốc của 80% khiếu nại giữa các nhóm khách tại khu Camping + Homestay!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q63" value="A" data-rec="1" onchange="saveChoice('Q63', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Cho phép mở nhạc/hát loa vừa phải ngoài khu bãi đến đúng 21h30–22h00, sau 22h bắt buộc tắt loa giữ yên tĩnh chung.</span></label><label class="opt-row"><input type="radio" name="Q63" value="B" data-rec="0" onchange="saveChoice('Q63', 'B')"><span class="opt-letter">B.</span><span>Chỉ cho phép mở loa bluetooth nhỏ nghe riêng trong nhóm, KHÔNG nhận hát karaoke loa kéo công suất lớn.</span></label><label class="opt-row"><input type="radio" name="Q63" value="C" data-rec="0" onchange="saveChoice('Q63', 'C')"><span class="opt-letter">C.</span><span>Chỉ cho hát loa kéo tới 22h khi khách bao nguyên khu; ngày thường có nhiều nhóm ghép tắt lúc 21h30.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q63">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q63" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q63..." oninput="saveNote('Q63', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q64" data-q="Q64" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q64</span>
+            <h3 class="q-title">An toàn PCCC: Đốt lửa trại, Bếp gas mini trong lều &amp; Pháo hoa</h3>
+          </div>
+          <p class="q-ask">Quy định về đốt lửa trại ngoài bãi, mang bếp gas mini/bếp than vào trong lều/phòng gỗ, và đốt pháo hoa/pháo sáng thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cực kỳ quan trọng với khu có lều vải &amp; nhà ốp gỗ!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q64" value="A" data-rec="1" onchange="saveChoice('Q64', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> CẤM TUYỆT ĐỐI bếp than/bếp gas mini bên trong lều &amp; phòng gỗ, CẤM pháo nổ/đèn trời; đốt lửa trại chỉ thực hiện đúng khu bếp lửa quy định &amp; có dập lửa an toàn.</span></label><label class="opt-row"><input type="radio" name="Q64" value="B" data-rec="0" onchange="saveChoice('Q64', 'B')"><span class="opt-letter">B.</span><span>Không cho khách tự đốt lửa trại dưới nền cỏ/bãi; chỉ nướng bằng bếp chuyên dụng có chân cao.</span></label><label class="opt-row"><input type="radio" name="Q64" value="C" data-rec="0" onchange="saveChoice('Q64', 'C')"><span class="opt-letter">C.</span><span>Có hỗ trợ dịch vụ lửa trại an toàn cho đoàn (ghi giá củi/lửa trại nếu có ở ô dưới).</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q64">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q64" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q64..." oninput="saveNote('Q64', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q65" data-q="Q65" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q65</span>
+            <h3 class="q-title">Chính sách Thú cưng (Chó / Mèo) tại Bãi cắm trại vs Phòng nghỉ</h3>
+          </div>
+          <p class="q-ask">Khách đi cắm trại rất hay dắt theo cún cưng — Sky-View có cho mang thú cưng ra bãi cắm trại không, và có cho vào Phòng nghỉ (500k/800k/1,5tr) không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Mô hình camping có lợi thế lớn nếu phân tách rõ khu bãi vs khu phòng!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q65" value="A" data-rec="1" onchange="saveChoice('Q65', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Bãi cắm trại/Lều: ĐƯỢC mang thú cưng (có dây xích/rọ mõm nếu lớn &amp; tự dọn vệ sinh) · Khu Phòng nghỉ (500k–1,5tr): KHÔNG cho thú cưng lên giường/vào phòng để giữ sạch mùi.</span></label><label class="opt-row"><input type="radio" name="Q65" value="B" data-rec="0" onchange="saveChoice('Q65', 'B')"><span class="opt-letter">B.</span><span>Cho phép thú cưng nhỏ thân thiện ở cả bãi và phòng (phụ thu vệ sinh 100k–200k/bé, không cho lên giường nệm).</span></label><label class="opt-row"><input type="radio" name="Q65" value="C" data-rec="0" onchange="saveChoice('Q65', 'C')"><span class="opt-letter">C.</span><span>Không nhận thú cưng ở toàn bộ khuôn viên Sky-View.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q65">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q65" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q65..." oninput="saveNote('Q65', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q66" data-q="Q66" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q66</span>
+            <h3 class="q-title">Hóa đơn đỏ VAT &amp; Chứng từ thanh toán công ty</h3>
+          </div>
+          <p class="q-ask">Đoàn công ty đặt phòng/tiệc ăn hỏi xuất hóa đơn đỏ VAT thì bên Sky-View có xuất được không, hay cấp phiếu thu/bảng kê chi tiết?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Các đoàn 10–20 người đi team building hay hỏi ngay câu này.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q66" value="A" data-rec="1" onchange="saveChoice('Q66', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Hiện chưa xuất hóa đơn đỏ VAT; hỗ trợ cấp tin nhắn xác nhận cọc + phiếu thu/bảng kê chi tiết từng khoản (có chữ ký chủ khu) để thanh toán nội bộ.</span></label><label class="opt-row"><input type="radio" name="Q66" value="B" data-rec="0" onchange="saveChoice('Q66', 'B')"><span class="opt-letter">B.</span><span>Có hỗ trợ xuất hóa đơn VAT hộ kinh doanh/doanh nghiệp (cộng thêm thuế VAT theo quy định).</span></label><label class="opt-row"><input type="radio" name="Q66" value="C" data-rec="0" onchange="saveChoice('Q66', 'C')"><span class="opt-letter">C.</span><span>Chỉ cung cấp bảng kê chi tiết qua Zalo và biên nhận thanh toán tại quầy.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q66">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q66" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q66..." oninput="saveNote('Q66', this.value)" />
+          </div>
+        </div>
+    </section>
+    <section class="sec-block" id="bang-12">
+      <div class="sec-head">
+        <div>
+          <h2>BẢNG 12 — Khách quốc tế, Khủng hoảng, Hợp tác KOC, Luật Facebook &amp; Gu Website</h2>
+          <p class="sec-desc">Chốt các quy tắc nâng cao giúp hệ thống AI &amp; Marketing của Sky-View vận hành an toàn, chuyên nghiệp dài hạn.</p>
+        </div>
+        <span class="sec-badge">6 câu</span>
+      </div>
+      
+        <div class="q-card" id="card-Q67" data-q="Q67" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q67</span>
+            <h3 class="q-title">Thanh toán &amp; Cọc cho Khách Quốc tế (không có ngân hàng Việt Nam)</h3>
+          </div>
+          <p class="q-ask">Nếu khách nước ngoài nhắn tiếng Anh/Hàn/Trung hỏi đặt phòng/lều mà không có tài khoản ngân hàng VN để chuyển VietQR thì xử lý sao?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Trợ lý AI hỗ trợ tư vấn đa ngôn ngữ tự động — chỉ cần chốt cách thanh toán cho khách Tây.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q67" value="A" data-rec="1" onchange="saveChoice('Q67', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Không cần cọc ngân hàng VN nếu khách không có: cho đặt giữ chỗ có xác nhận vé bay/hộ chiếu và thanh toán 100% tiền mặt VND tại quầy (hoặc nhờ người quen/khách sạn tại VN chuyển cọc).</span></label><label class="opt-row"><input type="radio" name="Q67" value="B" data-rec="0" onchange="saveChoice('Q67', 'B')"><span class="opt-letter">B.</span><span>Hỗ trợ thanh toán qua thẻ Visa/Mastercard / PayPal / Wise (nếu anh Công có sẵn tài khoản nhận).</span></label><label class="opt-row"><input type="radio" name="Q67" value="C" data-rec="0" onchange="saveChoice('Q67', 'C')"><span class="opt-letter">C.</span><span>Mọi ca khách quốc tế AI vẫn tư vấn giá/phòng tự động bằng ngôn ngữ của khách, đến bước thanh toán báo 1:1 cho anh Công xử lý.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q67">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q67" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q67..." oninput="saveNote('Q67', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q68" data-q="Q68" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q68</span>
+            <h3 class="q-title">Xử lý Khủng hoảng: Khiếu nại tại chỗ &amp; Dọa đánh giá 1 sao / Bóc phốt</h3>
+          </div>
+          <p class="q-ask">Nếu có khách bực bội khiếu nại hoặc dọa bóc phốt Facebook/TikTok để ép giảm giá hoặc đòi hoàn cọc sai quy định, AI ứng xử thế nào?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Nguyên tắc vàng: AI tuyệt đối không cãi tay đôi, không tự hứa đền tiền, và chuyển chủ xử lý ngay!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q68" value="A" data-rec="1" onchange="saveChoice('Q68', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> AI giữ thái độ bình tĩnh, lắng nghe, xin lỗi vì trải nghiệm chưa trọn vẹn, KHÔNG đôi co/KHÔNG tự ý hoàn tiền, và bắn cảnh báo khẩn 1:1 ngay về Zalo anh Công giải quyết.</span></label><label class="opt-row"><input type="radio" name="Q68" value="B" data-rec="0" onchange="saveChoice('Q68', 'B')"><span class="opt-letter">B.</span><span>Giống phương án A + xin số điện thoại để anh Công gọi trực tiếp cho khách trong 5–10 phút.</span></label><label class="opt-row"><input type="radio" name="Q68" value="C" data-rec="0" onchange="saveChoice('Q68', 'C')"><span class="opt-letter">C.</span><span>Khóa tự trả lời ngay lập tức khi phát hiện khách chửi thề/đe dọa, đẩy 100% sang anh Công.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q68">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q68" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q68..." oninput="saveNote('Q68', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q69" data-q="Q69" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q69</span>
+            <h3 class="q-title">Hợp tác KOL / KOC xin trải nghiệm miễn phí &amp; Tiệc sự kiện ngoài trời</h3>
+          </div>
+          <p class="q-ask">Khi có TikToker/Reviewer nhắn xin tặng 1 đêm phòng/lều đổi clip review, hoặc khách hỏi tổ chức tiệc sinh nhật/cầu hôn 25–30 người tại bãi thì AI trả lời sao?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Cơ hội quảng bá tốt nhưng AI không bao giờ được tự gật đầu tặng phòng!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q69" value="A" data-rec="1" onchange="saveChoice('Q69', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> AI cảm ơn lịch sự, hỏi thông tin kênh (link TikTok/FB + lượng follow + kịch bản đề xuất) hoặc quy mô tiệc rồi chuyển toàn bộ về Zalo anh Công tự quyết.</span></label><label class="opt-row"><input type="radio" name="Q69" value="B" data-rec="0" onchange="saveChoice('Q69', 'B')"><span class="opt-letter">B.</span><span>Từ chối khéo các yêu cầu ở miễn phí; chỉ nhận tổ chức tiệc sự kiện có tính phí trọn gói.</span></label><label class="opt-row"><input type="radio" name="Q69" value="C" data-rec="0" onchange="saveChoice('Q69', 'C')"><span class="opt-letter">C.</span><span>Ưu tiên chào đón KOC uy tín (&gt;50k follow) vào ngày thường (T2–T5), chuyển anh Công duyệt trực tiếp.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q69">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q69" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q69..." oninput="saveNote('Q69', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q70" data-q="Q70" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q70</span>
+            <h3 class="q-title">Luật an toàn khi AI tự đăng bài Facebook công khai (Ẩn món đồ rừng)</h3>
+          </div>
+          <p class="q-ask">Trong Menu có mục Đặc Sản Đồ Rừng (Rắn, Baba, Dúi, Cuốc-Sê) — Facebook quét rất gắt nội dung liên quan động vật hoang dã dễ làm bóp tương tác hoặc khóa Fanpage. Anh đồng ý bật luật bảo vệ này không?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Rất quan trọng: Gửi ảnh Menu trong chat Zalo 1:1 riêng tư thì bình thường, nhưng bài đăng công khai trên Facebook phải sạch chính sách Meta!</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q70" value="A" data-rec="1" onchange="saveChoice('Q70', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> ĐỒNG Ý 100%: Bài đăng Facebook công khai &amp; Website chỉ quảng bá Săn mây, Cắm trại 0đ, Lều, Phòng view kính, Nướng BBQ, Lẩu, Gà đồi; tuyệt đối KHÔNG viết tên rắn/dúi/baba/cuốc lên bài Facebook công khai.</span></label><label class="opt-row"><input type="radio" name="Q70" value="B" data-rec="0" onchange="saveChoice('Q70', 'B')"><span class="opt-letter">B.</span><span>Chỉ nhắc chung &#x27;ẩm thực đặc sản địa phương đặt trước&#x27; trên Facebook/Website, khách quan tâm sẽ gửi Menu chi tiết qua Zalo.</span></label><label class="opt-row"><input type="radio" name="Q70" value="C" data-rec="0" onchange="saveChoice('Q70', 'C')"><span class="opt-letter">C.</span><span>Ẩn luôn mục đồ rừng khỏi ảnh Menu trên Website công khai, chỉ gửi bản Menu đầy đủ qua Zalo khi khách hỏi trực tiếp.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q70">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q70" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q70..." oninput="saveNote('Q70', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q71" data-q="Q71" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q71</span>
+            <h3 class="q-title">Giọng điệu &amp; Phong cách xưng hô của Trợ lý AI Sky-View</h3>
+          </div>
+          <p class="q-ask">Anh Công muốn Trợ lý AI nhắn tin với khách theo phong cách nào để đúng chất nhất với Sky-View — Thiên Đường Mây?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Tạo thiện cảm đặc trưng riêng, không bị giống giọng máy móc cứng nhắc.</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q71" value="A" data-rec="1" onchange="saveChoice('Q71', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Thân thiện, nhiệt tình, gần gũi đúng chất dân camping &amp; miền cao (xưng &#x27;em / anh chị&#x27;, dùng &#x27;dạ / ạ&#x27; gọn gàng, ngắn ý dễ đọc).</span></label><label class="opt-row"><input type="radio" name="Q71" value="B" data-rec="0" onchange="saveChoice('Q71', 'B')"><span class="opt-letter">B.</span><span>Lịch sự, tinh tế, chuyên nghiệp như quản gia resort nghỉ dưỡng cao cấp.</span></label><label class="opt-row"><input type="radio" name="Q71" value="C" data-rec="0" onchange="saveChoice('Q71', 'C')"><span class="opt-letter">C.</span><span>Trẻ trung, nhanh gọn, bắt trend nhẹ hợp tệp khách phượt &amp; nhóm bạn Gen Z.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q71">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q71" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q71..." oninput="saveNote('Q71', this.value)" />
+          </div>
+        </div>
+        <div class="q-card" id="card-Q72" data-q="Q72" data-rec="A">
+          <div class="q-top">
+            <span class="q-code">Q72</span>
+            <h3 class="q-title">Lựa chọn Phong cách Website trong 10 bản Demo &amp; Điểm muốn chỉnh sửa</h3>
+          </div>
+          <p class="q-ask">Sau khi xem qua 10 bản Website Demo đa phong cách bên anh Thiện gửi kèm, anh Công ưng ý nhất mẫu nào (từ Mẫu 01 đến Mẫu 10) để hoàn thiện bản chạy thật?</p>
+          <div class="ex-box"><span class="ex-tag">Bối cảnh thực tế:</span> Anh Công có thể chọn 1 mẫu thích nhất hoặc ghép ý thích (vd: thích màu của Mẫu 01 nhưng thích công cụ tính tiền của Mẫu 05!).</div>
+          <div class="opt-list"><label class="opt-row is-rec"><input type="radio" name="Q72" value="A" data-rec="1" onchange="saveChoice('Q72', 'A')"><span class="opt-letter">A.</span><span><span class="star-pill">★ Khuyên dùng</span> Chọn 1 mẫu ưng nhất trong 10 bản Demo (ghi rõ số Mẫu 01–10 ở ô ý riêng bên dưới).</span></label><label class="opt-row"><input type="radio" name="Q72" value="B" data-rec="0" onchange="saveChoice('Q72', 'B')"><span class="opt-letter">B.</span><span>Kết hợp giao diện của 1 mẫu + tính năng tính tiền/đặt thực đơn của mẫu khác (ghi rõ ở ô dưới).</span></label><label class="opt-row"><input type="radio" name="Q72" value="C" data-rec="0" onchange="saveChoice('Q72', 'C')"><span class="opt-letter">C.</span><span>Nhờ bên anh Thiện tư vấn mẫu tối ưu chuyển đổi cao nhất cho tệp khách Camping + Homestay.</span></label></div>
+          <div class="custom-box">
+            <label for="note-Q72">Ý riêng / Thông tin cụ thể của anh Công (tùy chọn):</label>
+            <input id="note-Q72" type="text" placeholder="Nhập thông tin thực tế hoặc ghi chú riêng cho Q72..." oninput="saveNote('Q72', this.value)" />
+          </div>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="copy-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <h3>Kết quả chốt 12 Bảng — Sky-View Thiên Đường Mây</h3>
+    <p id="modal-msg"></p>
+    <textarea id="zalo-output" readonly></textarea>
+    <div class="modal-actions">
+      <button onclick="selectAndCopy()" class="zalo-btn">📋 Sao chép lại</button>
+      <button onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "sky_view_12_bang_v1";
+const TOTAL = 72;
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch {}
+}
+function updateProgress() {
+  const st = loadState();
+  let done = 0;
+  for (let i = 1; i <= TOTAL; i++) {
+    const k = "Q" + String(i).padStart(2, "0");
+    const has = st[k] && (st[k].choice || (st[k].custom && st[k].custom.trim()));
+    const card = document.getElementById("card-" + k);
+    if (has) { done++; if (card) card.classList.add("done"); }
+    else { if (card) card.classList.remove("done"); }
+  }
+  document.getElementById("prog-text").textContent = done + " / " + TOTAL + " câu";
+  document.getElementById("prog-fill").style.width = Math.round((done / TOTAL) * 100) + "%";
+}
+function saveChoice(q, val) {
+  const st = loadState();
+  st[q] = st[q] || {};
+  st[q].choice = val;
+  saveState(st);
+  updateProgress();
+}
+function saveNote(q, val) {
+  const st = loadState();
+  st[q] = st[q] || {};
+  st[q].custom = val;
+  saveState(st);
+  updateProgress();
+}
+function selectAllRecommended() {
+  const st = loadState();
+  document.querySelectorAll(".q-card").forEach(card => {
+    const q = card.dataset.q;
+    const rec = card.dataset.rec || "A";
+    st[q] = st[q] || {};
+    if (!st[q].choice) {
+      st[q].choice = rec;
+      const radio = card.querySelector('input[type="radio"][value="' + rec + '"]');
+      if (radio) radio.checked = true;
+    }
+  });
+  saveState(st);
+  updateProgress();
+  showToast("Đã chọn sẵn toàn bộ phương án ★ Khuyên dùng!");
+}
+function resetAll() {
+  if (!confirm("Xóa toàn bộ lựa chọn hiện tại để điền lại từ đầu?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.custom-box input').forEach(i => i.value = "");
+  updateProgress();
+  showToast("Đã làm mới phiếu!");
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+function buildZaloText() {
+  const st = loadState();
+  let done = 0;
+  const pairs = [], notes = [];
+  for (let i = 1; i <= TOTAL; i++) {
+    const k = "Q" + String(i).padStart(2, "0");
+    const c = st[k] && st[k].choice ? st[k].choice : "-";
+    const n = st[k] && st[k].custom ? st[k].custom.trim() : "";
+    if (c !== "-" || n) done++;
+    pairs.push(k + ":" + c);
+    if (n) notes.push(k + ": " + n);
+  }
+  let lines = ["=== CHỐT 12 BẢNG SKY-VIEW THIÊN ĐƯỜNG MÂY (" + done + "/" + TOTAL + ") ==="];
+  for (let i = 0; i < pairs.length; i += 6) {
+    lines.push(pairs.slice(i, i + 6).join(" | "));
+  }
+  if (notes.length) {
+    lines.push("--- GHI CHÚ & SỐ LIỆU RIÊNG CỦA ANH CÔNG ---");
+    lines = lines.concat(notes);
+  }
+  return { text: lines.join("\n"), done };
+}
+function copyForZalo() {
+  const { text, done } = buildZaloText();
+  document.getElementById("zalo-output").value = text;
+  document.getElementById("copy-modal").style.display = "flex";
+  document.getElementById("modal-msg").innerHTML = done < TOTAL
+    ? "Đã chọn <b>" + done + "/" + TOTAL + " câu</b>. Anh có thể bấm <b>★ Chọn hết gợi ý</b> trước hoặc copy gửi luôn phần đã chọn qua Zalo:"
+    : "Đã chọn đủ <b>" + done + "/" + TOTAL + " câu</b> và tự động sao chép! Anh mở Zalo bấm <b>Dán (Paste)</b> gửi lại anh Thiện là xong ạ.";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("Đã copy kết quả! Dán gửi Zalo ngay.")).catch(() => selectAndCopy());
+  } else { selectAndCopy(); }
+}
+function selectAndCopy() {
+  const ta = document.getElementById("zalo-output");
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); showToast("Đã sao chép kết quả!"); } catch { showToast("Chạm giữ khung chữ để sao chép."); }
+}
+function closeModal() { document.getElementById("copy-modal").style.display = "none"; }
+function init() {
+  const st = loadState();
+  for (let i = 1; i <= TOTAL; i++) {
+    const k = "Q" + String(i).padStart(2, "0");
+    if (st[k] && st[k].choice) {
+      const r = document.querySelector('input[name="' + k + '"][value="' + st[k].choice + '"]');
+      if (r) r.checked = true;
+    }
+    if (st[k] && st[k].custom) {
+      const inp = document.getElementById("note-" + k);
+      if (inp) inp.value = st[k].custom;
+    }
+  }
+  updateProgress();
+}
+init();
+</script>
+</body>
+</html>

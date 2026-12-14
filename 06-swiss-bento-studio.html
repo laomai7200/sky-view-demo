@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky-View — Thiên Đường Mây | Lưới Bento Kiến Trúc Xem Nhanh</title>
+  <meta name="description" content="Toàn cảnh Sky-View — Thiên Đường Mây trong một lưới Bento kiến trúc: Cắm trại tự túc 0đ, lều 300k–350k, phòng 500k–1,5tr, ảnh phòng thật, thực đơn và đặt chỗ Zalo anh Công." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F1F3F5;
+      --tile: #FFFFFF;
+      --ink: #12151A;
+      --ink-soft: #434B56;
+      --ink-muted: #6A7380;
+      --emerald: #0F7A52;
+      --emerald-dark: #0B6141;
+      --emerald-tint: #E8F5EE;
+      --gold: #B8862B;
+      --gold-dark: #8E651B;
+      --gold-tint: #FBF4E4;
+      --line: #DDE2E7;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 14px;
+      --gap: 14px;
+      --max: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      padding: 14px 0 40px;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell {
+      width: min(100% - 28px, var(--max));
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+
+    /* Compact Swiss Top Bar */
+    .studio-bar {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .back-demo:hover {
+      border-color: var(--ink);
+      background: var(--tile);
+    }
+
+    .bar-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bar-brand strong {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .bar-brand span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-link {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .bar-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .bar-cta {
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--tile);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+    }
+
+    .bar-cta:hover {
+      background: var(--emerald);
+    }
+
+    /* 12-Column Architectural Bento Matrix */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .tile {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* Tile 1: Monumental Hero Cloud Tile */
+    .tile-hero {
+      grid-column: span 7;
+      grid-row: span 2;
+      padding: 0;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: var(--ink);
+      color: var(--tile);
+    }
+
+    .hero-photo-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-photo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.35s ease;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 21, 26, 0.18) 0%, rgba(18, 21, 26, 0.1) 42%, rgba(18, 21, 26, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    .hero-top-controls {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-scene-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(18, 21, 26, 0.62);
+      backdrop-filter: blur(8px);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 100%;
+    }
+
+    .hero-pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-pill.active {
+      background: var(--tile);
+      color: var(--ink);
+    }
+
+    .hero-zoom-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(18, 21, 26, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--tile);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hero-zoom-btn:hover {
+      background: var(--ink);
+    }
+
+    .hero-caption-box {
+      position: relative;
+      z-index: 3;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-caption-box h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      max-width: 17ch;
+    }
+
+    .hero-caption-box p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 52ch;
+    }
+
+    /* Tile 2: Featured 0đ Free Self-Camping Tile (Forest Emerald) */
+    .tile-emerald {
+      grid-column: span 5;
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: var(--tile);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .emerald-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .emerald-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .emerald-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 4px;
+    }
+
+    .mega-price {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 3vw, 2.85rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .emerald-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .emerald-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .emerald-foot {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .emerald-foot-info {
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .emerald-foot-info strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    .btn-on-emerald {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--tile);
+      color: var(--emerald-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-on-emerald:hover {
+      background: var(--emerald-tint);
+    }
+
+    /* Tile 3 & Tile 4: Split Tents 300k-350k & Room External WC 500k */
+    .tile-tents {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tile-ext-room {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tile-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .tile-big-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-row strong {
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .tile-action-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tile-action-btn:hover {
+      border-color: var(--ink);
+      background: var(--tile);
+    }
+
+    /* Tile 5: Private WC Rooms 800k & Whole House 1,5tr (Warm Gold Accent) */
+    .tile-gold-rooms {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .gold-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gold-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .gold-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      border: 1px solid rgba(184, 134, 43, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .room-tier-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tier-box {
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .tier-box:hover {
+      border-color: var(--gold);
+      background: var(--gold-tint);
+    }
+
+    .tier-box-price {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .tier-box-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tier-box-desc {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .room-thumbs-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-photo-btn {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+    }
+
+    .mini-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mini-photo-btn span {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(18, 21, 26, 0.76);
+      color: var(--tile);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    /* Tile 6: Horizontal Sliding Room & Kitchen Gallery */
+    .tile-gallery {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .gallery-head p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sq-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 1rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .sq-arrow:hover {
+      border-color: var(--ink);
+      background: var(--tile);
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .slide-tile {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-tile.wide {
+      flex: 0 0 320px;
+    }
+
+    .slide-tile-media {
+      height: 210px;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .slide-tile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .slide-tile:hover .slide-tile-media img {
+      transform: scale(1.04);
+    }
+
+    .slide-tile-cap {
+      padding: 10px 12px;
+      background: var(--tile);
+    }
+
+    .slide-tile-cap strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-tile-cap span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tile 7: Interactive Tabbed Culinary Menu */
+    .tile-menu {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-tile-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-tile-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-orig-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 134, 43, 0.45);
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .menu-orig-btn:hover {
+      background: var(--gold);
+      color: var(--tile);
+    }
+
+    .bento-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bento-tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .bento-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--tile);
+    }
+
+    .menu-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .menu-chip-row {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .menu-chip-row:hover {
+      border-color: var(--emerald);
+      background: var(--tile);
+    }
+
+    .menu-chip-row.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-tint);
+    }
+
+    .menu-chip-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .menu-chip-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    .menu-tick {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--tile);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+    }
+
+    .menu-chip-row.selected .menu-tick {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--tile);
+    }
+
+    .menu-hint-bar {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Tile 8: Dark Carbon Ink Quick Zalo Booking Tile */
+    .tile-booking {
+      grid-column: span 5;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--tile);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .booking-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .booking-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .booking-head span {
+      font-size: 0.78rem;
+      color: #9AA4B2;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .b-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .b-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .b-field.full {
+      grid-column: span 2;
+    }
+
+    .b-label {
+      font-size: 0.76rem;
+      color: #9AA4B2;
+      font-weight: 500;
+    }
+
+    .b-select, .b-input {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-dark);
+      background: #1C212A;
+      color: var(--tile);
+      font-size: 0.86rem;
+      color-scheme: dark;
+    }
+
+    .b-select:focus, .b-input:focus {
+      border-color: var(--emerald);
+      outline: none;
+    }
+
+    .b-shower-row {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-dark);
+      background: #1C212A;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .b-shower-row input {
+      accent-color: #24B47E;
+      width: 16px;
+      height: 16px;
+    }
+
+    .picked-dishes-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #1A2029;
+      border: 1px solid var(--line-dark);
+      font-size: 0.79rem;
+      color: #C7CFD9;
+      line-height: 1.45;
+    }
+
+    .b-summary-bar {
+      padding-top: 12px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .b-summary-bar span {
+      font-size: 0.84rem;
+      color: #9AA4B2;
+    }
+
+    .b-summary-bar strong {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #4AD9A0;
+    }
+
+    .zalo-copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 9px;
+      background: var(--emerald);
+      color: var(--tile);
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      transition: background-color 0.16s ease;
+    }
+
+    .zalo-copy-btn:hover {
+      background: #149364;
+    }
+
+    .b-copy-status {
+      font-size: 0.8rem;
+      color: #4AD9A0;
+      text-align: center;
+      min-height: 1.25em;
+    }
+
+    /* Tile 9: Full-width Compact Utility Strip */
+    .tile-strip {
+      grid-column: span 12;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .strip-col {
+      padding-right: 14px;
+      border-right: 1px solid var(--line);
+    }
+
+    .strip-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .strip-col strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .strip-col span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Lightbox */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(18, 21, 26, 0.93);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .lb-backdrop.open {
+      display: flex;
+    }
+
+    .lb-header {
+      width: min(100%, 1040px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--tile);
+      font-size: 0.88rem;
+    }
+
+    .lb-close-btn {
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--tile);
+      font-weight: 600;
+    }
+
+    .lb-body {
+      position: relative;
+      width: min(100%, 1040px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-body img {
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lb-dir {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--tile);
+      font-size: 1.3rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-dir.prev { left: 4px; }
+    .lb-dir.next { right: 4px; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .tile-hero { grid-column: span 12; grid-row: span 1; min-height: 380px; }
+      .tile-emerald { grid-column: span 6; }
+      .tile-tents { grid-column: span 3; }
+      .tile-ext-room { grid-column: span 3; }
+      .tile-gold-rooms { grid-column: span 12; }
+      .tile-gallery { grid-column: span 12; }
+      .tile-menu { grid-column: span 7; }
+      .tile-booking { grid-column: span 5; }
+    }
+
+    @media (max-width: 820px) {
+      .tile-emerald,
+      .tile-tents,
+      .tile-ext-room,
+      .tile-menu,
+      .tile-booking {
+        grid-column: span 12;
+      }
+
+      .bar-link {
+        display: none;
+      }
+
+      .tile-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 12px;
+      }
+
+      .strip-col:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .shell {
+        width: calc(100% - 20px);
+      }
+
+      .studio-bar {
+        padding: 10px 12px;
+      }
+
+      .bar-left {
+        gap: 10px;
+      }
+
+      .bar-brand span {
+        display: none;
+      }
+
+      .tile {
+        padding: 16px;
+      }
+
+      .room-tier-cards,
+      .menu-grid-2,
+      .b-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .b-field.full,
+      .b-shower-row {
+        grid-column: span 1;
+      }
+
+      .hero-top-controls {
+        flex-wrap: wrap;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+      }
+
+      .hero-pill {
+        padding: 4px 8px;
+        font-size: 0.73rem;
+      }
+
+      .hero-caption-box {
+        padding: 18px 16px 16px;
+      }
+
+      .hero-caption-box h1 {
+        font-size: 1.85rem;
+      }
+
+      .tile-hero {
+        min-height: 360px;
+      }
+
+      .slide-tile,
+      .slide-tile.wide {
+        flex: 0 0 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .slide-tile-media img, .hero-photo-layer img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Compact Swiss Studio Header -->
+    <header class="studio-bar">
+      <div class="bar-left">
+        <a href="index.html" class="back-demo">← 10 Mẫu Demo</a>
+        <div class="bar-brand">
+          <strong>Sky-View</strong>
+          <span>Thiên Đường Mây · Chủ nhà anh Công</span>
+        </div>
+      </div>
+      <div class="bar-right">
+        <a href="#tile-gallery" class="bar-link">Ảnh phòng & bếp</a>
+        <a href="#tile-menu" class="bar-link">Menu ẩm thực</a>
+        <a href="#tile-booking" class="bar-cta">Đặt chỗ Zalo</a>
+      </div>
+    </header>
+
+    <!-- Main Swiss Architectural Bento Grid -->
+    <main class="bento-grid">
+      <!-- Tile 1: Large Cloud Balcony Hero -->
+      <section class="tile tile-hero" aria-label="Toàn cảnh biển mây Sky-View">
+        <div class="hero-photo-layer">
+          <img src="assets/hero-ban-cong-may.jpg" alt="Ban công sàn gỗ ngắm biển mây tại Sky-View — Thiên Đường Mây" id="heroMainImg" />
+        </div>
+        <div class="hero-scrim"></div>
+
+        <div class="hero-top-controls">
+          <div class="hero-scene-pills" role="tablist" aria-label="Đổi góc nhìn chính">
+            <button type="button" class="hero-pill active" data-hero-src="assets/hero-ban-cong-may.jpg" data-hero-lb="0">Ban công mây</button>
+            <button type="button" class="hero-pill" data-hero-src="assets/phong-khach-san-may.jpg" data-hero-lb="1">Phòng kính sương</button>
+            <button type="button" class="hero-pill" data-hero-src="assets/noi-that-phong-go.jpg" data-hero-lb="2">Nhà gỗ lên đèn</button>
+          </div>
+          <button type="button" class="hero-zoom-btn" id="heroZoomBtn">Phóng lớn</button>
+        </div>
+
+        <div class="hero-caption-box">
+          <h1>Sky-View — Thiên Đường Mây</h1>
+          <p>Toàn bộ lựa chọn cắm trại tự túc 0đ, lều dựng sẵn, phòng nghỉ cửa kính săn mây và thực đơn lẩu nướng tại chỗ trong một góc nhìn nhanh.</p>
+        </div>
+      </section>
+
+      <!-- Tile 2: Featured 0đ Free Self-Camping Tile -->
+      <section class="tile tile-emerald" aria-label="Cắm trại tự túc miễn phí">
+        <div class="emerald-head">
+          <div>
+            <h2 class="emerald-title">Cắm trại tự túc khu miễn phí</h2>
+            <p class="emerald-sub">Mang đủ đồ cá nhân, giữ sạch cảnh quan và dọn rác mang về.</p>
+          </div>
+          <div class="mega-price tabular">0đ</div>
+        </div>
+
+        <div class="emerald-rules">
+          <span class="emerald-pill">WC dưới khu pha chế miễn phí</span>
+          <span class="emerald-pill">Tắm rửa phụ thu 50.000đ/người</span>
+        </div>
+
+        <div class="emerald-foot">
+          <div class="emerald-foot-info">
+            <strong>Bãi Nhà gỗ & Khu pha chế: 100.000đ / người</strong>
+            Đã gồm nhà tắm & WC chung gọn sạch
+          </div>
+          <button type="button" class="btn-on-emerald" data-quick-stay="free_camp">Chọn cắm trại</button>
+        </div>
+      </section>
+
+      <!-- Tile 3: Tents 300k–350k -->
+      <section class="tile tile-tents" aria-label="Giá thuê lều cắm trại">
+        <div>
+          <div class="tile-kicker">Lều dựng sẵn</div>
+          <div class="tile-big-num tabular">300k – 350k</div>
+        </div>
+        <div class="spec-list">
+          <div class="spec-row">
+            <span>Lều nhỏ (2 người)</span>
+            <strong class="tabular">300.000đ</strong>
+          </div>
+          <div class="spec-row">
+            <span>Lều lớn (3 người)</span>
+            <strong class="tabular">350.000đ</strong>
+          </div>
+          <div class="spec-row">
+            <span>Trang bị sẵn</span>
+            <strong>Chăn, nệm, gối</strong>
+          </div>
+        </div>
+        <button type="button" class="tile-action-btn" data-quick-stay="tent_small">Chọn thuê lều</button>
+      </section>
+
+      <!-- Tile 4: Room External WC 500k -->
+      <section class="tile tile-ext-room" aria-label="Phòng WC ngoài">
+        <div>
+          <div class="tile-kicker">Phòng WC ngoài</div>
+          <div class="tile-big-num tabular">500k</div>
+        </div>
+        <p style="font-size:0.82rem; color:var(--ink-soft);">
+          Phòng kín gió, tường sáng sạch, cửa kính rộng hướng sườn đồi thoáng mắt.
+        </p>
+        <button type="button" class="tile-action-btn" data-quick-stay="room_ext">Chọn phòng 500k</button>
+      </section>
+
+      <!-- Tile 5: Private WC 800k & Whole House 1,5tr (Breakfast + Coffee) -->
+      <section class="tile tile-gold-rooms" aria-label="Phòng WC trong và nguyên căn">
+        <div class="gold-head">
+          <h2>Phòng WC trong & Nguyên căn</h2>
+          <span class="gold-badge">Bao ăn sáng & cà phê</span>
+        </div>
+
+        <div class="room-tier-cards">
+          <button type="button" class="tier-box" data-quick-stay="room_int">
+            <div>
+              <div class="tier-box-price tabular">800.000đ</div>
+              <div class="tier-box-name">Phòng WC trong (lẻ)</div>
+            </div>
+            <div class="tier-box-desc">Chuẩn 4 người, gia đình có con nhỏ ở thoải mái 6 người.</div>
+          </button>
+
+          <button type="button" class="tier-box" data-quick-stay="whole_house">
+            <div>
+              <div class="tier-box-price tabular">1.500.000đ</div>
+              <div class="tier-box-name">Nguyên căn WC trong</div>
+            </div>
+            <div class="tier-box-desc">Trọn không gian nhà gỗ, bếp và ban công riêng tư cho đoàn.</div>
+          </button>
+        </div>
+
+        <div class="room-thumbs-strip">
+          <button type="button" class="mini-photo-btn" data-lb-open="2">
+            <img src="assets/noi-that-phong-go.jpg" alt="Phòng gỗ WC trong lúc lên đèn" />
+            <span>Phòng gỗ WC trong</span>
+          </button>
+          <button type="button" class="mini-photo-btn" data-lb-open="1">
+            <img src="assets/phong-khach-san-may.jpg" alt="Phòng khách kính săn mây" />
+            <span>Phòng khách săn mây</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tile 6: Horizontal Room & Kitchen Gallery -->
+      <section class="tile tile-gallery" id="tile-gallery" aria-label="Bộ ảnh phòng và bếp trượt ngang">
+        <div class="gallery-head">
+          <div>
+            <h2>Ảnh thực tế phòng nghỉ & gian bếp gỗ</h2>
+            <p>Trượt ngang hoặc chạm vào từng ảnh để xem chi tiết kích thước lớn</p>
+          </div>
+          <div class="slider-controls">
+            <button type="button" class="sq-arrow" id="galPrev" aria-label="Trượt sang trái">‹</button>
+            <button type="button" class="sq-arrow" id="galNext" aria-label="Trượt sang phải">›</button>
+          </div>
+        </div>
+
+        <div class="gallery-track" id="galleryTrack"></div>
+      </section>
+
+      <!-- Tile 7: Interactive Tabbed Culinary Menu -->
+      <section class="tile tile-menu" id="tile-menu" aria-label="Thực đơn Ẩm thực Sky-View">
+        <div class="menu-tile-head">
+          <h2>Menu Ẩm Thực tại Sky-View</h2>
+          <button type="button" class="menu-orig-btn" id="openMenuPhotoBtn">Xem ảnh Menu gốc</button>
+        </div>
+
+        <div class="bento-tabs" id="bentoMenuTabs" role="tablist" aria-label="Phân loại món ăn"></div>
+        <div class="menu-grid-2" id="bentoMenuGrid"></div>
+
+        <div class="menu-hint-bar">
+          <span>Chạm vào từng món để đính kèm vào ô Đặt chỗ nhanh bên cạnh.</span>
+          <span>Ăn uống có combo linh hoạt theo số người.</span>
+        </div>
+      </section>
+
+      <!-- Tile 8: Quick Zalo Booking Studio (Carbon Ink Anchor) -->
+      <section class="tile tile-booking" id="tile-booking" aria-label="Đặt chỗ nhanh gửi Zalo">
+        <div class="booking-head">
+          <div>
+            <h2>Đặt chỗ nhanh gửi Zalo</h2>
+            <span>Tính giá trực tiếp · Xác nhận ngay với anh Công</span>
+          </div>
+        </div>
+
+        <div class="b-form-grid">
+          <div class="b-field full">
+            <label class="b-label" for="bStaySelect">Hạng lưu trú</label>
+            <select id="bStaySelect" class="b-select"></select>
+          </div>
+
+          <div class="b-field">
+            <label class="b-label" for="bDate">Ngày đến</label>
+            <input type="date" id="bDate" class="b-input" />
+          </div>
+
+          <div class="b-field">
+            <label class="b-label" for="bNights">Số đêm</label>
+            <select id="bNights" class="b-select">
+              <option value="1">1 đêm</option>
+              <option value="2">2 đêm</option>
+              <option value="3">3 đêm</option>
+              <option value="4">4 đêm</option>
+            </select>
+          </div>
+
+          <div class="b-field">
+            <label class="b-label" for="bGuests">Số khách</label>
+            <input type="number" id="bGuests" class="b-input tabular" min="1" max="30" value="4" />
+          </div>
+
+          <div class="b-field">
+            <label class="b-label" for="bUnits" id="bUnitsLabel">Số phòng / lều</label>
+            <input type="number" id="bUnits" class="b-input tabular" min="1" max="10" value="1" />
+          </div>
+
+          <label class="b-shower-row" for="bShower">
+            <span>Thêm phụ thu tắm rửa (50.000đ/người)</span>
+            <input type="checkbox" id="bShower" />
+          </label>
+        </div>
+
+        <div class="picked-dishes-box" id="pickedDishesBox">
+          Chưa chọn món đặt trước — chạm vào món ở ô Menu bên trái để đính kèm.
+        </div>
+
+        <div>
+          <div class="b-summary-bar">
+            <span id="bSummaryNote">Tạm tính lưu trú</span>
+            <strong class="tabular" id="bTotalVal">800.000đ</strong>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="zalo-copy-btn" id="bCopyZaloBtn">Sao chép tin nhắn đặt chỗ gửi Zalo</button>
+          <div class="b-copy-status" id="bCopyStatus" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Tile 9: Studio Policy Strip -->
+      <footer class="tile tile-strip">
+        <div class="strip-col">
+          <strong>Mượn đồ hỗ trợ & phụ thu linh hoạt</strong>
+          <span>Tùy quy mô đoàn và nhu cầu thực tế, anh Công hỗ trợ sắp xếp gọn gàng.</span>
+        </div>
+        <div class="strip-col">
+          <strong>Combo ăn uống linh hoạt theo đoàn</strong>
+          <span>Đặt lẻ theo thực đơn hoặc ghép combo lẩu nướng trọn gói theo số người.</span>
+        </div>
+        <div class="strip-col" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <strong>Sky-View — Thiên Đường Mây</strong>
+            <span>Đặt trực tiếp chủ nhà anh Công</span>
+          </div>
+          <a href="index.html" class="back-demo">← 10 Mẫu Demo</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lb-backdrop" id="lbBackdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn">
+    <div class="lb-header">
+      <span id="lbTitle"></span>
+      <button type="button" class="lb-close-btn" id="lbCloseBtn">Đóng (Esc)</button>
+    </div>
+    <div class="lb-body">
+      <button type="button" class="lb-dir prev" id="lbPrevBtn" aria-label="Ảnh trước">‹</button>
+      <img src="" alt="" id="lbImage" />
+      <button type="button" class="lb-dir next" id="lbNextBtn" aria-label="Ảnh kế tiếp">›</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const GALLERY = [
+        { src: 'assets/hero-ban-cong-may.jpg', title: 'Ban công sàn gỗ săn mây', sub: 'Bàn tiệc rộng nhìn thẳng xuống thung lũng', wide: true },
+        { src: 'assets/phong-khach-san-may.jpg', title: 'Phòng khách cửa kính trong mây', sub: 'Mây sương phủ trắng ngay trước tầm mắt', wide: true },
+        { src: 'assets/noi-that-phong-go.jpg', title: 'Phòng gỗ WC trong lúc lên đèn', sub: 'Ấm áp, có phòng tắm riêng bên trong', wide: true },
+        { src: 'assets/bep-mo-ra-ban-cong.jpg', title: 'Bếp mở thẳng ra ban công', sub: 'Đủ bếp ga, bồn rửa và hướng nhìn thoáng', wide: false },
+        { src: 'assets/hanh-lang-bep-go.jpg', title: 'Hành lang bếp gỗ đèn lồng', sub: 'Ốp gỗ ấm cùng hàng đèn lồng vàng', wide: false },
+        { src: 'assets/phong-go-cua-kinh.jpg', title: 'Cửa kính phòng ngủ nhà gỗ', sub: 'Không gian riêng tư nhìn ra hiên gỗ', wide: false },
+        { src: 'assets/phong-trang-cua-kinh.jpg', title: 'Phòng trắng cửa kính hướng đồi', sub: 'Sáng sạch, đón gió và nắng sớm', wide: false },
+        { src: 'assets/phong-trang-giuong.jpg', title: 'Giường ngủ phòng sáng', sub: 'Gọn gàng, chuẩn bị sẵn khăn và giá treo đồ', wide: false },
+        { src: 'assets/phong-trang-ban-trang-diem.jpg', title: 'Góc bàn trang điểm cửa kính', sub: 'Tiện nghi đầy đủ, view vườn đồi núi', wide: false },
+        { src: 'assets/menu-am-thuc.jpg', title: 'Ảnh chụp Menu Ẩm Thực gốc', sub: 'Bảng giá món ăn niêm yết tại Sky-View', wide: false, skipStrip: true }
+      ];
+
+      const STAYS = [
+        { id: 'free_camp', label: 'Khu tự túc 0đ (đủ đồ riêng)', price: 0, perGuest: false, unit: 'bãi' },
+        { id: 'wood_camp', label: 'Bãi Nhà gỗ & Khu pha chế (100k/người)', price: 100000, perGuest: true, unit: 'người' },
+        { id: 'tent_small', label: 'Lều nhỏ 2 người (300k/lều)', price: 300000, perGuest: false, unit: 'lều' },
+        { id: 'tent_large', label: 'Lều lớn 3 người (350k/lều)', price: 350000, perGuest: false, unit: 'lều' },
+        { id: 'room_ext', label: 'Phòng WC ngoài (500k/phòng)', price: 500000, perGuest: false, unit: 'phòng' },
+        { id: 'room_int', label: 'Phòng WC trong lẻ (800k/phòng · bao ăn sáng & cafe)', price: 800000, perGuest: false, unit: 'phòng' },
+        { id: 'whole_house', label: 'Nguyên căn WC trong (1,5tr · bao ăn sáng & cafe)', price: 1500000, perGuest: false, unit: 'nguyên căn' }
+      ];
+
+      const MENU_TABS = [
+        {
+          id: 'nuong',
+          label: 'Món nướng',
+          items: [
+            { id: 'ba-chi', name: 'Ba chỉ heo nướng', price: 250000, display: '250k – 350k' },
+            { id: 'nam-nuong', name: 'Nầm nướng', price: 250000, display: '250k – 350k' },
+            { id: 'tom-nuong', name: 'Tôm nướng', price: 300000, display: '300k – 400k' },
+            { id: 'bo-tang', name: 'Bò nướng tảng', price: 300000, display: '300k – 400k' },
+            { id: 'rau-khoai', name: 'Rau, khoai, bắp, tráng miệng', price: 350000, display: '350k' }
+          ]
+        },
+        {
+          id: 'lau',
+          label: 'Nhúng – Lẩu',
+          items: [
+            { id: 'bo-me', name: 'Bò nhúng mẻ', price: 300000, display: '300k – 400k' },
+            { id: 'bo-giam', name: 'Bò nhúng giấm', price: 300000, display: '300k – 400k' },
+            { id: 'lau-oqua', name: 'Lẩu ổ qua thác lác', price: 350000, display: '350k – 450k' },
+            { id: 'lau-cabop', name: 'Lẩu cá bớp măng chua', price: 350000, display: '350k – 450k' },
+            { id: 'lau-haisan', name: 'Lẩu hải sản', price: 350000, display: '350k – 450k' },
+            { id: 'lau-baotu', name: 'Lẩu bao tử hầm tiêu', price: 350000, display: '350k – 450k' }
+          ]
+        },
+        {
+          id: 'khaivi',
+          label: 'Khai vị',
+          items: [
+            { id: 'oqua-cb', name: 'Ổ qua chà bông', price: 180000, display: '180k' },
+            { id: 'goi-ngosen', name: 'Gỏi tôm thịt ngó sen', price: 250000, display: '250k' },
+            { id: 'goi-xoai', name: 'Gỏi xoài cá kim', price: 250000, display: '250k' },
+            { id: 'cuhu-dua', name: 'Củ hủ dừa trộn', price: 250000, display: '250k' }
+          ]
+        },
+        {
+          id: 'xaochien',
+          label: 'Xào – Chiên',
+          items: [
+            { id: 'baotu-xao', name: 'Bao tử xào dưa chua', price: 150000, display: '150k' },
+            { id: 'raubep', name: 'Rau bép xào tỏi', price: 150000, display: '150k' },
+            { id: 'binu', name: 'Bí nụ xào tỏi', price: 150000, display: '150k' },
+            { id: 'thaclac', name: 'Cá thác lác chiên', price: 180000, display: '180k' }
+          ]
+        },
+        {
+          id: 'monno',
+          label: 'Món no',
+          items: [
+            { id: 'com-chien', name: 'Cơm chiên Hải sản / Dưa bò / Cá mặn', price: 180000, display: '180k' },
+            { id: 'mi-xao', name: 'Mì xào Bò / Ốc móng tay / Hải sản', price: 180000, display: '180k' }
+          ]
+        },
+        {
+          id: 'dacsan',
+          label: 'Đặc sản đặt trước',
+          items: [
+            { id: 'bocau-bd', name: 'Bồ câu xúc bánh đa', price: 250000, display: '250k' },
+            { id: 'chao-bc', name: 'Cháo bồ câu', price: 350000, display: '350k – 400k' },
+            { id: 'ga-hmong', name: "Gà H'mông (lá giang / tiềm ớt / thuốc bắc)", price: 0, market: true, display: 'Theo thời giá' },
+            { id: 'ga-tre', name: 'Gà tre (chiên mắm / ngải cứu / thuốc bắc)', price: 0, market: true, display: 'Theo thời giá' },
+            { id: 'ga-ta', name: 'Gà ta & đặc sản địa phương đặt trước', price: 0, market: true, display: 'Theo thời giá' }
+          ]
+        }
+      ];
+
+      const DISH_MAP = Object.fromEntries(MENU_TABS.flatMap(t => t.items).map(d => [d.id, d]));
+
+      const state = {
+        heroLbIdx: 0,
+        activeMenuTab: 'nuong',
+        pickedDishes: new Set(['bo-tang', 'lau-haisan']),
+        stayId: 'room_int',
+        nights: 1,
+        guests: 4,
+        units: 1,
+        shower: false,
+        lbIdx: 0
+      };
+
+      const vnd = (n) => n.toLocaleString('vi-VN') + 'đ';
+      const fmtDate = (iso) => {
+        if (!iso) return 'Chưa chọn';
+        const [y, m, d] = iso.split('-');
+        return `${d}/${m}/${y}`;
+      };
+
+      // Hero scene switcher
+      const heroMainImg = document.getElementById('heroMainImg');
+      document.querySelectorAll('.hero-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.hero-pill').forEach(p => p.classList.toggle('active', p === pill));
+          heroMainImg.src = pill.dataset.heroSrc;
+          state.heroLbIdx = Number(pill.dataset.heroLb);
+        });
+      });
+
+      document.getElementById('heroZoomBtn').addEventListener('click', () => openLightbox(state.heroLbIdx));
+
+      // Horizontal Gallery Track
+      const galleryTrack = document.getElementById('galleryTrack');
+      galleryTrack.innerHTML = GALLERY.filter(g => !g.skipStrip).map((g, idx) => `
+        <button type="button" class="slide-tile ${g.wide ? 'wide' : ''}" data-gal-idx="${idx}">
+          <div class="slide-tile-media">
+            <img src="${g.src}" alt="${g.title}" />
+          </div>
+          <div class="slide-tile-cap">
+            <strong>${g.title}</strong>
+            <span>${g.sub}</span>
+          </div>
+        </button>
+      `).join('');
+
+      galleryTrack.querySelectorAll('[data-gal-idx]').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.galIdx)));
+      });
+
+      document.getElementById('galPrev').addEventListener('click', () => {
+        galleryTrack.scrollBy({ left: -310, behavior: 'smooth' });
+      });
+      document.getElementById('galNext').addEventListener('click', () => {
+        galleryTrack.scrollBy({ left: 310, behavior: 'smooth' });
+      });
+
+      // Menu Tabs & Toggle Dish Selection
+      const tabsEl = document.getElementById('bentoMenuTabs');
+      const gridEl = document.getElementById('bentoMenuGrid');
+
+      function renderMenuTile() {
+        tabsEl.innerHTML = MENU_TABS.map(t => `
+          <button type="button" class="bento-tab ${t.id === state.activeMenuTab ? 'active' : ''}" data-mtab="${t.id}" role="tab" aria-selected="${t.id === state.activeMenuTab}">
+            ${t.label}
+          </button>
+        `).join('');
+
+        const active = MENU_TABS.find(t => t.id === state.activeMenuTab) || MENU_TABS[0];
+        gridEl.innerHTML = active.items.map(item => {
+          const picked = state.pickedDishes.has(item.id);
+          return `
+            <button type="button" class="menu-chip-row ${picked ? 'selected' : ''}" data-pick-dish="${item.id}" aria-pressed="${picked}">
+              <span style="min-width:0;">
+                <span class="menu-chip-name">${item.name}</span>
+                <span class="menu-chip-price tabular">${item.display}</span>
+              </span>
+              <span class="menu-tick">${picked ? '✓' : '+'}</span>
+            </button>
+          `;
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-mtab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeMenuTab = btn.dataset.mtab;
+            renderMenuTile();
+          });
+        });
+
+        gridEl.querySelectorAll('[data-pick-dish]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pickDish;
+            if (state.pickedDishes.has(id)) state.pickedDishes.delete(id);
+            else state.pickedDishes.add(id);
+            renderMenuTile();
+            updateBookingTile();
+          });
+        });
+      }
+
+      // Quick Booking Tile setup
+      const staySelect = document.getElementById('bStaySelect');
+      staySelect.innerHTML = STAYS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+      staySelect.value = state.stayId;
+
+      const dateInput = document.getElementById('bDate');
+      const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+      dateInput.value = tmr.toISOString().split('T')[0];
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      const nightsSelect = document.getElementById('bNights');
+      const guestsInput = document.getElementById('bGuests');
+      const unitsInput = document.getElementById('bUnits');
+      const unitsLabel = document.getElementById('bUnitsLabel');
+      const showerBox = document.getElementById('bShower');
+
+      staySelect.addEventListener('change', () => {
+        state.stayId = staySelect.value;
+        if (state.stayId !== 'free_camp') {
+          state.shower = false;
+          showerBox.checked = false;
+        }
+        updateBookingTile();
+      });
+      nightsSelect.addEventListener('change', () => { state.nights = Number(nightsSelect.value); updateBookingTile(); });
+      guestsInput.addEventListener('input', () => { state.guests = Math.max(1, Number(guestsInput.value) || 1); updateBookingTile(); });
+      unitsInput.addEventListener('input', () => { state.units = Math.max(1, Number(unitsInput.value) || 1); updateBookingTile(); });
+      showerBox.addEventListener('change', () => { state.shower = showerBox.checked; updateBookingTile(); });
+      dateInput.addEventListener('change', updateBookingTile);
+
+      // Quick select buttons from Bento tiles
+      document.querySelectorAll('[data-quick-stay]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stayId = btn.dataset.quickStay;
+          staySelect.value = state.stayId;
+          if (state.stayId !== 'free_camp') {
+            state.shower = false;
+            showerBox.checked = false;
+          }
+          updateBookingTile();
+          document.getElementById('tile-booking').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      let latestZaloText = '';
+
+      function updateBookingTile() {
+        const stay = STAYS.find(s => s.id === state.stayId) || STAYS[0];
+        if (stay.perGuest || stay.id === 'free_camp') {
+          unitsLabel.textContent = stay.id === 'free_camp' ? 'Khu tự túc (0đ)' : 'Tính theo số khách';
+          unitsInput.disabled = true;
+          unitsInput.style.opacity = '0.5';
+        } else {
+          unitsLabel.textContent = `Số lượng (${stay.unit})`;
+          unitsInput.disabled = false;
+          unitsInput.style.opacity = '1';
+        }
+
+        const stayCost = stay.perGuest
+          ? stay.price * state.guests * state.nights
+          : stay.price * state.units * state.nights;
+        const showerCost = state.shower ? 50000 * state.guests : 0;
+
+        let dishTotal = 0;
+        let hasMarket = false;
+        const dishNames = [];
+
+        state.pickedDishes.forEach(id => {
+          const d = DISH_MAP[id];
+          if (!d) return;
+          if (d.market) {
+            hasMarket = true;
+            dishNames.push(`${d.name} (thời giá)`);
+          } else {
+            dishTotal += d.price;
+            dishNames.push(`${d.name} (${d.display})`);
+          }
+        });
+
+        const pickedBox = document.getElementById('pickedDishesBox');
+        if (dishNames.length) {
+          pickedBox.innerHTML = `<strong style="color:#fff;">Món kèm theo (${dishNames.length}):</strong> ${dishNames.join(', ')}`;
+        } else {
+          pickedBox.textContent = 'Chưa chọn món đặt trước — chạm vào món ở ô Menu bên trái để đính kèm.';
+        }
+
+        const total = stayCost + showerCost + dishTotal;
+        const noteParts = [`Lưu trú ${stayCost === 0 ? '0đ' : vnd(stayCost)}`];
+        if (showerCost) noteParts.push(`Tắm ${vnd(showerCost)}`);
+        if (dishTotal) noteParts.push(`Món từ ${vnd(dishTotal)}`);
+
+        document.getElementById('bSummaryNote').textContent = noteParts.join(' + ');
+        document.getElementById('bTotalVal').textContent = hasMarket ? `${vnd(total)}+` : vnd(total);
+
+        const staySummary = stay.perGuest
+          ? `${stay.label} × ${state.guests} khách × ${state.nights} đêm`
+          : stay.id === 'free_camp'
+            ? `${stay.label} × ${state.nights} đêm`
+            : `${stay.label} × ${state.units} ${stay.unit} × ${state.nights} đêm`;
+
+        const lines = [
+          `Chào anh Công (Sky-View — Thiên Đường Mây), mình gửi thông tin đặt chỗ:`,
+          `• Ngày đến: ${fmtDate(dateInput.value)} (${state.nights} đêm)`,
+          `• Số khách: ${state.guests} người`,
+          `• Hạng lưu trú: ${staySummary} (${stayCost === 0 ? '0đ' : vnd(stayCost)})`
+        ];
+        if (state.shower) lines.push(`• Phụ thu tắm rửa: ${state.guests} người × 50.000đ = ${vnd(showerCost)}`);
+        if (dishNames.length) lines.push(`• Đặt trước ẩm thực: ${dishNames.join('; ')}`);
+        lines.push(`• Tạm tính: ${hasMarket ? `${vnd(total)} (+ món thời giá)` : vnd(total)}`);
+        lines.push(`Nhờ anh xác nhận giúp đoàn mình nhé!`);
+
+        latestZaloText = lines.join('\n');
+      }
+
+      // Reliable copy (file:// + HTTPS)
+      function copyReliable(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const statusEl = document.getElementById('bCopyStatus');
+      document.getElementById('bCopyZaloBtn').addEventListener('click', () => {
+        copyReliable(latestZaloText).then(() => {
+          statusEl.textContent = 'Đã sao chép tin nhắn! Mở Zalo dán gửi anh Công ngay.';
+          setTimeout(() => { statusEl.textContent = ''; }, 4200);
+        });
+      });
+
+      // Lightbox
+      const lbBackdrop = document.getElementById('lbBackdrop');
+      const lbImage = document.getElementById('lbImage');
+      const lbTitle = document.getElementById('lbTitle');
+
+      function openLightbox(idx) {
+        state.lbIdx = (idx + GALLERY.length) % GALLERY.length;
+        const g = GALLERY[state.lbIdx];
+        lbImage.src = g.src;
+        lbImage.alt = g.title;
+        lbTitle.textContent = `${state.lbIdx + 1} / ${GALLERY.length} — ${g.title}`;
+        lbBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lbBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lb-open]').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.lbOpen)));
+      });
+      document.getElementById('openMenuPhotoBtn').addEventListener('click', () => openLightbox(9));
+      document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrevBtn').addEventListener('click', () => openLightbox(state.lbIdx - 1));
+      document.getElementById('lbNextBtn').addEventListener('click', () => openLightbox(state.lbIdx + 1));
+      lbBackdrop.addEventListener('click', (e) => { if (e.target === lbBackdrop) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lbBackdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(state.lbIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(state.lbIdx + 1);
+      });
+
+      // Init
+      renderMenuTile();
+      updateBookingTile();
+    })();
+  </script>
+</body>
+</html>

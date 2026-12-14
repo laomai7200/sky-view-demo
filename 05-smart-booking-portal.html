@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky-View — Thiên Đường Mây | Cổng Đặt Phòng & Cắm Trại Trực Tiếp</title>
+  <meta name="description" content="Đặt phòng, thuê lều, cắm trại tự túc 0đ và đặt trước lẩu nướng trực tiếp với anh Công tại Sky-View — Thiên Đường Mây. Tính giá minh bạch, không phí trung gian." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --mint: #EEF7F6;
+      --mint-strong: #DCEFEB;
+      --teal: #0D6E6E;
+      --teal-dark: #095252;
+      --teal-soft: rgba(13, 110, 110, 0.08);
+      --slate: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --border: #DCE6E5;
+      --border-strong: #C2D4D2;
+      --surface-subtle: #F8FBFA;
+      --amber-note: #9A5B13;
+      --amber-bg: #FEF6E7;
+      --font-head: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--white);
+      color: var(--slate);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--slate);
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(100% - 36px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Sticky Portal App Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .back-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .back-demo:hover {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+
+    .portal-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .portal-brand strong {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate);
+    }
+
+    .portal-brand span {
+      font-size: 0.76rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .header-nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--slate-700);
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--teal);
+    }
+
+    .header-total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.18s ease;
+    }
+
+    .header-total-pill:hover {
+      background: var(--teal-dark);
+    }
+
+    /* Top Direct-Booking Hero & Smart Calculator Shell */
+    .portal-hero {
+      background: linear-gradient(180deg, var(--mint) 0%, var(--white) 420px);
+      padding: 28px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-heading {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--slate);
+      margin-bottom: 10px;
+      max-width: 24ch;
+    }
+
+    .hero-sub {
+      color: var(--slate-700);
+      font-size: 0.96rem;
+      max-width: 58ch;
+    }
+
+    .hero-strip-photos {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .strip-shot {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+    }
+
+    .strip-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .strip-shot span {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    /* Smart Booking Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(330px, 430px);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .panel-step-title {
+      font-family: var(--font-head);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .panel-step-hint {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    /* 7 Stay Tiers Selector Grid */
+    .stay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stay-choice:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .stay-choice {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .stay-choice:hover {
+      border-color: var(--teal);
+      background: var(--surface-subtle);
+    }
+
+    .stay-choice.active {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+
+    .stay-choice-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .stay-choice-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    .stay-choice-price {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .stay-choice-meta {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      line-height: 1.4;
+    }
+
+    .stay-choice-perk {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    /* Dates, Guests, Quantity Controls */
+    .input-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .input-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .control-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--surface-subtle);
+    }
+
+    .control-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .control-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--slate);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+
+    .step-num {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .capacity-alert {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      color: var(--amber-note);
+      font-size: 0.83rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .capacity-alert.show {
+      display: block;
+    }
+
+    /* Shower Addon Bar */
+    .addon-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .addon-row.highlighted {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+
+    .addon-check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .addon-check-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+    }
+
+    /* Inline Quick Menu Picker inside Booking Console */
+    .food-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-subtle);
+    }
+
+    .food-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .food-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .food-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .food-size-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .size-toggle-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .size-opt {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .size-opt.active {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .food-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .food-item {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .food-item.picked {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+
+    .food-item-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .food-item-price {
+      font-size: 0.76rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .qty-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--teal);
+    }
+
+    /* Guest Name & Note */
+    .text-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .text-field:focus {
+      border-color: var(--teal);
+      outline: none;
+    }
+
+    /* Sticky Right Price Breakdown & Zalo Generator */
+    .receipt-card {
+      position: sticky;
+      top: 82px;
+      background: var(--white);
+      border: 1.5px solid var(--teal);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .receipt-top {
+      background: var(--teal);
+      color: var(--white);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .receipt-top h2 {
+      font-family: var(--font-head);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .receipt-top p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .direct-badge {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .receipt-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .receipt-meta {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--mint);
+      font-size: 0.84rem;
+      color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .receipt-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: var(--slate-700);
+    }
+
+    .receipt-line strong {
+      color: var(--slate);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .receipt-total-row {
+      padding-top: 13px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .receipt-total-row span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .receipt-total-val {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    .zalo-box-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-bottom: 5px;
+    }
+
+    .zalo-msg {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      color: var(--slate-700);
+      white-space: pre-wrap;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .primary-zalo-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: background-color 0.16s ease;
+    }
+
+    .primary-zalo-btn:hover {
+      background: var(--teal-dark);
+    }
+
+    .secondary-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      text-align: center;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--mint);
+    }
+
+    .copy-toast {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: var(--mint);
+      border-radius: 8px;
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: padding 0.2s ease, max-height 0.2s ease;
+      text-align: center;
+    }
+
+    .copy-toast.show {
+      padding: 9px 12px;
+      max-height: 80px;
+    }
+
+    /* Section 2: Filterable Accommodation Catalog */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate);
+    }
+
+    .section-sub {
+      color: var(--slate-500);
+      font-size: 0.93rem;
+      max-width: 56ch;
+      margin-top: 4px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .filter-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stay-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease;
+    }
+
+    .stay-card:hover {
+      border-color: var(--teal);
+    }
+
+    .stay-card-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--mint);
+      cursor: pointer;
+    }
+
+    .stay-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stay-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--slate);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .stay-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .stay-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .stay-card-head h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .stay-card-price {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .stay-card-desc {
+      font-size: 0.87rem;
+      color: var(--slate-700);
+      flex: 1;
+    }
+
+    .stay-card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .stay-select-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.87rem;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .stay-select-btn:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    /* Section 3: Full Culinary Menu Directory */
+    .menu-section {
+      background: var(--surface-subtle);
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .menu-group-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .menu-group-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-group-title span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .menu-item-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .menu-item-line:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .menu-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-item-price {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      white-space: nowrap;
+    }
+
+    .menu-add-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      white-space: nowrap;
+    }
+
+    .menu-add-chip:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .menu-add-chip.in-order {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    /* Section 4: Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .gal-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: var(--mint);
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gal-label {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.82));
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .g-6 { grid-column: span 6; aspect-ratio: 16 / 10; }
+    .g-4 { grid-column: span 4; aspect-ratio: 4 / 3; }
+    .g-3 { grid-column: span 3; aspect-ratio: 3 / 4; }
+
+    /* Policy & Footer */
+    .portal-footer {
+      padding: 36px 0 48px;
+      background: var(--white);
+      color: var(--slate-500);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Lightbox Modal */
+    .modal-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .modal-lb.open {
+      display: flex;
+    }
+
+    .modal-lb-bar {
+      width: min(100%, 1080px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .modal-lb-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .modal-lb-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 1080px);
+    }
+
+    .modal-lb-wrap img {
+      max-height: 78vh;
+      max-width: 88vw;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 1.3rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-nav.prev { left: 4px; }
+    .lb-nav.next { right: 4px; }
+
+    /* Responsive */
+    .hero-banner > *,
+    .workbench > *,
+    .calc-panel > *,
+    .catalog-grid > *,
+    .menu-columns > *,
+    .gallery-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-banner,
+      .workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .receipt-card {
+        position: static;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      .header-inner {
+        min-height: 58px;
+        gap: 8px;
+      }
+
+      .header-left {
+        gap: 8px;
+      }
+
+      .back-demo {
+        padding: 6px 9px;
+        font-size: 0.76rem;
+      }
+
+      .portal-brand strong {
+        font-size: 0.9rem;
+      }
+
+      .brand-full-tail {
+        display: none;
+      }
+
+      .header-total-pill {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+      }
+
+      .hero-heading {
+        font-size: 1.62rem;
+      }
+
+      .calc-panel {
+        padding: 16px;
+      }
+
+      .stay-grid,
+      .input-row-3,
+      .input-row-2,
+      .food-list,
+      .catalog-grid,
+      .menu-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .stay-choice:last-child {
+        grid-column: auto;
+      }
+
+      .g-6, .g-4, .g-3 {
+        grid-column: span 12;
+        aspect-ratio: 4 / 3;
+      }
+
+      .portal-brand span {
+        display: none;
+      }
+
+      .hero-strip-photos {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .receipt-top {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .gal-item img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="back-demo">← 10 Mẫu Demo</a>
+        <a href="#tinh-gia" class="portal-brand">
+          <strong>Sky-View<span class="brand-full-tail"> — Thiên Đường Mây</span></strong>
+          <span>Đặt trực tiếp anh Công · Không phí sàn trung gian</span>
+        </a>
+      </div>
+      <nav class="header-nav" aria-label="Điều hướng">
+        <a href="#tinh-gia">Tính giá & Đặt chỗ</a>
+        <a href="#hang-luu-tru">Hạng lưu trú</a>
+        <a href="#thuc-don">Thực đơn</a>
+        <a href="#thu-vien-anh">Ảnh thực tế</a>
+      </nav>
+      <a href="#phieu-tam-tinh" class="header-total-pill tabular" id="headerTotalPill">Tạm tính: 800.000đ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Instant Smart Booking Calculator -->
+    <section class="portal-hero" id="tinh-gia">
+      <div class="container">
+        <div class="hero-banner">
+          <div>
+            <h1 class="hero-heading">Tính giá & đặt chỗ trực tiếp tại <span style="white-space:nowrap;">Sky-View</span> trong 30 giây</h1>
+            <p class="hero-sub">
+              Chọn khu cắm trại 0đ, bãi 100k, lều dựng sẵn hay phòng nghỉ cửa kính săn mây — tự tách chi tiết tiền lưu trú, tắm rửa và món lẩu nướng đặt trước, rồi sao chép gửi thẳng Zalo anh Công.
+            </p>
+          </div>
+          <div class="hero-strip-photos">
+            <button type="button" class="strip-shot" data-open-lb="0">
+              <img src="assets/hero-ban-cong-may.jpg" alt="Ban công săn mây Sky-View" />
+              <span>Ban công săn mây</span>
+            </button>
+            <button type="button" class="strip-shot" data-open-lb="1">
+              <img src="assets/phong-khach-san-may.jpg" alt="Phòng khách cửa kính giữa mây" />
+              <span>Phòng kính trong mây</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <!-- Left: Interactive Controls -->
+          <div class="calc-panel">
+            <!-- Step 1 -->
+            <div>
+              <div class="panel-step-head">
+                <h2 class="panel-step-title">1. Chọn loại lưu trú</h2>
+                <span class="panel-step-hint">Giá niêm yết gốc của chủ nhà</span>
+              </div>
+              <div class="stay-grid" id="stayGrid"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div>
+              <div class="panel-step-head">
+                <h2 class="panel-step-title">2. Ngày đến, ngày đi & số khách</h2>
+                <span class="panel-step-hint" id="nightsBadge">1 đêm</span>
+              </div>
+              <div class="input-row-3">
+                <div class="control-box">
+                  <label class="control-label" for="checkIn">Ngày đến</label>
+                  <input type="date" id="checkIn" class="control-input" />
+                </div>
+                <div class="control-box">
+                  <label class="control-label" for="checkOut">Ngày đi</label>
+                  <input type="date" id="checkOut" class="control-input" />
+                </div>
+                <div class="control-box">
+                  <span class="control-label" id="qtyControlLabel">Số phòng / lều</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="unitDec" aria-label="Giảm số lượng">−</button>
+                    <span class="step-num tabular" id="unitDisplay">1</span>
+                    <button type="button" class="step-btn" id="unitInc" aria-label="Tăng số lượng">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-row-2" style="margin-top: 12px;">
+                <div class="control-box">
+                  <span class="control-label">Người lớn</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="adultDec" aria-label="Giảm người lớn">−</button>
+                    <span class="step-num tabular" id="adultDisplay">2 người lớn</span>
+                    <button type="button" class="step-btn" id="adultInc" aria-label="Tăng người lớn">+</button>
+                  </div>
+                </div>
+                <div class="control-box">
+                  <span class="control-label">Trẻ em đi cùng</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="childDec" aria-label="Giảm trẻ em">−</button>
+                    <span class="step-num tabular" id="childDisplay">0 trẻ em</span>
+                    <button type="button" class="step-btn" id="childInc" aria-label="Tăng trẻ em">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="capacity-alert" id="capacityAlert"></div>
+            </div>
+
+            <!-- Step 3: Shower Add-on -->
+            <div>
+              <div class="panel-step-head">
+                <h2 class="panel-step-title">3. Tiện ích tắm rửa bổ sung</h2>
+                <span class="panel-step-hint">Dành cho khách khu tự túc 0đ hoặc dùng thêm</span>
+              </div>
+              <div class="addon-row" id="showerAddonRow">
+                <label class="addon-check-wrap" for="showerToggle">
+                  <input type="checkbox" id="showerToggle" />
+                  <span>
+                    <strong style="display:block; font-size:0.9rem;">Thêm tắm rửa (50.000đ / người)</strong>
+                    <span style="font-size:0.78rem; color:var(--slate-500);">WC dưới khu pha chế miễn phí; bãi 100k và phòng đã có sẵn nhà tắm</span>
+                  </span>
+                </label>
+                <div class="stepper" id="showerCountWrap" style="opacity:0.45; pointer-events:none;">
+                  <button type="button" class="step-btn" id="showerDec" aria-label="Giảm số người tắm">−</button>
+                  <span class="step-num tabular" id="showerCountDisplay" style="min-width:68px; text-align:center;">2 người</span>
+                  <button type="button" class="step-btn" id="showerInc" aria-label="Tăng số người tắm">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Pre-order Food from Real Menu -->
+            <div>
+              <div class="panel-step-head">
+                <h2 class="panel-step-title">4. Đặt trước món Lẩu / Nướng từ Menu thật</h2>
+                <button type="button" id="openOrigMenuTop" style="font-size:0.82rem; font-weight:700; color:var(--teal); text-decoration:underline;">Xem ảnh Menu gốc</button>
+              </div>
+              <div class="food-box">
+                <div class="food-tabs" id="calcFoodTabs"></div>
+                <div class="food-size-row">
+                  <span>Với món có khoảng giá (như 350k–450k), chọn cỡ phần:</span>
+                  <div class="size-toggle-group" role="group" aria-label="Chọn cỡ phần món ăn">
+                    <button type="button" class="size-opt active" data-calc-size="std">Cỡ vừa</button>
+                    <button type="button" class="size-opt" data-calc-size="lg">Cỡ lớn</button>
+                  </div>
+                </div>
+                <div class="food-list" id="calcFoodList"></div>
+              </div>
+            </div>
+
+            <!-- Step 5: Optional Guest Info -->
+            <div>
+              <div class="panel-step-head">
+                <h2 class="panel-step-title">5. Thông tin để soạn tin nhắn gọn hơn (tùy chọn)</h2>
+              </div>
+              <div class="input-row-2">
+                <input type="text" id="guestName" class="text-field" placeholder="Tên của bạn (VD: Minh Anh)" />
+                <input type="text" id="guestNote" class="text-field" placeholder="Ghi chú: giờ đến, mượn bếp, đặt gà..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Live Breakdown & 1-Tap Copy Zalo -->
+          <aside class="receipt-card" id="phieu-tam-tinh" aria-label="Bảng bóc tách chi phí đặt chỗ">
+            <div class="receipt-top">
+              <div>
+                <h2>Bóc tách tổng tiền trực tiếp</h2>
+                <p>Không hoa hồng OTA · Xác nhận trực tiếp anh Công</p>
+              </div>
+              <span class="direct-badge">Giá gốc 0% phí</span>
+            </div>
+
+            <div class="receipt-body">
+              <div class="receipt-meta" id="receiptMeta"></div>
+
+              <div class="receipt-lines" id="receiptLines"></div>
+
+              <div class="receipt-total-row">
+                <span>Tổng ước tính (VND)</span>
+                <strong class="receipt-total-val tabular" id="receiptTotal">800.000đ</strong>
+              </div>
+
+              <div>
+                <div class="zalo-box-label">
+                  <span>Tin nhắn đặt chỗ tự động soạn sẵn</span>
+                  <span style="color:var(--teal); font-weight:600;">Sẵn sàng dán vào Zalo</span>
+                </div>
+                <div class="zalo-msg" id="zaloMsgBox"></div>
+              </div>
+
+              <button type="button" class="primary-zalo-btn" id="copyBookingBtn">Tạo & Copy tin nhắn đặt chỗ gửi Zalo</button>
+              <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+
+              <div class="secondary-row">
+                <button type="button" class="ghost-btn" id="openOrigMenuReceipt">Ảnh Menu gốc</button>
+                <button type="button" class="ghost-btn" id="resetBookingBtn">Xóa chọn lại</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Filterable Stay Categories -->
+    <section class="section" id="hang-luu-tru">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2 class="section-h2">So sánh các hạng lưu trú tại Sky-View</h2>
+            <p class="section-sub">Lọc nhanh theo nhu cầu của đoàn rồi nhấn "Chọn hạng này tính giá" để đổ thẳng thông số lên bảng tính phía trên.</p>
+          </div>
+          <div class="filter-bar" id="stayFilterBar" role="tablist" aria-label="Lọc hạng lưu trú">
+            <button type="button" class="filter-pill active" data-filter="all">Tất cả (7)</button>
+            <button type="button" class="filter-pill" data-filter="camping">Cắm trại (2)</button>
+            <button type="button" class="filter-pill" data-filter="tent">Lều (2)</button>
+            <button type="button" class="filter-pill" data-filter="room">Phòng nghỉ (3)</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <div style="margin-top: 20px; padding: 14px 18px; border-radius: 10px; background: var(--mint); color: var(--slate-700); font-size: 0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+          <span>Mượn đồ hỗ trợ và phụ thu được tính linh hoạt theo thực tế từng nhóm.</span>
+          <span>Đoàn ăn uống đông có thể trao đổi anh Công lên combo trọn gói theo số người.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete Real Menu -->
+    <section class="section menu-section" id="thuc-don">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2 class="section-h2">Thực đơn Ẩm Thực Sky-View</h2>
+            <p class="section-sub">Bấm "+ Thêm vào đơn" để đưa trực tiếp vào phiếu đặt chỗ và tự động cộng vào tổng tiền.</p>
+          </div>
+          <button type="button" class="filter-pill active" id="openOrigMenuSection">Xem ảnh chụp Menu gốc</button>
+        </div>
+
+        <div class="menu-columns" id="fullMenuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Real Photo Gallery -->
+    <section class="section" id="thu-vien-anh">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2 class="section-h2">Hình ảnh phòng nghỉ, bếp gỗ và ban công thật</h2>
+            <p class="section-sub">Ảnh chụp thực tế không qua chỉnh sửa quá tay. Chạm vào từng ảnh để mở kích thước đầy đủ.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gal-item g-6" data-open-lb="0">
+            <img src="assets/hero-ban-cong-may.jpg" alt="Ban công sàn gỗ ngắm biển mây" />
+            <span class="gal-label">Ban công bàn tiệc hướng mây trời</span>
+          </button>
+          <button type="button" class="gal-item g-6" data-open-lb="1">
+            <img src="assets/phong-khach-san-may.jpg" alt="Phòng khách cửa kính săn mây" />
+            <span class="gal-label">Phòng khách kính bao quanh bởi sương mây</span>
+          </button>
+          <button type="button" class="gal-item g-4" data-open-lb="2">
+            <img src="assets/noi-that-phong-go.jpg" alt="Nội thất phòng gỗ WC trong" />
+            <span class="gal-label">Phòng gỗ WC trong lúc lên đèn</span>
+          </button>
+          <button type="button" class="gal-item g-4" data-open-lb="3">
+            <img src="assets/phong-trang-cua-kinh.jpg" alt="Phòng trắng cửa kính hướng đồi" style="object-position: center 65%;" />
+            <span class="gal-label">Phòng sáng cửa kính nhìn xuống sườn đồi</span>
+          </button>
+          <button type="button" class="gal-item g-4" data-open-lb="4">
+            <img src="assets/phong-trang-giuong.jpg" alt="Giường ngủ sạch sẽ phòng trắng" />
+            <span class="gal-label">Giường ngủ gọn sạch phòng sáng</span>
+          </button>
+          <button type="button" class="gal-item g-3" data-open-lb="5">
+            <img src="assets/bep-mo-ra-ban-cong.jpg" alt="Bếp mở thẳng ra ban công" />
+            <span class="gal-label">Bếp gỗ mở ra ban công</span>
+          </button>
+          <button type="button" class="gal-item g-3" data-open-lb="6">
+            <img src="assets/hanh-lang-bep-go.jpg" alt="Hành lang bếp gỗ đèn lồng" />
+            <span class="gal-label">Hành lang bếp đèn lồng vàng</span>
+          </button>
+          <button type="button" class="gal-item g-3" data-open-lb="7">
+            <img src="assets/phong-go-cua-kinh.jpg" alt="Cửa kính phòng ngủ nhà gỗ" />
+            <span class="gal-label">Phòng ngủ nhà gỗ nhìn qua cửa kính</span>
+          </button>
+          <button type="button" class="gal-item g-3" data-open-lb="8">
+            <img src="assets/phong-trang-ban-trang-diem.jpg" alt="Bàn trang điểm cạnh cửa kính" />
+            <span class="gal-label">Góc bàn trang điểm đón ánh sáng tự nhiên</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="container footer-flex">
+      <div>
+        <strong style="color:var(--slate); font-family:var(--font-head);">Sky-View — Thiên Đường Mây</strong>
+        <div>Cổng tính giá & đặt chỗ trực tiếp không qua sàn trung gian · Liên hệ anh Công</div>
+      </div>
+      <a href="index.html" class="back-demo">← 10 Mẫu Demo</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="modal-lb" id="modalLb" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn">
+    <div class="modal-lb-bar">
+      <span id="modalLbTitle"></span>
+      <button type="button" class="modal-lb-btn" id="modalLbClose">Đóng (Esc)</button>
+    </div>
+    <div class="modal-lb-wrap">
+      <button type="button" class="lb-nav prev" id="modalLbPrev" aria-label="Ảnh trước">‹</button>
+      <img src="" alt="" id="modalLbImg" />
+      <button type="button" class="lb-nav next" id="modalLbNext" aria-label="Ảnh kế tiếp">›</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PHOTOS = [
+        { src: 'assets/hero-ban-cong-may.jpg', title: 'Ban công sàn gỗ ngắm thung lũng và mây trời' },
+        { src: 'assets/phong-khach-san-may.jpg', title: 'Phòng khách cửa kính chạm biển mây sương' },
+        { src: 'assets/noi-that-phong-go.jpg', title: 'Phòng gỗ WC trong ấm ánh đèn lồng' },
+        { src: 'assets/phong-trang-cua-kinh.jpg', title: 'Phòng sáng cửa kính cao nhìn xuống đồi núi' },
+        { src: 'assets/phong-trang-giuong.jpg', title: 'Giường ngủ phòng sáng sạch gọn' },
+        { src: 'assets/bep-mo-ra-ban-cong.jpg', title: 'Gian bếp gỗ mở rộng thẳng ra ban công' },
+        { src: 'assets/hanh-lang-bep-go.jpg', title: 'Hành lang bếp gỗ và dãy đèn lồng vàng' },
+        { src: 'assets/phong-go-cua-kinh.jpg', title: 'Lối cửa kính vào phòng ngủ gỗ' },
+        { src: 'assets/phong-trang-ban-trang-diem.jpg', title: 'Góc bàn trang điểm nhìn ra vườn đồi' },
+        { src: 'assets/menu-am-thuc.jpg', title: 'Ảnh chụp Menu Ẩm Thực gốc tại Sky-View — Thiên Đường Mây' }
+      ];
+
+      const STAYS = [
+        {
+          id: 'free_camp',
+          cat: 'camping',
+          catLabel: 'Cắm trại',
+          name: 'Khu tự túc (miễn phí)',
+          price: 0,
+          unitLabel: 'bãi',
+          perPerson: false,
+          capacity: null,
+          shortMeta: 'Tự mang đủ đồ · Dọn sạch rác về · WC khu pha chế miễn phí',
+          perk: 'Tắm rửa phụ thu 50k/người',
+          desc: 'Dành cho khách đã có đủ lều trại và đồ dùng cá nhân. Khách giữ vệ sinh, dọn sạch rác mang về; sử dụng WC dưới khu pha chế hoàn toàn miễn phí.',
+          chips: ['0đ bãi trại', 'WC khu pha chế miễn phí', 'Tắm rửa +50k/người'],
+          img: 'assets/hero-ban-cong-may.jpg',
+          lbIdx: 0
+        },
+        {
+          id: 'wood_camp',
+          cat: 'camping',
+          catLabel: 'Cắm trại',
+          name: 'Bãi Nhà gỗ & Khu pha chế',
+          price: 100000,
+          unitLabel: 'người',
+          perPerson: true,
+          capacity: null,
+          shortMeta: '100.000đ / người · Đã gồm nhà tắm & WC chung',
+          perk: 'Có nhà tắm & WC chung',
+          desc: 'Vị trí thuận tiện ngay khu Nhà gỗ và Khu pha chế, tiện đi lại ăn uống buổi tối. Phí 100.000đ/người đã bao gồm nhà tắm và WC chung.',
+          chips: ['100.000đ/người', 'Có nhà tắm chung', 'Có WC chung'],
+          img: 'assets/bep-mo-ra-ban-cong.jpg',
+          lbIdx: 5
+        },
+        {
+          id: 'tent_small',
+          cat: 'tent',
+          catLabel: 'Lều',
+          name: 'Lều nhỏ (2 người)',
+          price: 300000,
+          unitLabel: 'lều',
+          perPerson: false,
+          capacity: 2,
+          shortMeta: '300.000đ / lều · Dựng sẵn đủ chăn, nệm, gối',
+          perk: 'Đủ chăn, nệm, gối',
+          desc: 'Lều dựng sẵn gọn gàng cho 2 khách, không cần mang vác cồng kềnh. Bên trong chuẩn bị đầy đủ chăn ấm, nệm êm và gối.',
+          chips: ['Tiêu chuẩn 2 người', 'Đủ chăn, nệm, gối', 'Dựng sẵn'],
+          img: 'assets/phong-khach-san-may.jpg',
+          lbIdx: 1
+        },
+        {
+          id: 'tent_large',
+          cat: 'tent',
+          catLabel: 'Lều',
+          name: 'Lều lớn (3 người)',
+          price: 350000,
+          unitLabel: 'lều',
+          perPerson: false,
+          capacity: 3,
+          shortMeta: '350.000đ / lều · Rộng cho 3 khách, đủ chăn nệm gối',
+          perk: 'Đủ chăn, nệm, gối',
+          desc: 'Không gian rộng rãi cho nhóm 3 bạn hoặc cặp đôi thích nằm thoải mái. Đã trang bị đủ chăn, nệm và gối ấm cho đêm núi.',
+          chips: ['Tiêu chuẩn 3 người', 'Đủ chăn, nệm, gối', 'Không gian rộng'],
+          img: 'assets/hero-ban-cong-may.jpg',
+          lbIdx: 0
+        },
+        {
+          id: 'room_ext',
+          cat: 'room',
+          catLabel: 'Phòng nghỉ',
+          name: 'Phòng WC ngoài',
+          price: 500000,
+          unitLabel: 'phòng',
+          perPerson: false,
+          capacity: 2,
+          shortMeta: '500.000đ / phòng · Sạch thoáng, cửa kính view đồi',
+          perk: 'Kín gió, giá tiết kiệm',
+          desc: 'Phòng tường trắng sáng sạch, cửa kính cao hướng ra sườn đồi thoáng mắt, có bàn trang điểm, giá treo đồ và giường êm kín gió.',
+          chips: ['500.000đ/phòng', 'Cửa kính view đồi', 'WC ngoài tiện lợi'],
+          img: 'assets/phong-trang-cua-kinh.jpg',
+          lbIdx: 3
+        },
+        {
+          id: 'room_int',
+          cat: 'room',
+          catLabel: 'Phòng nghỉ',
+          name: 'Phòng WC trong (lẻ)',
+          price: 800000,
+          unitLabel: 'phòng',
+          perPerson: false,
+          capacity: 6,
+          shortMeta: '800.000đ / phòng · 4N (có trẻ nhỏ ở 6N)',
+          perk: 'Bao ăn sáng & cà phê',
+          desc: 'Phòng khép kín riêng tư sức chứa 4 người lớn, gia đình có con nhỏ ở thoải mái tới 6 người. Đã bao gồm bữa sáng và cà phê sáng hôm sau.',
+          chips: ['4 người (có bé tối đa 6N)', 'WC riêng trong phòng', 'Bao ăn sáng & cà phê'],
+          img: 'assets/noi-that-phong-go.jpg',
+          lbIdx: 2
+        },
+        {
+          id: 'whole_house',
+          cat: 'room',
+          catLabel: 'Phòng nghỉ',
+          name: 'Nguyên căn (WC trong)',
+          price: 1500000,
+          unitLabel: 'nguyên căn',
+          perPerson: false,
+          capacity: 12,
+          shortMeta: '1.500.000đ / nguyên căn · Riêng tư cả khu nhà gỗ',
+          perk: 'Bao ăn sáng & cà phê',
+          desc: 'Thuê trọn căn gỗ WC trong gồm phòng khách kính săn mây, khu bếp gỗ đèn lồng và ban công đón gió. Bao gồm ăn sáng và cà phê cho đoàn.',
+          chips: ['Trọn căn riêng tư', 'WC trong', 'Bao ăn sáng & cà phê'],
+          img: 'assets/phong-khach-san-may.jpg',
+          lbIdx: 1
+        }
+      ];
+
+      const MENU_GROUPS = [
+        {
+          id: 'lau',
+          name: 'Nhúng – Lẩu',
+          items: [
+            { id: 'bo-me', name: 'Bò nhúng mẻ', std: 300000, lg: 400000, label: '300k – 400k' },
+            { id: 'bo-giam', name: 'Bò nhúng giấm', std: 300000, lg: 400000, label: '300k – 400k' },
+            { id: 'lau-oqua', name: 'Lẩu ổ qua thác lác', std: 350000, lg: 450000, label: '350k – 450k' },
+            { id: 'lau-cabop', name: 'Lẩu cá bớp măng chua', std: 350000, lg: 450000, label: '350k – 450k' },
+            { id: 'lau-haisan', name: 'Lẩu hải sản', std: 350000, lg: 450000, label: '350k – 450k' },
+            { id: 'lau-baotu', name: 'Lẩu bao tử hầm tiêu', std: 350000, lg: 450000, label: '350k – 450k' }
+          ]
+        },
+        {
+          id: 'nuong',
+          name: 'Món nướng',
+          items: [
+            { id: 'ba-chi', name: 'Ba chỉ heo nướng', std: 250000, lg: 350000, label: '250k – 350k' },
+            { id: 'nam-nuong', name: 'Nầm nướng', std: 250000, lg: 350000, label: '250k – 350k' },
+            { id: 'tom-nuong', name: 'Tôm nướng', std: 300000, lg: 400000, label: '300k – 400k' },
+            { id: 'bo-tang', name: 'Bò nướng tảng', std: 300000, lg: 400000, label: '300k – 400k' },
+            { id: 'rau-khoai', name: 'Rau, khoai, bắp, tráng miệng', std: 350000, lg: 350000, label: '350k' }
+          ]
+        },
+        {
+          id: 'khaivi',
+          name: 'Khai vị',
+          items: [
+            { id: 'oqua-cb', name: 'Ổ qua chà bông', std: 180000, lg: 180000, label: '180k' },
+            { id: 'goi-ngosen', name: 'Gỏi tôm thịt ngó sen', std: 250000, lg: 250000, label: '250k' },
+            { id: 'goi-xoai', name: 'Gỏi xoài cá kim', std: 250000, lg: 250000, label: '250k' },
+            { id: 'cuhu-dua', name: 'Củ hủ dừa trộn', std: 250000, lg: 250000, label: '250k' }
+          ]
+        },
+        {
+          id: 'xaochien',
+          name: 'Xào – Chiên',
+          items: [
+            { id: 'baotu-xao', name: 'Bao tử xào dưa chua', std: 150000, lg: 150000, label: '150k' },
+            { id: 'raubep', name: 'Rau bép xào tỏi', std: 150000, lg: 150000, label: '150k' },
+            { id: 'binu', name: 'Bí nụ xào tỏi', std: 150000, lg: 150000, label: '150k' },
+            { id: 'thaclac', name: 'Cá thác lác chiên', std: 180000, lg: 180000, label: '180k' }
+          ]
+        },
+        {
+          id: 'monno',
+          name: 'Món no',
+          items: [
+            { id: 'com-chien', name: 'Cơm chiên (Hải sản / Dưa bò / Cá mặn)', std: 180000, lg: 180000, label: '180k' },
+            { id: 'mi-xao', name: 'Mì xào (Bò / Ốc móng tay / Hải sản)', std: 180000, lg: 180000, label: '180k' }
+          ]
+        },
+        {
+          id: 'dacsan',
+          name: 'Đặc sản đặt trước',
+          items: [
+            { id: 'bocau-bd', name: 'Bồ câu xúc bánh đa', std: 250000, lg: 250000, label: '250k' },
+            { id: 'chao-bc', name: 'Cháo bồ câu', std: 350000, lg: 400000, label: '350k – 400k' },
+            { id: 'ga-hmong', name: "Gà H'mông (nấu lá giang / tiềm ớt hiểm / thuốc bắc)", std: 0, lg: 0, market: true, label: 'Theo thời giá' },
+            { id: 'ga-tre', name: 'Gà tre (chiên mắm / hấp ngải cứu / thuốc bắc)', std: 0, lg: 0, market: true, label: 'Theo thời giá' },
+            { id: 'ga-ta', name: 'Gà ta & đặc sản địa phương đặt trước', std: 0, lg: 0, market: true, label: 'Theo thời giá' }
+          ]
+        }
+      ];
+
+      const ALL_ITEMS = MENU_GROUPS.flatMap(g => g.items);
+      const ITEM_MAP = Object.fromEntries(ALL_ITEMS.map(i => [i.id, i]));
+
+      // Dates default: tomorrow -> day after tomorrow
+      const d1 = new Date(); d1.setDate(d1.getDate() + 1);
+      const d2 = new Date(); d2.setDate(d2.getDate() + 2);
+      const toISO = (d) => d.toISOString().split('T')[0];
+
+      const state = {
+        stayId: 'room_int',
+        checkIn: toISO(d1),
+        checkOut: toISO(d2),
+        units: 1,
+        adults: 2,
+        children: 0,
+        shower: false,
+        showerCount: 2,
+        foodTab: 'lau',
+        foodSize: 'std',
+        cart: {},
+        stayFilter: 'all',
+        guestName: '',
+        guestNote: '',
+        lbIdx: 0
+      };
+
+      const vnd = (n) => n.toLocaleString('vi-VN') + 'đ';
+      const fmtVN = (iso) => {
+        if (!iso) return '—';
+        const [y, m, d] = iso.split('-');
+        return `${d}/${m}/${y}`;
+      };
+
+      const checkInEl = document.getElementById('checkIn');
+      const checkOutEl = document.getElementById('checkOut');
+      checkInEl.value = state.checkIn;
+      checkInEl.min = toISO(new Date());
+      checkOutEl.value = state.checkOut;
+
+      function calcNights() {
+        const a = new Date(state.checkIn);
+        const b = new Date(state.checkOut);
+        const diff = Math.round((b - a) / 86400000);
+        return diff > 0 ? diff : 1;
+      }
+
+      checkInEl.addEventListener('change', () => {
+        state.checkIn = checkInEl.value;
+        const a = new Date(state.checkIn);
+        const b = new Date(state.checkOut);
+        if (b <= a) {
+          const next = new Date(a);
+          next.setDate(next.getDate() + 1);
+          state.checkOut = toISO(next);
+          checkOutEl.value = state.checkOut;
+        }
+        checkOutEl.min = state.checkIn;
+        updateAll();
+      });
+
+      checkOutEl.addEventListener('change', () => {
+        const a = new Date(state.checkIn);
+        const b = new Date(checkOutEl.value);
+        if (b <= a) {
+          const next = new Date(a);
+          next.setDate(next.getDate() + 1);
+          state.checkOut = toISO(next);
+          checkOutEl.value = state.checkOut;
+        } else {
+          state.checkOut = checkOutEl.value;
+        }
+        updateAll();
+      });
+
+      // Render 7 stays in Smart Calculator
+      const stayGridEl = document.getElementById('stayGrid');
+      function renderStaySelector() {
+        stayGridEl.innerHTML = STAYS.map(s => `
+          <button type="button" class="stay-choice ${s.id === state.stayId ? 'active' : ''}" data-stay-id="${s.id}">
+            <div class="stay-choice-top">
+              <span class="stay-choice-name">${s.name}</span>
+              <span class="stay-choice-price tabular">${s.price === 0 ? '0đ' : vnd(s.price)}</span>
+            </div>
+            <span class="stay-choice-meta">${s.shortMeta}</span>
+            <span class="stay-choice-perk">${s.perk}</span>
+          </button>
+        `).join('');
+
+        stayGridEl.querySelectorAll('[data-stay-id]').forEach(btn => {
+          btn.addEventListener('click', () => selectStay(btn.dataset.stayId));
+        });
+      }
+
+      function selectStay(id) {
+        state.stayId = id;
+        const totalGuests = state.adults + state.children;
+        if (id === 'free_camp') {
+          document.getElementById('showerAddonRow').classList.add('highlighted');
+        } else {
+          document.getElementById('showerAddonRow').classList.remove('highlighted');
+        }
+        state.showerCount = Math.max(1, totalGuests);
+        renderStaySelector();
+        updateAll();
+      }
+
+      // Steppers
+      document.getElementById('unitDec').addEventListener('click', () => { state.units = Math.max(1, state.units - 1); updateAll(); });
+      document.getElementById('unitInc').addEventListener('click', () => { state.units = Math.min(10, state.units + 1); updateAll(); });
+      document.getElementById('adultDec').addEventListener('click', () => { state.adults = Math.max(1, state.adults - 1); syncShowerGuests(); updateAll(); });
+      document.getElementById('adultInc').addEventListener('click', () => { state.adults = Math.min(30, state.adults + 1); syncShowerGuests(); updateAll(); });
+      document.getElementById('childDec').addEventListener('click', () => { state.children = Math.max(0, state.children - 1); syncShowerGuests(); updateAll(); });
+      document.getElementById('childInc').addEventListener('click', () => { state.children = Math.min(15, state.children + 1); syncShowerGuests(); updateAll(); });
+
+      function syncShowerGuests() {
+        const total = state.adults + state.children;
+        if (!state.shower) state.showerCount = total;
+      }
+
+      const showerToggle = document.getElementById('showerToggle');
+      const showerCountWrap = document.getElementById('showerCountWrap');
+      showerToggle.addEventListener('change', () => {
+        state.shower = showerToggle.checked;
+        if (state.shower && state.showerCount < 1) state.showerCount = state.adults + state.children;
+        updateAll();
+      });
+
+      document.getElementById('showerDec').addEventListener('click', () => { state.showerCount = Math.max(1, state.showerCount - 1); updateAll(); });
+      document.getElementById('showerInc').addEventListener('click', () => { state.showerCount = Math.min(40, state.showerCount + 1); updateAll(); });
+
+      document.getElementById('guestName').addEventListener('input', (e) => { state.guestName = e.target.value; updateReceipt(); });
+      document.getElementById('guestNote').addEventListener('input', (e) => { state.guestNote = e.target.value; updateReceipt(); });
+
+      // Inline food picker inside Calculator
+      const calcFoodTabsEl = document.getElementById('calcFoodTabs');
+      const calcFoodListEl = document.getElementById('calcFoodList');
+
+      function renderCalcFood() {
+        calcFoodTabsEl.innerHTML = MENU_GROUPS.map(g => `
+          <button type="button" class="food-tab ${g.id === state.foodTab ? 'active' : ''}" data-ftab="${g.id}">${g.name}</button>
+        `).join('');
+
+        const activeGroup = MENU_GROUPS.find(g => g.id === state.foodTab) || MENU_GROUPS[0];
+        calcFoodListEl.innerHTML = activeGroup.items.map(item => {
+          const qty = state.cart[item.id] || 0;
+          const pText = item.market ? 'Theo thời giá' : vnd(state.foodSize === 'lg' ? item.lg : item.std);
+          return `
+            <div class="food-item ${qty > 0 ? 'picked' : ''}">
+              <div style="min-width:0;">
+                <span class="food-item-name">${item.name}</span>
+                <span class="food-item-price tabular">${pText}</span>
+              </div>
+              <div class="qty-mini">
+                <button type="button" class="qty-btn" data-fdec="${item.id}" aria-label="Giảm ${item.name}">−</button>
+                <span class="tabular" style="min-width:16px; text-align:center; font-weight:700; font-size:0.86rem;">${qty}</span>
+                <button type="button" class="qty-btn" data-finc="${item.id}" aria-label="Tăng ${item.name}">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        calcFoodTabsEl.querySelectorAll('[data-ftab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.foodTab = btn.dataset.ftab;
+            renderCalcFood();
+          });
+        });
+
+        calcFoodListEl.querySelectorAll('[data-fdec]').forEach(btn => {
+          btn.addEventListener('click', () => adjustDish(btn.dataset.fdec, -1));
+        });
+        calcFoodListEl.querySelectorAll('[data-finc]').forEach(btn => {
+          btn.addEventListener('click', () => adjustDish(btn.dataset.finc, 1));
+        });
+      }
+
+      document.querySelectorAll('[data-calc-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.foodSize = btn.dataset.calcSize;
+          document.querySelectorAll('[data-calc-size]').forEach(b => b.classList.toggle('active', b === btn));
+          renderCalcFood();
+          updateReceipt();
+        });
+      });
+
+      function adjustDish(id, delta) {
+        const next = Math.max(0, (state.cart[id] || 0) + delta);
+        if (next === 0) delete state.cart[id];
+        else state.cart[id] = next;
+        renderCalcFood();
+        renderFullMenu();
+        updateReceipt();
+      }
+
+      // Render Catalog Cards with Filter
+      const catalogGridEl = document.getElementById('catalogGrid');
+      function renderCatalog() {
+        const list = state.stayFilter === 'all' ? STAYS : STAYS.filter(s => s.cat === state.stayFilter);
+        catalogGridEl.innerHTML = list.map(s => `
+          <article class="stay-card">
+            <div class="stay-card-img" data-card-lb="${s.lbIdx}" role="button" tabindex="0" aria-label="Phóng lớn ảnh ${s.name}">
+              <img src="${s.img}" alt="${s.name}" />
+              <span class="stay-cat-tag">${s.catLabel}</span>
+            </div>
+            <div class="stay-card-body">
+              <div class="stay-card-head">
+                <h3>${s.name}</h3>
+                <span class="stay-card-price tabular">${s.price === 0 ? '0đ' : vnd(s.price)}</span>
+              </div>
+              <p class="stay-card-desc">${s.desc}</p>
+              <div class="stay-card-chips">
+                ${s.chips.map(c => `<span class="chip">${c}</span>`).join('')}
+              </div>
+              <button type="button" class="stay-select-btn" data-pick-card="${s.id}">Chọn hạng này tính giá</button>
+            </div>
+          </article>
+        `).join('');
+
+        catalogGridEl.querySelectorAll('[data-pick-card]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectStay(btn.dataset.pickCard);
+            document.getElementById('tinh-gia').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        catalogGridEl.querySelectorAll('[data-card-lb]').forEach(el => {
+          el.addEventListener('click', () => openLightbox(Number(el.dataset.cardLb)));
+        });
+      }
+
+      document.querySelectorAll('#stayFilterBar .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stayFilter = btn.dataset.filter;
+          document.querySelectorAll('#stayFilterBar .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderCatalog();
+        });
+      });
+
+      // Render Complete Menu Section
+      const fullMenuGridEl = document.getElementById('fullMenuGrid');
+      function renderFullMenu() {
+        fullMenuGridEl.innerHTML = MENU_GROUPS.map(g => `
+          <div class="menu-group-card">
+            <div class="menu-group-title">
+              ${g.name}
+              <span>${g.items.length} món</span>
+            </div>
+            ${g.items.map(item => {
+              const qty = state.cart[item.id] || 0;
+              return `
+                <div class="menu-item-line">
+                  <span class="menu-item-name">${item.name}</span>
+                  <div class="menu-item-actions">
+                    <span class="menu-item-price tabular">${item.label}</span>
+                    <button type="button" class="menu-add-chip ${qty > 0 ? 'in-order' : ''}" data-menu-add="${item.id}">
+                      ${qty > 0 ? `Đã thêm (${qty})` : '+ Thêm vào đơn'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        fullMenuGridEl.querySelectorAll('[data-menu-add]').forEach(btn => {
+          btn.addEventListener('click', () => adjustDish(btn.dataset.menuAdd, 1));
+        });
+      }
+
+      // Live Price Calculation & Receipt
+      function updateReceipt() {
+        const stay = STAYS.find(s => s.id === state.stayId) || STAYS[0];
+        const nights = calcNights();
+        const totalGuests = state.adults + state.children;
+
+        document.getElementById('nightsBadge').textContent = `${nights} đêm`;
+        document.getElementById('adultDisplay').textContent = `${state.adults} người lớn`;
+        document.getElementById('childDisplay').textContent = `${state.children} trẻ em`;
+        document.getElementById('showerCountDisplay').textContent = `${state.showerCount} người`;
+
+        showerCountWrap.style.opacity = state.shower ? '1' : '0.45';
+        showerCountWrap.style.pointerEvents = state.shower ? 'auto' : 'none';
+
+        const qtyLabel = document.getElementById('qtyControlLabel');
+        const unitDisplay = document.getElementById('unitDisplay');
+        if (stay.perPerson) {
+          qtyLabel.textContent = 'Tính theo số người';
+          unitDisplay.textContent = `${totalGuests} người`;
+        } else if (stay.id === 'free_camp') {
+          qtyLabel.textContent = 'Khu tự túc';
+          unitDisplay.textContent = 'Miễn phí';
+        } else {
+          qtyLabel.textContent = `Số lượng (${stay.unitLabel})`;
+          unitDisplay.textContent = `${state.units} ${stay.unitLabel}`;
+        }
+
+        // Smart capacity suggestion
+        const capAlert = document.getElementById('capacityAlert');
+        let alertMsg = '';
+        if (stay.id === 'tent_small' && totalGuests > state.units * 2) {
+          alertMsg = `Lều nhỏ hợp 2 người/lều. Với ${totalGuests} khách, bạn nên chọn ${Math.ceil(totalGuests / 2)} lều nhỏ hoặc chuyển sang Lều lớn (3 người).`;
+        } else if (stay.id === 'tent_large' && totalGuests > state.units * 3) {
+          alertMsg = `Lều lớn hợp 3 người/lều. Với ${totalGuests} khách, gợi ý đặt ${Math.ceil(totalGuests / 3)} lều lớn.`;
+        } else if (stay.id === 'room_int' && (state.adults > state.units * 4 || totalGuests > state.units * 6)) {
+          alertMsg = `Phòng WC trong chuẩn 4 người lớn (có con nhỏ ở được 6 người). Với nhóm ${totalGuests} khách, bạn có thể chọn thêm phòng hoặc thuê Nguyên căn 1.500.000đ tiết kiệm hơn.`;
+        }
+        capAlert.textContent = alertMsg;
+        capAlert.classList.toggle('show', Boolean(alertMsg));
+
+        const stayCost = stay.perPerson
+          ? stay.price * totalGuests * nights
+          : stay.price * state.units * nights;
+        const showerCost = state.shower ? 50000 * state.showerCount : 0;
+
+        const lines = [];
+        const stayLineDesc = stay.perPerson
+          ? `${stay.name} (${totalGuests} người × ${nights} đêm)`
+          : stay.id === 'free_camp'
+            ? `${stay.name} (${nights} đêm)`
+            : `${stay.name} (${state.units} ${stay.unitLabel} × ${nights} đêm)`;
+        lines.push({ label: stayLineDesc, val: stayCost === 0 ? '0đ' : vnd(stayCost) });
+
+        if (state.shower) {
+          lines.push({ label: `Tắm rửa bổ sung (${state.showerCount} người × 50.000đ)`, val: vnd(showerCost) });
+        }
+
+        let foodTotal = 0;
+        let hasMarket = false;
+        const foodMsgLines = [];
+
+        Object.entries(state.cart).forEach(([id, qty]) => {
+          if (!qty) return;
+          const item = ITEM_MAP[id];
+          if (!item) return;
+          if (item.market) {
+            hasMarket = true;
+            lines.push({ label: `${item.name} × ${qty}`, val: 'Theo thời giá' });
+            foodMsgLines.push(`  • ${item.name} (x${qty}): theo thời giá`);
+          } else {
+            const unitP = state.foodSize === 'lg' ? item.lg : item.std;
+            const sub = unitP * qty;
+            foodTotal += sub;
+            const sz = item.lg !== item.std ? (state.foodSize === 'lg' ? ' [Cỡ lớn]' : ' [Cỡ vừa]') : '';
+            lines.push({ label: `${item.name}${sz} × ${qty}`, val: vnd(sub) });
+            foodMsgLines.push(`  • ${item.name}${sz} x${qty}: ${vnd(sub)}`);
+          }
+        });
+
+        const grandTotal = stayCost + showerCost + foodTotal;
+        const totalDisplay = hasMarket ? `${vnd(grandTotal)} + thời giá` : vnd(grandTotal);
+
+        document.getElementById('receiptMeta').innerHTML = `
+          <div><strong>Lịch trình:</strong> ${fmtVN(state.checkIn)} đến ${fmtVN(state.checkOut)} (${nights} đêm)</div>
+          <div><strong>Khách:</strong> ${state.adults} người lớn${state.children ? `, ${state.children} trẻ em` : ''} · <strong>Hạng:</strong> ${stay.name}</div>
+          ${stay.id === 'room_int' || stay.id === 'whole_house' ? '<div style="color:var(--teal-dark); font-weight:600;">Đã bao gồm ăn sáng & cà phê sáng</div>' : ''}
+        `;
+
+        document.getElementById('receiptLines').innerHTML = lines.map(l => `
+          <div class="receipt-line">
+            <span>${l.label}</span>
+            <strong class="tabular">${l.val}</strong>
+          </div>
+        `).join('');
+
+        document.getElementById('receiptTotal').textContent = totalDisplay;
+        document.getElementById('headerTotalPill').textContent = `Tạm tính: ${vnd(grandTotal)}`;
+
+        // Compose clean Vietnamese Zalo booking message
+        const msg = [
+          `ĐẶT CHỖ TRỰC TIẾP — SKY-VIEW THIÊN ĐƯỜNG MÂY`,
+          state.guestName.trim() ? `Khách đặt: ${state.guestName.trim()}` : null,
+          `Ngày đến – đi: ${fmtVN(state.checkIn)} → ${fmtVN(state.checkOut)} (${nights} đêm)`,
+          `Số khách: ${state.adults} người lớn${state.children ? ` + ${state.children} trẻ em` : ''}`,
+          `Lưu trú: ${stayLineDesc} = ${stayCost === 0 ? '0đ' : vnd(stayCost)}`,
+          (stay.id === 'room_int' || stay.id === 'whole_house') ? `Quyền lợi: Đã bao ăn sáng & cà phê` : null,
+          state.shower ? `Tắm rửa thêm: ${state.showerCount} người × 50.000đ = ${vnd(showerCost)}` : null,
+          foodMsgLines.length ? `Đặt trước ẩm thực:\n${foodMsgLines.join('\n')}` : null,
+          `Tổng ước tính: ${totalDisplay}`,
+          state.guestNote.trim() ? `Ghi chú: ${state.guestNote.trim()}` : null,
+          `Gửi anh Công xác nhận giúp mình lịch này nhé!`
+        ].filter(Boolean).join('\n');
+
+        document.getElementById('zaloMsgBox').textContent = msg;
+      }
+
+      function updateAll() {
+        updateReceipt();
+      }
+
+      // Copy reliable across file:// and HTTPS
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const toast = document.getElementById('copyToast');
+      document.getElementById('copyBookingBtn').addEventListener('click', () => {
+        const text = document.getElementById('zaloMsgBox').textContent;
+        copyText(text).then(() => {
+          toast.textContent = 'Đã copy tin nhắn đặt chỗ! Mở Zalo và dán gửi anh Công ngay.';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 4500);
+        });
+      });
+
+      document.getElementById('resetBookingBtn').addEventListener('click', () => {
+        state.stayId = 'free_camp';
+        state.units = 1;
+        state.adults = 2;
+        state.children = 0;
+        state.shower = false;
+        state.showerCount = 2;
+        state.cart = {};
+        state.guestName = '';
+        state.guestNote = '';
+        showerToggle.checked = false;
+        document.getElementById('guestName').value = '';
+        document.getElementById('guestNote').value = '';
+        selectStay('free_camp');
+        renderCalcFood();
+        renderFullMenu();
+      });
+
+      // Lightbox
+      const modalLb = document.getElementById('modalLb');
+      const modalLbImg = document.getElementById('modalLbImg');
+      const modalLbTitle = document.getElementById('modalLbTitle');
+
+      function openLightbox(idx) {
+        state.lbIdx = (idx + PHOTOS.length) % PHOTOS.length;
+        modalLbImg.src = PHOTOS[state.lbIdx].src;
+        modalLbImg.alt = PHOTOS[state.lbIdx].title;
+        modalLbTitle.textContent = `${state.lbIdx + 1} / ${PHOTOS.length} — ${PHOTOS[state.lbIdx].title}`;
+        modalLb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modalLb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-lb]').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.openLb)));
+      });
+      document.getElementById('openOrigMenuTop').addEventListener('click', () => openLightbox(9));
+      document.getElementById('openOrigMenuReceipt').addEventListener('click', () => openLightbox(9));
+      document.getElementById('openOrigMenuSection').addEventListener('click', () => openLightbox(9));
+      document.getElementById('modalLbClose').addEventListener('click', closeLightbox);
+      document.getElementById('modalLbPrev').addEventListener('click', () => openLightbox(state.lbIdx - 1));
+      document.getElementById('modalLbNext').addEventListener('click', () => openLightbox(state.lbIdx + 1));
+      modalLb.addEventListener('click', (e) => { if (e.target === modalLb) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (!modalLb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(state.lbIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(state.lbIdx + 1);
+      });
+
+      // Init
+      renderStaySelector();
+      renderCalcFood();
+      renderCatalog();
+      renderFullMenu();
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

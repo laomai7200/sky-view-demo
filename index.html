@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bộ Sưu Tập 10 Website Demo — Sky-View Thiên Đường Mây (Anh Công)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0c1210;
+    --surface: #131c18;
+    --surface-2: #1a2621;
+    --line: rgba(255, 255, 255, 0.11);
+    --ink: #f3f6f4;
+    --muted: #9eb0a6;
+    --gold: #d9b26a;
+    --emerald: #2ea36f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(12, 18, 16, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #1d5c42, #d9b26a);
+    display: grid; place-items: center; font-weight: 800; color: #0c1210; font-size: 16px;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtn {
+    background: transparent; color: var(--muted); border: 1px solid var(--line);
+    padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .18s; font-family: inherit;
+  }
+  .fbtn:hover { color: var(--ink); border-color: rgba(255,255,255,0.28); }
+  .fbtn.active { background: var(--gold); color: #121512; border-color: var(--gold); }
+
+  .hero {
+    max-width: 1320px; margin: 0 auto; padding: 48px 24px 28px;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: end;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.06; font-weight: 700; color: #fff;
+  }
+  .hero p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 62ch; }
+  .hero-meta {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  .meta-item b { display: block; font-size: 20px; color: var(--gold); }
+  .meta-item span { font-size: 12.5px; color: var(--muted); }
+
+  .grid {
+    max-width: 1320px; margin: 0 auto; padding: 12px 24px 80px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 22px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(217, 178, 106, 0.45); }
+  .card-media {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #090e0c;
+  }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+  .card:hover .card-media img { transform: scale(1.03); }
+  .card-num {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(12, 18, 16, 0.86); color: var(--gold); border: 1px solid rgba(217,178,106,0.45);
+    padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  }
+  .card-cat {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(12, 18, 16, 0.8); color: #fff;
+    padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+  }
+  .card-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .card-body h2 { margin: 0; font-size: 18px; color: #fff; line-height: 1.3; }
+  .card-body p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+  .swatches { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+  .sw { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); }
+  .font-note { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .card-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .btn {
+    flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+    padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    font-family: inherit; transition: all .15s;
+  }
+  .btn:hover { border-color: rgba(255,255,255,0.3); }
+  .btn-open { background: var(--gold); color: #121512; border-color: var(--gold); }
+  .btn-open:hover { filter: brightness(1.06); }
+  .btn-pick { flex: 0 0 auto; padding: 10px 12px; background: rgba(46, 163, 111, 0.14); color: #7ee3b3; border-color: rgba(46, 163, 111, 0.35); }
+
+  /* Live Preview Drawer/Modal with Desktop & Mobile switcher */
+  .modal {
+    position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column;
+    background: rgba(8, 12, 10, 0.94); backdrop-filter: blur(10px);
+  }
+  .modal.open { display: flex; }
+  .modal-bar {
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: #101815;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .modal-title { font-weight: 700; font-size: 15px; color: #fff; }
+  .vp-switch { display: flex; gap: 6px; }
+  .vp-btn {
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .vp-btn.active { background: var(--gold); color: #121512; border-color: var(--gold); }
+  .modal-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px; overflow: hidden;
+  }
+  .modal-stage iframe {
+    width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    transition: width .22s ease;
+  }
+  .modal-stage.mobile iframe { width: 390px; max-width: 100%; border-radius: 28px; border: 6px solid #2a3530; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--emerald); color: #081810; font-weight: 700; font-size: 13.5px;
+    padding: 11px 20px; border-radius: 99px; display: none; z-index: 90;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 16px 18px; gap: 18px; }
+    .grid { grid-template-columns: 1fr; padding: 8px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">SV</div>
+    <div>
+      <div class="brand-title">Sky-View — Thiên Đường Mây</div>
+      <div class="brand-sub">Bộ 10 bản Website Demo đa phong cách dành riêng cho Anh Công</div>
+    </div>
+  </div>
+  <div class="filters">
+    <button class="fbtn active" data-filter="all">Tất cả 10 mẫu</button>
+    <button class="fbtn" data-filter="luxury">Sang trọng &amp; Kiến trúc</button>
+    <button class="fbtn" data-filter="camp">Camping &amp; Dã ngoại</button>
+    <button class="fbtn" data-filter="convert">Đặt phòng &amp; Ẩm thực</button>
+    <button class="fbtn" data-filter="modern">Trẻ trung &amp; Hiện đại</button>
+    <a class="fbtn" href="phieu-12-bang.html" style="text-decoration:none;background:#1d5c42;color:#fff;border-color:#2ea36f;">📋 Phiếu 12 Bảng Câu Hỏi</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>10 Phong Cách Website Cho Sky-View Thiên Đường Mây</h1>
+    <p>Mỗi bản demo là một hướng thiết kế hoàn toàn khác nhau — từ nghỉ dưỡng sang trọng trên mây, cẩm nang cắm trại tự túc 0đ, tạp chí ẩm thực cao nguyên đến cổng đặt phòng tính tiền tự động — tất cả đều dùng ảnh thật, bảng giá thật và Menu Ẩm Thực thật của anh Công.</p>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item"><b>10 phong cách</b><span>Thiết kế độc bản, không trùng lặp</span></div>
+    <div class="meta-item"><b>100% ảnh thật</b><span>Tích hợp đủ bảng giá &amp; Menu Ẩm Thực</span></div>
+    <div class="meta-item"><b>Desktop + Mobile</b><span>Xem trực tiếp ở cả 2 khung hình</span></div>
+    <div class="meta-item"><b>Chốt 1 chạm</b><span>Chọn mẫu ưng ý copy gửi Zalo ngay</span></div>
+  </div>
+</section>
+
+<main class="grid" id="demo-grid"></main>
+
+<div class="modal" id="preview-modal">
+  <div class="modal-bar">
+    <div class="modal-title" id="modal-title">Xem trước</div>
+    <div class="vp-switch">
+      <button class="vp-btn active" id="btn-desktop" onclick="setVP('desktop')">Máy tính</button>
+      <button class="vp-btn" id="btn-mobile" onclick="setVP('mobile')">Điện thoại (390px)</button>
+      <a class="vp-btn" id="btn-newtab" href="#" target="_blank" style="text-decoration:none;">Mở toàn màn hình</a>
+      <button class="vp-btn" onclick="closePreview()" style="background:#2d1a1a;color:#fca5a5;border-color:rgba(248,113,113,0.35);">Đóng</button>
+    </div>
+  </div>
+  <div class="modal-stage" id="modal-stage">
+    <iframe id="preview-frame" src="about:blank"></iframe>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEMOS = [
+  {
+    num: "01", file: "01-luxury-cloud-resort.html", cat: "luxury", catLabel: "Sang trọng",
+    title: "Luxury Mountain Sanctuary",
+    desc: "Nghỉ dưỡng cao cấp trên mây với xanh thông sâu và vàng champagne, tôn vinh ban công săn mây & Nguyên căn 1,5tr.",
+    img: "assets/hero-ban-cong-may.jpg",
+    colors: ["#0F231B", "#C9A45C", "#F7F5EF", "#1A1E1C"], font: "Cormorant + Be Vietnam"
+  },
+  {
+    num: "02", file: "02-outdoor-camp-guide.html", cat: "camp", catLabel: "Camping",
+    title: "Alpine Camping & Trail Field Guide",
+    desc: "Phong cách dã ngoại chuyên biệt kiểu Patagonia/Snow Peak, làm nổi bật Khu Cắm Trại Miễn Phí 0đ · Bãi 100k · Lều 300k–350k.",
+    img: "assets/bep-mo-ra-ban-cong.jpg",
+    colors: ["#2D3B2D", "#D94E1F", "#EDE9DF", "#1B1E1B"], font: "Space Grotesk"
+  },
+  {
+    num: "03", file: "03-wabi-sabi-zen.html", cat: "luxury", catLabel: "Tối giản Zen",
+    title: "Zen Wabi-Sabi Cloud Retreat",
+    desc: "Tối giản thiền định Nhật Bản, khoảng thở rộng rãi và đường kẻ mảnh tinh tế cho khách tìm không gian yên bình ngắm sương mây.",
+    img: "assets/phong-khach-san-may.jpg",
+    colors: ["#F4F0E8", "#5C6955", "#DFD7C8", "#22201E"], font: "Lora + Be Vietnam"
+  },
+  {
+    num: "04", file: "04-night-stargazing.html", cat: "luxury", catLabel: "Điện ảnh Đêm",
+    title: "Nocturnal Cloud & Firepit Cinema",
+    desc: "Giao diện tối điện ảnh đầy cảm xúc cho trải nghiệm đêm lửa trại, đèn lồng gỗ ấm cúng và tiệc nướng lẩu giữa mây trời.",
+    img: "assets/hanh-lang-bep-go.jpg",
+    colors: ["#0D131F", "#E8922D", "#172233", "#E5E7EB"], font: "Playfair Display"
+  },
+  {
+    num: "05", file: "05-smart-booking-portal.html", cat: "convert", catLabel: "Chuyển đổi cao",
+    title: "Smart Direct Booking Portal",
+    desc: "Cổng đặt phòng trực tiếp 0% hoa hồng OTA tích hợp bộ tính giá tự động cho cả 7 hạng mục + món ăn, xuất tin nhắn Zalo 1 chạm.",
+    img: "assets/noi-that-phong-go.jpg",
+    colors: ["#FFFFFF", "#0D6E6E", "#EEF7F6", "#0F172A"], font: "Plus Jakarta Sans"
+  },
+  {
+    num: "06", file: "06-swiss-bento-studio.html", cat: "modern", catLabel: "Bento Hiện đại",
+    title: "Modern Swiss Bento Grid Studio",
+    desc: "Lưới Bento kiến trúc Thụy Sĩ cực gọn gàng — khách thấy trọn bộ ảnh, giá 0đ–1,5tr, thực đơn & đặt lịch ngay trong vài giây đầu.",
+    img: "assets/phong-trang-cua-kinh.jpg",
+    colors: ["#F1F3F5", "#0F7A52", "#B8862B", "#12151A"], font: "Bricolage Grotesque"
+  },
+  {
+    num: "07", file: "07-culinary-highland-feast.html", cat: "convert", catLabel: "Ẩm thực chủ đạo",
+    title: "Ẩm Thực & Nghỉ Dưỡng Bản Địa",
+    desc: "Tạp chí ẩm thực cao nguyên đưa Menu Lẩu–Nướng–Gà đồi làm tâm điểm, kèm giỏ dự toán mâm tiệc + phòng chia bình quân đầu người.",
+    img: "assets/menu-am-thuc.jpg",
+    colors: ["#2A1A12", "#B85D19", "#FBF5EC", "#3B5B3E"], font: "Merriweather"
+  },
+  {
+    num: "08", file: "08-botanical-eco-glamping.html", cat: "camp", catLabel: "Sinh thái Xanh",
+    title: "Botanical Highland Eco-Glamping",
+    desc: "Khung ảnh bo vòm hữu cơ tươi mát sớm mai, nhấn mạnh triết lý Cắm Trại Xanh 0đ giữ sạch thiên nhiên và phòng view mây.",
+    img: "assets/phong-go-cua-kinh.jpg",
+    colors: ["#EFF6F2", "#234E3C", "#C7932E", "#7AA38C"], font: "Fraunces"
+  },
+  {
+    num: "09", file: "09-nordic-split-lookbook.html", cat: "luxury", catLabel: "Kiến trúc Split",
+    title: "Scandinavian Timber Split Lookbook",
+    desc: "Bố cục chia đôi màn hình sang trọng: thanh điều hướng cố định bên trái, các chương ảnh kiến trúc gỗ & phòng trắng bên phải.",
+    img: "assets/phong-trang-giuong.jpg",
+    colors: ["#F2ECE4", "#8A5A36", "#D8CFC2", "#1C1B1A"], font: "DM Serif Display"
+  },
+  {
+    num: "10", file: "10-genz-visual-story.html", cat: "modern", catLabel: "Trẻ trung Gen Z",
+    title: "Gen Z Visual Story & Quick-Tap",
+    desc: "Năng động kiểu mạng xã hội với dải ảnh Story vuốt ngang và công cụ 'Đi mấy người? -> Gợi ý gói tiết kiệm nhất!' cực hút nhóm bạn.",
+    img: "assets/phong-trang-ban-trang-diem.jpg",
+    colors: ["#FAFAFA", "#15803D", "#EA580C", "#18181B"], font: "Lexend"
+  }
+];
+
+function renderGrid(filter = "all") {
+  const grid = document.getElementById("demo-grid");
+  const list = filter === "all" ? DEMOS : DEMOS.filter(d => d.cat === filter);
+  grid.innerHTML = list.map(d => `
+    <article class="card">
+      <div class="card-media">
+        <img src="${d.img}" alt="${d.title}" loading="lazy" />
+        <span class="card-num">Mẫu ${d.num}</span>
+        <span class="card-cat">${d.catLabel}</span>
+      </div>
+      <div class="card-body">
+        <h2>${d.title}</h2>
+        <p>${d.desc}</p>
+        <div class="swatches">
+          ${d.colors.map(c => `<span class="sw" style="background:${c}"></span>`).join("")}
+          <span class="font-note">${d.font}</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-open" href="${d.file}">Mở trang Demo</a>
+          <button class="btn" onclick="openPreview('${d.file}', 'Mẫu ${d.num} — ${d.title}')">Xem nhanh</button>
+          <button class="btn btn-pick" onclick="pickDemo('${d.num}', '${d.title}')">Chọn</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".fbtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderGrid(btn.dataset.filter);
+  });
+});
+
+function openPreview(file, title) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("preview-frame").src = file;
+  document.getElementById("btn-newtab").href = file;
+  document.getElementById("preview-modal").classList.add("open");
+  setVP("desktop");
+}
+function closePreview() {
+  document.getElementById("preview-modal").classList.remove("open");
+  document.getElementById("preview-frame").src = "about:blank";
+}
+function setVP(mode) {
+  const st = document.getElementById("modal-stage");
+  st.classList.toggle("mobile", mode === "mobile");
+  document.getElementById("btn-desktop").classList.toggle("active", mode === "desktop");
+  document.getElementById("btn-mobile").classList.toggle("active", mode === "mobile");
+}
+function pickDemo(num, title) {
+  const msg = `Anh Công chốt chọn Website Mẫu ${num} (${title}) cho Sky-View — Thiên Đường Mây để hoàn thiện bản chạy thật nhé!`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => toast(`Đã copy lựa chọn Mẫu ${num} — dán gửi Zalo ngay!`));
+  } else {
+    prompt("Copy nội dung chọn mẫu gửi Zalo:", msg);
+  }
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.style.display = "none", 2600);
+}
+renderGrid("all");
+</script>
+</body>
+</html>

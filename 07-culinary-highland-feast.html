@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky-View — Thiên Đường Mây | Ẩm Thực &amp; Nghỉ Dưỡng Cao Nguyên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #2A1A12;
+      --espresso-deep: #1E120C;
+      --espresso-soft: #3D281D;
+      --parchment: #FBF5EC;
+      --parchment-alt: #F3E8D6;
+      --parchment-line: #DFCFAF;
+      --amber: #B85D19;
+      --amber-dark: #934710;
+      --amber-tint: #F7E4D0;
+      --herb: #3B5B3E;
+      --herb-tint: #E4EDE4;
+      --walnut: #685041;
+      --ink: #2A1A12;
+      --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--parchment);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* Top Editorial Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(42, 26, 18, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--parchment);
+      border-bottom: 1px solid rgba(251, 245, 236, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .back-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(251, 245, 236, 0.25);
+      color: var(--parchment);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .back-demo:hover {
+      background: rgba(251, 245, 236, 0.12);
+      border-color: rgba(251, 245, 236, 0.45);
+    }
+
+    .masthead-brand {
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .masthead-brand strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      color: var(--parchment);
+    }
+
+    .masthead-brand span {
+      display: block;
+      font-size: 12px;
+      color: #D8C4AE;
+      margin-top: 2px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .topbar-link {
+      font-size: 14px;
+      text-decoration: none;
+      color: #E7D8C5;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .topbar-link:hover {
+      color: #FFFFFF;
+    }
+
+    .ledger-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: #FFFBF5;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .ledger-pill-btn:hover {
+      background: var(--amber-dark);
+    }
+
+    .ledger-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: var(--espresso-deep);
+      color: var(--parchment);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Magazine Cover Hero — Deep Espresso Timber */
+    .hero {
+      background: var(--espresso);
+      color: var(--parchment);
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .hero-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 56px 44px 52px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .hero-issue {
+      font-size: 13.5px;
+      color: #DFC3A3;
+      border-left: 2px solid var(--amber);
+      padding-left: 12px;
+      line-height: 1.5;
+    }
+
+    .hero h1,
+    .story-text h2,
+    .section-head h2 {
+      text-wrap: balance;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.8vw, 48px);
+      line-height: 1.24;
+      font-weight: 900;
+      margin: 0;
+      color: var(--parchment);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-lead {
+      margin: 18px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #E7D9C8;
+      max-width: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--amber);
+      color: #FFFBF5;
+      border: 1px solid var(--amber);
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-dark);
+      border-color: var(--amber-dark);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--parchment);
+      border: 1px solid rgba(251, 245, 236, 0.35);
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(251, 245, 236, 0.1);
+      border-color: var(--parchment);
+    }
+
+    .hero-meta-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(251, 245, 236, 0.16);
+      font-size: 13.5px;
+    }
+
+    .hero-meta-notes dt {
+      color: #C9B199;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-meta-notes dd {
+      margin: 0;
+      color: var(--parchment);
+      font-weight: 600;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 460px;
+      background: var(--espresso-deep);
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(30, 18, 12, 0.84);
+      backdrop-filter: blur(6px);
+      color: var(--parchment);
+      padding: 12px 16px;
+      border-left: 3px solid var(--amber);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* Editorial Kitchen-to-Terrace Story */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .story-section {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--parchment-line);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .story-portrait {
+      margin: 0;
+    }
+
+    .story-portrait img {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+      object-position: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .story-portrait figcaption,
+    .story-wide figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--walnut);
+      line-height: 1.55;
+    }
+
+    .story-text h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.6vw, 33px);
+      line-height: 1.32;
+      margin: 0 0 18px;
+      color: var(--espresso);
+    }
+
+    .story-text p {
+      margin: 0 0 16px;
+      color: #463226;
+      max-width: 56ch;
+      line-height: 1.78;
+    }
+
+    .story-quote {
+      margin: 24px 0 0;
+      padding: 16px 20px;
+      background: var(--parchment-alt);
+      border-left: 3px solid var(--herb);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--espresso);
+    }
+
+    .story-wide {
+      margin: 0;
+    }
+
+    .story-wide img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+
+    .herb-callout {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--herb-tint);
+      border-radius: var(--radius-sm);
+      border: 1px solid #C5D7C6;
+      color: #213B23;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .herb-callout strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--herb);
+    }
+
+    /* Core Section: Interactive Menu & Feast Estimator */
+    .feast-section {
+      padding: 72px 0 80px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--espresso);
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--walnut);
+      max-width: 58ch;
+      font-size: 15px;
+    }
+
+    .original-menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--parchment-alt);
+      border: 1px solid var(--parchment-line);
+      padding: 8px 14px 8px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--espresso);
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .original-menu-trigger:hover {
+      border-color: var(--amber);
+      background: var(--amber-tint);
+    }
+
+    .original-menu-trigger img {
+      width: 44px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid rgba(42, 26, 18, 0.18);
+    }
+
+    .original-menu-trigger strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .original-menu-trigger span {
+      display: block;
+      font-size: 12px;
+      color: var(--amber-dark);
+    }
+
+    /* Quick Preset Strip */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .preset-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--walnut);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      background: #FFFDF9;
+      border: 1px solid var(--parchment-line);
+      color: var(--espresso);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--amber);
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+    }
+
+    /* Two-column Planner Layout */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Category Filter Tabs */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cat-tab {
+      background: transparent;
+      border: 1px solid var(--parchment-line);
+      color: var(--walnut);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--espresso);
+      color: var(--espresso);
+    }
+
+    .cat-tab[aria-pressed="true"] {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--parchment);
+    }
+
+    /* Menu Category Block */
+    .menu-group {
+      margin-bottom: 30px;
+    }
+
+    .menu-group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .menu-group-header h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0;
+      color: var(--espresso);
+    }
+
+    .menu-group-header span {
+      font-size: 13px;
+      color: var(--walnut);
+    }
+
+    .dish-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dish-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 8px;
+      border-bottom: 1px dashed var(--parchment-line);
+      transition: background-color 0.15s ease;
+    }
+
+    .dish-row:hover {
+      background: rgba(243, 232, 214, 0.45);
+    }
+
+    .dish-row.has-qty {
+      background: rgba(184, 93, 25, 0.08);
+      border-bottom-color: rgba(184, 93, 25, 0.35);
+    }
+
+    .dish-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--espresso);
+    }
+
+    .dish-sub {
+      font-size: 13px;
+      color: var(--walnut);
+      margin-top: 2px;
+    }
+
+    .size-toggle {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 7px;
+      background: var(--parchment-alt);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--parchment-line);
+    }
+
+    .size-opt {
+      border: none;
+      background: transparent;
+      color: var(--walnut);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .size-opt.active {
+      background: var(--espresso);
+      color: var(--parchment);
+    }
+
+    .dish-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dish-price {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--amber-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .dish-price-note {
+      font-size: 13px;
+      color: var(--herb);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--parchment-line);
+      background: #FFFDF9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+    }
+
+    .qty-val {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--espresso);
+    }
+
+    .add-first-btn {
+      border: 1px solid var(--amber);
+      background: transparent;
+      color: var(--amber-dark);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .add-first-btn:hover {
+      background: var(--amber);
+      color: #FFFBF5;
+    }
+
+    /* Specialty Preorder Banner */
+    .preorder-box {
+      background: var(--parchment-alt);
+      border: 1px solid var(--parchment-line);
+      border-left: 3px solid var(--amber);
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      font-size: 14px;
+      color: #443125;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preorder-box button {
+      background: var(--espresso);
+      color: var(--parchment);
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .preorder-box button:hover {
+      background: var(--amber-dark);
+    }
+
+    /* Stay Selection Section inside Planner */
+    .stay-planner-block {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 2px solid var(--espresso);
+    }
+
+    .stay-planner-block h3 {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      margin: 0 0 6px;
+      color: var(--espresso);
+    }
+
+    .stay-planner-block > p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--walnut);
+    }
+
+    .stay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stay-option {
+      background: #FFFDF9;
+      border: 1.5px solid var(--parchment-line);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .stay-option.has-qty {
+      border-color: var(--amber);
+      background: #FFF7EE;
+    }
+
+    .stay-option-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .stay-option-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--espresso);
+      line-height: 1.35;
+    }
+
+    .stay-option-price {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--amber-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stay-option-price.is-free {
+      color: var(--herb);
+    }
+
+    .stay-option-desc {
+      font-size: 12.5px;
+      color: var(--walnut);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .stay-option-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--parchment-line);
+      font-size: 12.5px;
+      color: var(--walnut);
+    }
+
+    .shower-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--espresso);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .shower-toggle input {
+      accent-color: var(--herb);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Sticky Receipt / Feast Calculator */
+    .receipt-panel {
+      position: sticky;
+      top: 84px;
+      background: #FFFDF9;
+      border: 2px solid var(--espresso);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .receipt-top {
+      background: var(--espresso);
+      color: var(--parchment);
+      padding: 18px 20px;
+    }
+
+    .receipt-top h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .receipt-top p {
+      margin: 0;
+      font-size: 13px;
+      color: #D9C4AE;
+    }
+
+    .receipt-body {
+      padding: 18px 20px 20px;
+    }
+
+    .guest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--parchment-line);
+    }
+
+    .guest-bar label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--espresso);
+    }
+
+    .guest-bar small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--walnut);
+    }
+
+    .nights-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--parchment-line);
+      font-size: 14px;
+    }
+
+    .receipt-items-wrap {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-empty {
+      padding: 20px 14px;
+      text-align: center;
+      background: var(--parchment);
+      border: 1px dashed var(--parchment-line);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--walnut);
+      line-height: 1.6;
+    }
+
+    .receipt-subhead {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--walnut);
+      margin: 10px 0 6px;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13.5px;
+      border-bottom: 1px dotted var(--parchment-line);
+    }
+
+    .receipt-line-name {
+      color: var(--espresso);
+      line-height: 1.4;
+    }
+
+    .receipt-line-meta {
+      color: var(--walnut);
+      font-size: 12px;
+    }
+
+    .receipt-line-amt {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--espresso);
+    }
+
+    .receipt-totals {
+      border-top: 2px solid var(--espresso);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--walnut);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-row.grand {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--parchment-line);
+    }
+
+    .per-person-box {
+      margin-top: 10px;
+      background: var(--amber-tint);
+      border: 1px solid #E4BA94;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .per-person-box span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .per-person-box strong {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--amber-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .receipt-submit {
+      width: 100%;
+      background: var(--amber);
+      color: #FFFBF5;
+      border: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: background-color 0.18s ease;
+    }
+
+    .receipt-submit:hover {
+      background: var(--amber-dark);
+    }
+
+    .receipt-clear {
+      width: 100%;
+      background: transparent;
+      color: var(--walnut);
+      border: 1px solid var(--parchment-line);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .receipt-clear:hover {
+      border-color: var(--espresso);
+      color: var(--espresso);
+    }
+
+    .receipt-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--walnut);
+      line-height: 1.55;
+    }
+
+    /* Gallery & Stay Showcase after Dinner */
+    .spaces-section {
+      padding: 72px 0;
+      background: var(--parchment-alt);
+      border-top: 1px solid var(--parchment-line);
+      border-bottom: 1px solid var(--parchment-line);
+    }
+
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .space-plate {
+      margin: 0;
+      background: var(--parchment);
+      border: 1px solid var(--parchment-line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .space-plate.col-7 { grid-column: span 7; }
+    .space-plate.col-5 { grid-column: span 5; }
+    .space-plate.col-4 { grid-column: span 4; }
+
+    .space-plate img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .space-plate.tall img {
+      height: 340px;
+      object-position: center 45%;
+    }
+
+    .space-plate figcaption {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--walnut);
+      line-height: 1.55;
+    }
+
+    .space-plate figcaption strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--espresso-deep);
+      color: #E2D2C0;
+      padding: 52px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(251, 245, 236, 0.14);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--parchment);
+      margin: 0 0 10px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--parchment);
+      margin: 0 0 10px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #CEBCA8;
+      margin: 0 0 6px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #B49F8A;
+    }
+
+    /* Lightbox & Booking Summary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 11, 7, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 960px;
+      max-height: 92vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--espresso-deep);
+      border: 1px solid rgba(251, 245, 236, 0.2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--espresso);
+      color: var(--parchment);
+      border-bottom: 1px solid rgba(251, 245, 236, 0.14);
+    }
+
+    .lightbox-toolbar strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      background: rgba(251, 245, 236, 0.12);
+      color: var(--parchment);
+      border: 1px solid rgba(251, 245, 236, 0.22);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lb-btn:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .lightbox-stage {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      max-height: calc(92vh - 58px);
+    }
+
+    .lightbox-stage img {
+      margin: 0 auto;
+      max-height: 78vh;
+      width: auto;
+      border-radius: 3px;
+      transition: transform 0.2s ease;
+      transform-origin: top center;
+    }
+
+    .lightbox-stage.zoomed img {
+      max-height: none;
+      width: 100%;
+      max-width: 920px;
+      cursor: zoom-out;
+    }
+
+    .summary-dialog {
+      max-width: 560px;
+      width: 100%;
+      background: var(--parchment);
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .summary-dialog-head {
+      background: var(--espresso);
+      color: var(--parchment);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-dialog-head h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .summary-dialog-body {
+      padding: 20px;
+    }
+
+    .summary-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.6;
+      background: #FFFDF9;
+      color: var(--espresso);
+      border: 1px solid var(--parchment-line);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+
+    .summary-dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--herb);
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* Mobile Floating Summary Bar */
+    .mobile-receipt-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--espresso);
+      color: var(--parchment);
+      border-top: 2px solid var(--amber);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-receipt-bar strong {
+      display: block;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-receipt-bar span {
+      font-size: 12px;
+      color: #DFC7AE;
+    }
+
+    .mobile-receipt-bar a {
+      background: var(--amber);
+      color: #FFFBF5;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy {
+        padding: 40px 24px 36px;
+      }
+      .hero-media {
+        min-height: 340px;
+      }
+      .story-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .story-portrait {
+        grid-column: span 1;
+      }
+      .story-wide {
+        grid-column: span 2;
+      }
+      .planner-layout {
+        grid-template-columns: 1fr;
+      }
+      .receipt-panel {
+        position: static;
+      }
+      .mobile-receipt-bar {
+        display: flex;
+      }
+      body {
+        padding-bottom: 66px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-nav .topbar-link,
+      .masthead-brand span {
+        display: none;
+      }
+      .topbar-inner {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .back-demo {
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+      .masthead-brand strong {
+        font-size: 15.5px;
+        white-space: nowrap;
+      }
+      .ledger-pill-btn {
+        padding: 5px 9px;
+        font-size: 12px;
+        gap: 5px;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-wide {
+        grid-column: span 1;
+      }
+      .stay-grid {
+        grid-template-columns: 1fr;
+      }
+      .spaces-grid {
+        grid-template-columns: 1fr;
+      }
+      .space-plate.col-7,
+      .space-plate.col-5,
+      .space-plate.col-4 {
+        grid-column: span 1;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .dish-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .dish-right {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-demo" href="index.html">← 10 Mẫu Demo</a>
+      <a class="masthead-brand" href="#top">
+        <strong>Sky-View</strong>
+        <span>Thiên Đường Mây · Ẩm thực &amp; Nghỉ dưỡng</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a class="topbar-link" href="#bep-may">Bàn tiệc mây</a>
+        <a class="topbar-link" href="#thuc-don">Thực đơn</a>
+        <a class="topbar-link" href="#luu-tru">Lưu trú</a>
+        <a class="ledger-pill-btn" href="#du-toan">
+          <span>Mâm tiệc</span>
+          <span class="ledger-count" id="navCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Cover Spread -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="hero-issue">Ấn phẩm ẩm thực &amp; nghỉ dưỡng bản địa tại Sky-View — Thiên Đường Mây (chủ: anh Công)</p>
+            <h1>Lẩu sôi, than hồng và bữa tiệc chiều ngay trên ban công biển mây.</h1>
+            <p class="hero-lead">
+              Ở Sky-View, niềm vui không chỉ là săn mây lúc bình minh mà là lúc cả nhóm quây quần bên chiếc bàn dài ngoài hiên gỗ, gắp miếng bò nướng tảng thơm lừng, nhúng mẻ nóng hổi khi gió núi ùa qua thung lũng.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#thuc-don">Chọn món &amp; tính tiền mâm tiệc</a>
+              <button type="button" class="btn-outline-light" id="heroOpenMenuBtn">Xem ảnh thực đơn gốc</button>
+            </div>
+          </div>
+
+          <dl class="hero-meta-notes">
+            <div>
+              <dt>Tiệc nướng &amp; lẩu tại chỗ</dt>
+              <dd>Từ 150.000đ/món · Combo theo nhóm</dd>
+            </div>
+            <div>
+              <dt>Lưu trú liền kề bàn tiệc</dt>
+              <dd>Cắm trại tự túc 0đ · Lều 300k · Phòng 800k</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/hero-ban-cong-may.jpg" alt="Ban công gỗ rộng với bàn ăn dài nhìn thẳng ra núi non và biển mây tại Sky-View">
+          <div class="hero-caption">
+            Hàng hiên gỗ hướng thẳng thung lũng mây — nơi dọn những mâm tiệc nướng, lẩu nóng chiều muộn và ly cà phê sáng sau đêm nghỉ trên đỉnh đồi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Kitchen to Terrace Feature -->
+    <section class="story-section" id="bep-may">
+      <div class="container">
+        <div class="story-grid">
+          <figure class="story-portrait">
+            <img src="assets/bep-mo-ra-ban-cong.jpg" alt="Gian bếp ốp gỗ mở thẳng cửa kính ra ban công biển mây Sky-View">
+            <figcaption>Từ gian bếp ốp gỗ ấm áp, chỉ vài bước chân là mở thẳng ra sàn gỗ và khoảng trời thênh thang ngoài hiên.</figcaption>
+          </figure>
+
+          <div class="story-text">
+            <h2>Nấu tại gian bếp gỗ, ăn giữa tầng mây lững lờ</h2>
+            <p>
+              Không cần đi xa hay tìm quán xá giữa đèo dốc, bếp nhà anh Công phục vụ trọn vẹn từ món khai vị thanh mát như ổ qua chà bông, gỏi tôm thịt ngó sen cho đến nồi lẩu cá bớp măng chua, bò nhúng mẻ và các mẻ ba chỉ, nầm nướng nóng hổi.
+            </p>
+            <p>
+              Nhóm bạn đi cắm trại tự túc hay gia đình ở nguyên căn đều có thể chọn từng món lẻ hoặc báo số người để anh Công lên combo ăn uống vừa vặn, không thừa mứa mà vẫn đủ no ấm qua đêm cao nguyên se lạnh.
+            </p>
+            <blockquote class="story-quote">
+              “Chiều nhóm lửa nướng thịt ngoài ban công nhìn mây trôi ngang tầm mắt, tối quây quần bên nồi lẩu nóng, sáng mở cửa phòng kính có sẵn bữa sáng và ly cà phê nóng.”
+            </blockquote>
+          </div>
+
+          <div>
+            <figure class="story-wide">
+              <img src="assets/phong-khach-san-may.jpg" alt="Không gian phòng kính săn mây dày đặc ngay sát bàn ăn ngoài ban công">
+              <figcaption>Những buổi sớm mây phủ trắng xóa sát vách kính — ngồi nhâm nhi trà nóng và trái cây ngay trong nhà.</figcaption>
+            </figure>
+            <div class="herb-callout">
+              <strong>Linh hoạt cho mọi kiểu đi</strong>
+              Khách cắm trại tự túc (0đ) vẫn có thể đặt thêm nồi lẩu hay đĩa nướng tại bếp, hoặc mượn thêm đồ hỗ trợ với phụ thu nhẹ theo nhóm.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu + Feast & Stay Cost Estimator -->
+    <section class="feast-section" id="thuc-don">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Thực đơn Sky-View &amp; Dự toán mâm tiệc</h2>
+            <p>
+              Bấm chọn từng món ăn thật tại bếp anh Công và hạng lều hoặc phòng muốn nghỉ. Phiếu dự toán bên cạnh tự tính tổng chi phí và chia bình quân đầu người cho cả nhóm.
+            </p>
+          </div>
+          <button type="button" class="original-menu-trigger" id="openMenuLightbox">
+            <img src="assets/menu-am-thuc.jpg" alt="Thu nhỏ ảnh thực đơn ẩm thực gốc Sky-View">
+            <div>
+              <strong>Ảnh Menu gốc tại quán</strong>
+              <span>Bấm phóng to xem trọn bảng giá</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="preset-strip" aria-label="Gợi ý nhanh mâm tiệc">
+          <span class="preset-label">Thử nhanh mẫu nhóm:</span>
+          <button type="button" class="preset-btn" data-preset="family4">Nhóm 4 người · Nướng lẩu + Phòng WC trong</button>
+          <button type="button" class="preset-btn" data-preset="friends6">Nhóm 6 bạn · Tiệc nướng BBQ + 2 Lều lớn</button>
+          <button type="button" class="preset-btn" data-preset="camp2">Cặp đôi cắm tự túc 0đ · Lẩu nóng + Tắm</button>
+          <button type="button" class="preset-btn" data-preset="group8">Đoàn 8 người · Mâm đầy đủ + Nguyên căn</button>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Left Column: Menu & Stay Picker -->
+          <div>
+            <div class="cat-tabs" role="toolbar" aria-label="Lọc nhóm món ăn" id="categoryTabs">
+              <button type="button" class="cat-tab" data-cat="all" aria-pressed="true">Tất cả món</button>
+              <button type="button" class="cat-tab" data-cat="khai-vi" aria-pressed="false">Khai vị</button>
+              <button type="button" class="cat-tab" data-cat="xao-chien" aria-pressed="false">Xào – Chiên</button>
+              <button type="button" class="cat-tab" data-cat="mon-no" aria-pressed="false">Món no</button>
+              <button type="button" class="cat-tab" data-cat="nhung-lau" aria-pressed="false">Nhúng – Lẩu</button>
+              <button type="button" class="cat-tab" data-cat="mon-nuong" aria-pressed="false">Món nướng</button>
+              <button type="button" class="cat-tab" data-cat="dac-san" aria-pressed="false">Đặc sản đặt trước</button>
+            </div>
+
+            <div id="menuContainer"></div>
+
+            <!-- Stay Selection Integrated into Estimator -->
+            <div class="stay-planner-block" id="luu-tru">
+              <h3>Ghép thêm lưu trú qua đêm tại Sky-View</h3>
+              <p>Chọn số lượng lều, phòng hoặc khu cắm trại đi kèm bữa tiệc để ra tổng chi phí trọn chuyến đi.</p>
+              <div class="stay-grid" id="stayContainer"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Interactive Receipt -->
+          <aside class="receipt-panel" id="du-toan" aria-label="Phiếu dự toán mâm tiệc và lưu trú">
+            <div class="receipt-top">
+              <h3>Phiếu dự toán mâm tiệc</h3>
+              <p>Cập nhật tức thì theo từng món &amp; số người đi chung</p>
+            </div>
+
+            <div class="receipt-body">
+              <div class="guest-bar">
+                <label for="guestStepper">
+                  Số người trong nhóm
+                  <small>Dùng để tính chia bình quân đầu người</small>
+                </label>
+                <div class="qty-control" id="guestStepper">
+                  <button type="button" class="qty-btn" id="guestMinus" aria-label="Giảm số người">−</button>
+                  <span class="qty-val" id="guestCount">4</span>
+                  <button type="button" class="qty-btn" id="guestPlus" aria-label="Tăng số người">+</button>
+                </div>
+              </div>
+
+              <div class="nights-row">
+                <span>Số đêm lưu trú</span>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" id="nightMinus" aria-label="Giảm số đêm">−</button>
+                  <span class="qty-val" id="nightCount">1</span>
+                  <button type="button" class="qty-btn" id="nightPlus" aria-label="Tăng số đêm">+</button>
+                </div>
+              </div>
+
+              <div class="receipt-items-wrap" id="receiptList"></div>
+
+              <div class="receipt-totals">
+                <div class="total-row">
+                  <span>Tạm tính ẩm thực</span>
+                  <strong id="foodSubtotal">0đ</strong>
+                </div>
+                <div class="total-row">
+                  <span>Tạm tính lưu trú (<span id="nightEcho">1</span> đêm)</span>
+                  <strong id="staySubtotal">0đ</strong>
+                </div>
+                <div class="total-row grand">
+                  <span>Tổng tạm tính cả nhóm</span>
+                  <span id="grandTotal">0đ</span>
+                </div>
+              </div>
+
+              <div class="per-person-box">
+                <span>Bình quân mỗi người (<span id="guestEcho">4</span> khách)</span>
+                <strong id="perPersonTotal">0đ</strong>
+              </div>
+
+              <div class="receipt-actions">
+                <button type="button" class="receipt-submit" id="openSummaryBtn">Tạo phiếu đặt gửi anh Công</button>
+                <button type="button" class="receipt-clear" id="clearAllBtn">Làm trống phiếu dự toán</button>
+              </div>
+              <p class="receipt-note">
+                Giá đặc sản theo thời giá và combo ăn uống linh hoạt theo đoàn được anh Công báo xác nhận trước khi chốt bàn.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spaces After the Feast -->
+    <section class="spaces-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div>
+            <h2>Không gian nghỉ lại sau bữa tiệc tối</h2>
+            <p>Từ gian phòng ốp gỗ ấm áp mở ra ban công săn mây cho đến dãy phòng trắng tinh tươm và bãi trại xanh dưới bầu trời cao nguyên.</p>
+          </div>
+        </div>
+
+        <div class="spaces-grid">
+          <figure class="space-plate col-7 tall">
+            <img src="assets/noi-that-phong-go.jpg" alt="Nội thất phòng gỗ ấm áp nhìn xuyên cửa kính trượt từ ban công Sky-View" data-zoom-caption="Phòng ốp gỗ cửa kính sát trần, giường lớn ấm áp, WC khép kín bên trong">
+            <figcaption>
+              <strong>Phòng gỗ cửa kính WC trong — 800.000đ/phòng</strong>
+              Ở thoải mái 4 người lớn (có bé nhỏ ở được 6 người), đã bao gồm bữa sáng nóng và cà phê sáng ngắm mây. Thuê nguyên căn WC trong: 1.500.000đ.
+            </figcaption>
+          </figure>
+
+          <figure class="space-plate col-5 tall">
+            <img src="assets/hanh-lang-bep-go.jpg" alt="Hành lang ốp gỗ ấm áp cùng dãy đèn lồng thả trần nối thẳng vào gian bếp" data-zoom-caption="Hành lang ốp gỗ dẫn từ sảnh chính qua gian bếp ra thẳng ban công đón gió">
+            <figcaption>
+              <strong>Hành lang &amp; gian bếp ốp gỗ</strong>
+              Tâm điểm ấm cúng của khu nhà gỗ, liền kề khu pha chế và bàn ăn tập thể cho cả đoàn.
+            </figcaption>
+          </figure>
+
+          <figure class="space-plate col-4">
+            <img src="assets/phong-go-cua-kinh.jpg" alt="Góc giường ngủ trong phòng ốp gỗ tối ấm nhìn qua cửa kính lớn" data-zoom-caption="Góc nghỉ ngơi ốp gỗ với ánh đèn vàng dịu sau bữa tối cao nguyên">
+            <figcaption>
+              <strong>Ánh đèn vàng gỗ ấm</strong>
+              Thiết kế trần và vách ốp gỗ giữ nhiệt dễ chịu giữa sương đêm đỉnh đồi.
+            </figcaption>
+          </figure>
+
+          <figure class="space-plate col-4">
+            <img src="assets/phong-trang-giuong.jpg" alt="Phòng trắng tối giản gọn sạch với giường ga trắng và giá treo gỗ" data-zoom-caption="Không gian phòng trắng gọn gàng, ga nệm mới tinh cho nhóm thích sự sáng sủa">
+            <figcaption>
+              <strong>Phòng trắng sáng tối giản</strong>
+              Sạch sẽ, tinh tươm, có sẵn lựa chọn phòng WC ngoài tiết kiệm 500.000đ/phòng.
+            </figcaption>
+          </figure>
+
+          <figure class="space-plate col-4">
+            <img src="assets/phong-trang-cua-kinh.jpg" alt="Cửa kính rộng phòng trắng mở thẳng ra khoảng đồi mây mờ buổi sớm" data-zoom-caption="Cửa kính lớn phòng trắng hướng thẳng triền đồi và thung lũng mây">
+            <figcaption>
+              <strong>Mở rèm thấy thung lũng mây</strong>
+              Ánh sáng tự nhiên chan hòa, sát khu cắm trại tự túc 0đ và bãi lều 300k–350k.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-brand">Sky-View — Thiên Đường Mây</h3>
+          <p style="font-size: 14px; color: #D7C5B2; max-width: 44ch; line-height: 1.7; margin: 0;">
+            Không gian ẩm thực cao nguyên, cắm trại tự do và nghỉ dưỡng ngắm biển mây do anh Công trực tiếp đón tiếp và chăm bếp.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Lưu ý cắm trại &amp; dịch vụ</h4>
+          <ul>
+            <li>Cắm trại tự túc miễn phí 0đ khi mang đủ đồ riêng — chơi xong dọn sạch rác mang về.</li>
+            <li>WC dưới khu pha chế miễn phí; tắm rửa phụ thu 50.000đ/người.</li>
+            <li>Mượn đồ hỗ trợ và combo ăn uống tính linh hoạt theo số khách.</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Giá nhanh tại chỗ</h4>
+          <ul>
+            <li>Bãi cắm trại Nhà gỗ &amp; Khu pha chế: 100.000đ/người</li>
+            <li>Lều nhỏ (2 người): 300.000đ · Lều lớn (3 người): 350.000đ</li>
+            <li>Phòng WC ngoài: 500.000đ · WC trong: 800.000đ · Nguyên căn: 1.500.000đ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sky-View — Thiên Đường Mây · Mẫu 07: Tạp chí Ẩm thực Cao nguyên</span>
+        <a href="index.html" class="back-demo">← 10 Mẫu Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Totals Bar -->
+  <div class="mobile-receipt-bar" id="mobileBar">
+    <div>
+      <strong id="mobileGrand">0đ</strong>
+      <span id="mobilePerPerson">Chọn món hoặc lưu trú để tính chia đầu người</span>
+    </div>
+    <a href="#du-toan">Xem phiếu (<span id="mobileCount">0</span>)</a>
+  </div>
+
+  <!-- Lightbox Modal for Original Menu & Space Photos -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem phóng to hình ảnh">
+    <div class="lightbox-box">
+      <div class="lightbox-toolbar">
+        <strong id="lightboxCaption">Menu Ẩm Thực gốc — Sky-View Thiên Đường Mây</strong>
+        <div class="lightbox-controls">
+          <button type="button" class="lb-btn" id="lightboxZoomBtn">Phóng to 100%</button>
+          <button type="button" class="lb-btn" id="lightboxCloseBtn">Đóng (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage">
+        <img id="lightboxImg" src="assets/menu-am-thuc.jpg" alt="Ảnh phóng to">
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Summary Copy Modal -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-label="Phiếu đặt mâm tiệc và lưu trú">
+    <div class="summary-dialog">
+      <div class="summary-dialog-head">
+        <h3>Nội dung đặt mâm &amp; phòng gửi anh Công</h3>
+        <button type="button" class="lb-btn" id="summaryCloseBtn">Đóng</button>
+      </div>
+      <div class="summary-dialog-body">
+        <p style="margin: 0 0 10px; font-size: 13.5px; color: var(--walnut);">
+          Sao chép đoạn tóm tắt bên dưới và gửi trực tiếp qua Zalo hoặc tin nhắn cho anh Công để giữ bàn tiệc và chốt phòng sớm.
+        </p>
+        <textarea class="summary-textarea" id="summaryText" readonly></textarea>
+        <div class="summary-dialog-actions">
+          <button type="button" class="btn-primary" id="copySummaryBtn" style="flex: 1;">Sao chép nội dung đặt chỗ</button>
+          <button type="button" class="receipt-clear" id="summaryDoneBtn" style="width: auto; padding: 12px 16px;">Quay lại chỉnh sửa</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MENU_GROUPS = [
+        {
+          id: 'khai-vi',
+          title: 'Món khai vị – Món nhẹ',
+          subtitle: 'Mở đầu nhẹ nhàng trước khi lên than nướng',
+          items: [
+            { id: 'o-qua-cha-bong', name: 'Ổ qua chà bông', sub: 'Khổ qua lạnh giòn phủ chà bông đậm vị', prices: [180000] },
+            { id: 'goi-tom-thit', name: 'Gỏi tôm thịt ngó sen', sub: 'Ngó sen giòn rụm trộn tôm thịt chua ngọt', prices: [250000] },
+            { id: 'goi-xoai-ca-kim', name: 'Gỏi xoài cá kim', sub: 'Xoài xanh bào sợi trộn cá kim thơm béo', prices: [250000] },
+            { id: 'cu-hu-dua', name: 'Củ hủ dừa trộn', sub: 'Củ hủ dừa tươi ngọt mát, ăn kèm bánh phồng', prices: [250000] }
+          ]
+        },
+        {
+          id: 'xao-chien',
+          title: 'Món xào – Chiên',
+          subtitle: 'Đĩa nóng vừa ra bếp, hợp ăn cơm hay nhâm nhi',
+          items: [
+            { id: 'bao-tu-dua-chua', name: 'Bao tử xào dưa chua', sub: 'Bao tử giòn sạch xào dưa cải chua dịu', prices: [150000] },
+            { id: 'rau-bep-xao-toi', name: 'Rau bép xào tỏi', sub: 'Rau rừng đặc trưng cao nguyên xào tỏi thơm', prices: [150000] },
+            { id: 'bi-nu-xao-toi', name: 'Bí nụ xào tỏi', sub: 'Bí nụ xanh non giòn ngọt', prices: [150000] },
+            { id: 'ca-thac-lac-chien', name: 'Cá thác lác chiên', sub: 'Chả cá thác lác quết dai chiên vàng giòn', prices: [180000] }
+          ]
+        },
+        {
+          id: 'mon-no',
+          title: 'Món no',
+          subtitle: 'Phần lớn ăn chung nhóm 3–4 người',
+          items: [
+            { id: 'com-chien', name: 'Cơm chiên (Hải sản / Dưa bò / Cá mặn)', sub: 'Ghi chú loại cơm muốn gọi khi chốt đơn', prices: [180000] },
+            { id: 'mi-xao', name: 'Mì xào (Bò / Ốc móng tay / Hải sản)', sub: 'Ghi chú loại mì xào muốn gọi khi chốt đơn', prices: [180000] }
+          ]
+        },
+        {
+          id: 'nhung-lau',
+          title: 'Món nhúng – Lẩu nóng',
+          subtitle: 'Chọn phần vừa (2–4 khách) hoặc phần lớn (4–6 khách)',
+          items: [
+            { id: 'bo-nhung-me', name: 'Bò nhúng mẻ', sub: 'Nước mẻ chua thanh dậy mùi sả, ăn kèm rau rừng', prices: [300000, 400000], labels: ['Phần vừa 300k', 'Phần lớn 400k'] },
+            { id: 'bo-nhung-giam', name: 'Bò nhúng giấm', sub: 'Thịt bò thái lát mỏng nhúng nước giấm dừa thơm', prices: [300000, 400000], labels: ['Phần vừa 300k', 'Phần lớn 400k'] },
+            { id: 'lau-o-qua-thac-lac', name: 'Lẩu ổ qua thác lác', sub: 'Nước dùng ngọt thanh, chả cá thác lác dai giòn', prices: [350000, 450000], labels: ['Nồi vừa 350k', 'Nồi lớn 450k'] },
+            { id: 'lau-ca-bop', name: 'Lẩu cá bớp măng chua', sub: 'Cá bớp tươi săn thịt nấu măng chua cay nhẹ', prices: [350000, 450000], labels: ['Nồi vừa 350k', 'Nồi lớn 450k'] },
+            { id: 'lau-hai-san', name: 'Lẩu hải sản', sub: 'Tôm mực cá tươi cùng nước lẩu chua cay ấm bụng', prices: [350000, 450000], labels: ['Nồi vừa 350k', 'Nồi lớn 450k'] },
+            { id: 'lau-bao-tu-tieu', name: 'Lẩu bao tử hầm tiêu', sub: 'Hầm tiêu xanh cay nồng, cực hợp tối gió núi', prices: [350000, 450000], labels: ['Nồi vừa 350k', 'Nồi lớn 450k'] }
+          ]
+        },
+        {
+          id: 'mon-nuong',
+          title: 'Món nướng than hồng',
+          subtitle: 'Thưởng thức trực tiếp ngoài ban công biển mây',
+          items: [
+            { id: 'ba-chi-nuong', name: 'Ba chỉ heo nướng', sub: 'Ướp gia vị đậm đà, nướng xém cạnh', prices: [250000, 350000], labels: ['Phần vừa 250k', 'Phần lớn 350k'] },
+            { id: 'nam-nuong', name: 'Nầm nướng', sub: 'Nầm giòn sần sật, chấm chao hoặc muối ớt xanh', prices: [250000, 350000], labels: ['Phần vừa 250k', 'Phần lớn 350k'] },
+            { id: 'tom-nuong', name: 'Tôm nướng', sub: 'Tôm tươi nướng mọi hoặc nướng muối ớt', prices: [300000, 400000], labels: ['Phần vừa 300k', 'Phần lớn 400k'] },
+            { id: 'bo-nuong-tang', name: 'Bò nướng tảng', sub: 'Thịt bò nguyên tảng mềm mọng, cắt lát tại bàn', prices: [300000, 400000], labels: ['Phần vừa 300k', 'Phần lớn 400k'] },
+            { id: 'rau-khoai-bap', name: 'Rau · khoai · bắp · tráng miệng', sub: 'Set ăn kèm trọn tiệc nướng cho cả bàn', prices: [350000] }
+          ]
+        },
+        {
+          id: 'dac-san',
+          title: 'Đặc sản đặt trước',
+          subtitle: 'Báo anh Công trước chuyến đi để chuẩn bị nguyên liệu tươi',
+          items: [
+            { id: 'bo-cau-xuc-banh-da', name: 'Bồ câu xúc bánh đa', sub: 'Bồ câu băm xào thơm xúc bánh đa giòn', prices: [250000] },
+            { id: 'chao-bo-cau', name: 'Cháo bồ câu', sub: 'Nồi cháo nóng bồ câu bổ dưỡng cho tối se lạnh', prices: [350000, 400000], labels: ['Nồi vừa 350k', 'Nồi lớn 400k'] },
+            { id: 'ga-dac-san', name: 'Gà H\'mông / Gà tre / Gà ta & đặc sản địa phương', sub: 'Nấu lá giang, tiềm ớt hiểm, thuốc bắc, chiên nước mắm… (xem chi tiết trên ảnh Menu gốc)', prices: null }
+          ]
+        }
+      ];
+
+      const STAY_ITEMS = [
+        {
+          id: 'camp-free',
+          name: 'Khu cắm trại tự túc (đủ đồ riêng)',
+          unit: 'nhóm',
+          price: 0,
+          perPerson: false,
+          desc: 'Miễn phí 0đ · Chơi xong dọn sạch rác mang về · WC khu pha chế miễn phí.',
+          hasShowerOpt: true
+        },
+        {
+          id: 'camp-wood',
+          name: 'Bãi cắm trại Nhà gỗ & Khu pha chế',
+          unit: 'người',
+          price: 100000,
+          perPerson: true,
+          desc: 'Có sẵn nhà tắm và WC chung sạch sẽ ngay cạnh khu pha chế.'
+        },
+        {
+          id: 'tent-small',
+          name: 'Lều nhỏ (2 người)',
+          unit: 'lều',
+          price: 300000,
+          perPerson: false,
+          desc: 'Dựng sẵn đầy đủ chăn, nệm, gối ấm áp cho 2 khách.'
+        },
+        {
+          id: 'tent-large',
+          name: 'Lều lớn (3 người)',
+          unit: 'lều',
+          price: 350000,
+          perPerson: false,
+          desc: 'Rộng rãi cho nhóm 3 bạn, đủ chăn, nệm, gối.'
+        },
+        {
+          id: 'room-shared-wc',
+          name: 'Phòng WC ngoài',
+          unit: 'phòng',
+          price: 500000,
+          perPerson: false,
+          desc: 'Phòng kín ấm gió, sạch sẽ, lựa chọn tiết kiệm.'
+        },
+        {
+          id: 'room-ensuite',
+          name: 'Phòng WC trong (lẻ)',
+          unit: 'phòng',
+          price: 800000,
+          perPerson: false,
+          desc: '4 người lớn (có con nhỏ ở được 6 người) · Bao ăn sáng & cà phê.'
+        },
+        {
+          id: 'whole-house',
+          name: 'Nguyên căn (WC trong)',
+          unit: 'nguyên căn',
+          price: 1500000,
+          perPerson: false,
+          desc: 'Riêng tư cho đại gia đình hoặc nhóm bạn · Bao ăn sáng & cà phê.'
+        }
+      ];
+
+      const state = {
+        activeCat: 'all',
+        guests: 4,
+        nights: 1,
+        dishQty: {},
+        dishSize: {},
+        stayQty: {},
+        freeCampSelected: false,
+        freeCampShower: false,
+        noteSpecialties: false
+      };
+
+      // Lookup maps
+      const dishMap = {};
+      MENU_GROUPS.forEach(g => g.items.forEach(it => {
+        dishMap[it.id] = it;
+        state.dishSize[it.id] = 0;
+      }));
+
+      const stayMap = {};
+      STAY_ITEMS.forEach(s => { stayMap[s.id] = s; });
+
+      function fmtVND(n) {
+        if (n === 0) return '0đ';
+        return n.toLocaleString('vi-VN') + 'đ';
+      }
+
+      function renderMenu() {
+        const container = document.getElementById('menuContainer');
+        const groups = state.activeCat === 'all'
+          ? MENU_GROUPS
+          : MENU_GROUPS.filter(g => g.id === state.activeCat);
+
+        container.innerHTML = groups.map(group => {
+          const rows = group.items.map(item => {
+            const qty = state.dishQty[item.id] || 0;
+            const sizeIdx = state.dishSize[item.id] || 0;
+            const isMarketPrice = item.prices === null;
+            const activePrice = isMarketPrice ? 0 : item.prices[sizeIdx];
+
+            let sizeHtml = '';
+            if (!isMarketPrice && item.prices.length > 1) {
+              sizeHtml = `
+                <div class="size-toggle" role="group" aria-label="Chọn cỡ phần cho ${item.name}">
+                  ${item.labels.map((lbl, idx) => `
+                    <button type="button" class="size-opt ${sizeIdx === idx ? 'active' : ''}" data-action="size" data-id="${item.id}" data-idx="${idx}">${lbl}</button>
+                  `).join('')}
+                </div>
+              `;
+            }
+
+            let rightHtml = '';
+            if (isMarketPrice) {
+              rightHtml = `
+                <div class="dish-right">
+                  <span class="dish-price-note">Theo thời giá</span>
+                  <button type="button" class="add-first-btn" data-action="toggle-spec">
+                    ${state.noteSpecialties ? 'Đã ghi chú đặt trước ✓' : '+ Ghi chú đặt trước'}
+                  </button>
+                </div>
+              `;
+            } else {
+              const ctrl = qty > 0
+                ? `<div class="qty-control">
+                     <button type="button" class="qty-btn" data-action="dish-dec" data-id="${item.id}" aria-label="Bớt ${item.name}">−</button>
+                     <span class="qty-val">${qty}</span>
+                     <button type="button" class="qty-btn" data-action="dish-inc" data-id="${item.id}" aria-label="Thêm ${item.name}">+</button>
+                   </div>`
+                : `<button type="button" class="add-first-btn" data-action="dish-inc" data-id="${item.id}">+ Thêm món</button>`;
+              rightHtml = `
+                <div class="dish-right">
+                  <span class="dish-price">${fmtVND(activePrice)}</span>
+                  ${ctrl}
+                </div>
+              `;
+            }
+
+            return `
+              <li class="dish-row ${qty > 0 || (isMarketPrice && state.noteSpecialties) ? 'has-qty' : ''}">
+                <div>
+                  <div class="dish-name">${item.name}</div>
+                  <div class="dish-sub">${item.sub}</div>
+                  ${sizeHtml}
+                </div>
+                ${rightHtml}
+              </li>
+            `;
+          }).join('');
+
+          const extraBox = group.id === 'dac-san'
+            ? `<div class="preorder-box">
+                 <span>Các món đặc sản đặt trước &amp; cách chế biến chi tiết có ghi đầy đủ trên bảng thực đơn gốc tại Sky-View.</span>
+                 <button type="button" data-action="open-menu-img">Mở ảnh Menu gốc</button>
+               </div>`
+            : '';
+
+          return `
+            <section class="menu-group" aria-label="${group.title}">
+              <div class="menu-group-header">
+                <h3>${group.title}</h3>
+                <span>${group.subtitle}</span>
+              </div>
+              <ul class="dish-list">${rows}</ul>
+              ${extraBox}
+            </section>
+          `;
+        }).join('');
+      }
+
+      function renderStay() {
+        const container = document.getElementById('stayContainer');
+        container.innerHTML = STAY_ITEMS.map(item => {
+          const isFree = item.id === 'camp-free';
+          const qty = isFree ? (state.freeCampSelected ? 1 : 0) : (state.stayQty[item.id] || 0);
+          const priceLabel = isFree ? 'Miễn phí 0đ' : `${fmtVND(item.price)}/${item.unit}`;
+
+          let footerLeft = `<span>Đơn vị: ${item.unit}</span>`;
+          if (isFree) {
+            footerLeft = `
+              <label class="shower-toggle">
+                <input type="checkbox" data-action="toggle-shower" ${state.freeCampShower ? 'checked' : ''} ${state.freeCampSelected ? '' : 'disabled'}>
+                <span>Thêm tắm rửa (+50k/người)</span>
+              </label>
+            `;
+          } else if (item.perPerson) {
+            footerLeft = `<span>Tính theo số khách (${qty} người)</span>`;
+          }
+
+          let controlHtml = '';
+          if (isFree) {
+            controlHtml = `
+              <button type="button" class="add-first-btn" data-action="toggle-free-camp">
+                ${state.freeCampSelected ? 'Đã chọn ✓' : 'Chọn cắm tự túc'}
+              </button>
+            `;
+          } else if (qty > 0) {
+            controlHtml = `
+              <div class="qty-control">
+                <button type="button" class="qty-btn" data-action="stay-dec" data-id="${item.id}" aria-label="Bớt ${item.name}">−</button>
+                <span class="qty-val">${qty}</span>
+                <button type="button" class="qty-btn" data-action="stay-inc" data-id="${item.id}" aria-label="Thêm ${item.name}">+</button>
+              </div>
+            `;
+          } else {
+            controlHtml = `<button type="button" class="add-first-btn" data-action="stay-inc" data-id="${item.id}">+ Chọn</button>`;
+          }
+
+          return `
+            <div class="stay-option ${qty > 0 ? 'has-qty' : ''}">
+              <div>
+                <div class="stay-option-head">
+                  <div class="stay-option-title">${item.name}</div>
+                  <div class="stay-option-price ${isFree ? 'is-free' : ''}">${priceLabel}</div>
+                </div>
+                <p class="stay-option-desc">${item.desc}</p>
+              </div>
+              <div class="stay-option-foot">
+                ${footerLeft}
+                ${controlHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function computeTotals() {
+        let foodTotal = 0;
+        let stayTotal = 0;
+        let itemCount = 0;
+        const foodLines = [];
+        const stayLines = [];
+
+        Object.keys(state.dishQty).forEach(id => {
+          const qty = state.dishQty[id];
+          if (qty > 0 && dishMap[id] && dishMap[id].prices) {
+            const item = dishMap[id];
+            const sizeIdx = state.dishSize[id] || 0;
+            const unitPrice = item.prices[sizeIdx];
+            const lineTotal = unitPrice * qty;
+            foodTotal += lineTotal;
+            itemCount += qty;
+            const sizeTag = item.labels ? ` (${item.labels[sizeIdx].split(' ')[0]} ${item.labels[sizeIdx].split(' ')[1]})` : '';
+            foodLines.push({
+              name: `${item.name}${sizeTag}`,
+              meta: `× ${qty}`,
+              amount: lineTotal
+            });
+          }
+        });
+
+        if (state.noteSpecialties) {
+          itemCount += 1;
+          foodLines.push({
+            name: 'Gà H\'mông / Gà tre / Đặc sản đặt trước',
+            meta: 'Hỏi báo giá thời điểm đi',
+            amount: null
+          });
+        }
+
+        if (state.freeCampSelected) {
+          itemCount += 1;
+          stayLines.push({
+            name: 'Cắm trại tự túc (đủ đồ riêng)',
+            meta: `${state.nights} đêm · dọn sạch rác về`,
+            amount: 0
+          });
+          if (state.freeCampShower) {
+            const showerCost = 50000 * state.guests;
+            stayTotal += showerCost;
+            stayLines.push({
+              name: 'Phụ thu tắm rửa khu tự túc',
+              meta: `50.000đ × ${state.guests} người`,
+              amount: showerCost
+            });
+          }
+        }
+
+        STAY_ITEMS.forEach(item => {
+          if (item.id === 'camp-free') return;
+          const qty = state.stayQty[item.id] || 0;
+          if (qty > 0) {
+            const lineTotal = item.price * qty * state.nights;
+            stayTotal += lineTotal;
+            itemCount += qty;
+            stayLines.push({
+              name: item.name,
+              meta: `${qty} ${item.unit} × ${state.nights} đêm`,
+              amount: lineTotal
+            });
+          }
+        });
+
+        const grandTotal = foodTotal + stayTotal;
+        const perPerson = Math.round(grandTotal / Math.max(1, state.guests));
+        return { foodTotal, stayTotal, grandTotal, perPerson, itemCount, foodLines, stayLines };
+      }
+
+      function renderReceipt() {
+        const res = computeTotals();
+        document.getElementById('guestCount').textContent = state.guests;
+        document.getElementById('guestEcho').textContent = state.guests;
+        document.getElementById('nightCount').textContent = state.nights;
+        document.getElementById('nightEcho').textContent = state.nights;
+        document.getElementById('foodSubtotal').textContent = fmtVND(res.foodTotal);
+        document.getElementById('staySubtotal').textContent = fmtVND(res.stayTotal);
+        document.getElementById('grandTotal').textContent = fmtVND(res.grandTotal);
+        document.getElementById('perPersonTotal').textContent = fmtVND(res.perPerson);
+        document.getElementById('navCount').textContent = res.itemCount;
+        document.getElementById('mobileCount').textContent = res.itemCount;
+        document.getElementById('mobileGrand').textContent = res.grandTotal > 0 ? `${fmtVND(res.grandTotal)} tổng` : '0đ tạm tính';
+        document.getElementById('mobilePerPerson').textContent = res.itemCount > 0
+          ? `~${fmtVND(res.perPerson)}/người (${state.guests} khách)`
+          : 'Chọn món hoặc lưu trú để tính chia đầu người';
+
+        const listEl = document.getElementById('receiptList');
+        if (res.foodLines.length === 0 && res.stayLines.length === 0) {
+          listEl.innerHTML = `<div class="receipt-empty">Phiếu đang trống. Bấm <strong>+ Thêm món</strong> ở thực đơn hoặc bấm một mẫu nhóm gợi ý phía trên để xem ngay chi phí chia đầu người.</div>`;
+          return;
+        }
+
+        let html = '';
+        if (res.foodLines.length > 0) {
+          html += `<div class="receipt-subhead">Ẩm thực (${res.foodLines.length} mục)</div>`;
+          html += res.foodLines.map(l => `
+            <div class="receipt-line">
+              <div>
+                <div class="receipt-line-name">${l.name}</div>
+                <div class="receipt-line-meta">${l.meta}</div>
+              </div>
+              <div class="receipt-line-amt">${l.amount === null ? 'Thời giá' : fmtVND(l.amount)}</div>
+            </div>
+          `).join('');
+        }
+        if (res.stayLines.length > 0) {
+          html += `<div class="receipt-subhead">Lưu trú (${state.nights} đêm)</div>`;
+          html += res.stayLines.map(l => `
+            <div class="receipt-line">
+              <div>
+                <div class="receipt-line-name">${l.name}</div>
+                <div class="receipt-line-meta">${l.meta}</div>
+              </div>
+              <div class="receipt-line-amt">${fmtVND(l.amount)}</div>
+            </div>
+          `).join('');
+        }
+        listEl.innerHTML = html;
+      }
+
+      function renderAll() {
+        renderMenu();
+        renderStay();
+        renderReceipt();
+      }
+
+      function clearSelection() {
+        state.dishQty = {};
+        state.stayQty = {};
+        state.freeCampSelected = false;
+        state.freeCampShower = false;
+        state.noteSpecialties = false;
+      }
+
+      function applyPreset(key) {
+        clearSelection();
+        state.nights = 1;
+        if (key === 'family4') {
+          state.guests = 4;
+          state.dishQty['o-qua-cha-bong'] = 1;
+          state.dishQty['ba-chi-nuong'] = 1; state.dishSize['ba-chi-nuong'] = 1;
+          state.dishQty['lau-ca-bop'] = 1; state.dishSize['lau-ca-bop'] = 0;
+          state.dishQty['com-chien'] = 1;
+          state.stayQty['room-ensuite'] = 1;
+        } else if (key === 'friends6') {
+          state.guests = 6;
+          state.dishQty['goi-tom-thit'] = 1;
+          state.dishQty['bo-nuong-tang'] = 1; state.dishSize['bo-nuong-tang'] = 1;
+          state.dishQty['nam-nuong'] = 1; state.dishSize['nam-nuong'] = 1;
+          state.dishQty['rau-khoai-bap'] = 1;
+          state.dishQty['lau-bao-tu-tieu'] = 1; state.dishSize['lau-bao-tu-tieu'] = 1;
+          state.stayQty['tent-large'] = 2;
+        } else if (key === 'camp2') {
+          state.guests = 2;
+          state.dishQty['rau-bep-xao-toi'] = 1;
+          state.dishQty['bo-nhung-me'] = 1; state.dishSize['bo-nhung-me'] = 0;
+          state.freeCampSelected = true;
+          state.freeCampShower = true;
+        } else if (key === 'group8') {
+          state.guests = 8;
+          state.dishQty['goi-xoai-ca-kim'] = 1;
+          state.dishQty['ca-thac-lac-chien'] = 1;
+          state.dishQty['bo-nuong-tang'] = 1; state.dishSize['bo-nuong-tang'] = 1;
+          state.dishQty['tom-nuong'] = 1; state.dishSize['tom-nuong'] = 1;
+          state.dishQty['lau-hai-san'] = 1; state.dishSize['lau-hai-san'] = 1;
+          state.dishQty['com-chien'] = 2;
+          state.stayQty['whole-house'] = 1;
+        }
+        renderAll();
+      }
+
+      // Event Delegation: Category Tabs
+      document.getElementById('categoryTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        state.activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderMenu();
+      });
+
+      // Event Delegation: Presets
+      document.querySelector('.preset-strip').addEventListener('click', e => {
+        const btn = e.target.closest('.preset-btn');
+        if (!btn) return;
+        applyPreset(btn.dataset.preset);
+      });
+
+      // Event Delegation: Menu Container
+      document.getElementById('menuContainer').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === 'dish-inc') {
+          state.dishQty[id] = (state.dishQty[id] || 0) + 1;
+          renderAll();
+        } else if (action === 'dish-dec') {
+          state.dishQty[id] = Math.max(0, (state.dishQty[id] || 0) - 1);
+          renderAll();
+        } else if (action === 'size') {
+          state.dishSize[id] = Number(btn.dataset.idx);
+          renderAll();
+        } else if (action === 'toggle-spec') {
+          state.noteSpecialties = !state.noteSpecialties;
+          renderAll();
+        } else if (action === 'open-menu-img') {
+          openLightbox('assets/menu-am-thuc.jpg', 'Menu Ẩm Thực gốc — Sky-View Thiên Đường Mây');
+        }
+      });
+
+      // Event Delegation: Stay Container
+      document.getElementById('stayContainer').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === 'toggle-free-camp') {
+          state.freeCampSelected = !state.freeCampSelected;
+          if (!state.freeCampSelected) state.freeCampShower = false;
+          renderAll();
+        } else if (action === 'stay-inc') {
+          const item = stayMap[id];
+          if (item && item.perPerson && !state.stayQty[id]) {
+            state.stayQty[id] = state.guests;
+          } else {
+            state.stayQty[id] = (state.stayQty[id] || 0) + 1;
+          }
+          renderAll();
+        } else if (action === 'stay-dec') {
+          state.stayQty[id] = Math.max(0, (state.stayQty[id] || 0) - 1);
+          renderAll();
+        }
+      });
+
+      document.getElementById('stayContainer').addEventListener('change', e => {
+        if (e.target.dataset.action === 'toggle-shower') {
+          state.freeCampShower = e.target.checked;
+          renderReceipt();
+        }
+      });
+
+      // Guest & Night Steppers
+      document.getElementById('guestMinus').addEventListener('click', () => {
+        state.guests = Math.max(1, state.guests - 1);
+        renderReceipt();
+      });
+      document.getElementById('guestPlus').addEventListener('click', () => {
+        state.guests = Math.min(30, state.guests + 1);
+        renderReceipt();
+      });
+      document.getElementById('nightMinus').addEventListener('click', () => {
+        state.nights = Math.max(1, state.nights - 1);
+        renderReceipt();
+      });
+      document.getElementById('nightPlus').addEventListener('click', () => {
+        state.nights = Math.min(10, state.nights + 1);
+        renderReceipt();
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        clearSelection();
+        renderAll();
+      });
+
+      // Lightbox Logic
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxStage = document.getElementById('lightboxStage');
+      const lightboxZoomBtn = document.getElementById('lightboxZoomBtn');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption;
+        lightboxStage.classList.remove('zoomed');
+        lightboxZoomBtn.textContent = 'Phóng to 100%';
+        lightboxModal.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('open');
+      }
+
+      document.getElementById('openMenuLightbox').addEventListener('click', () => {
+        openLightbox('assets/menu-am-thuc.jpg', 'Menu Ẩm Thực gốc — Sky-View Thiên Đường Mây');
+      });
+      document.getElementById('heroOpenMenuBtn').addEventListener('click', () => {
+        openLightbox('assets/menu-am-thuc.jpg', 'Menu Ẩm Thực gốc — Sky-View Thiên Đường Mây');
+      });
+      document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', e => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      lightboxZoomBtn.addEventListener('click', () => {
+        const zoomed = lightboxStage.classList.toggle('zoomed');
+        lightboxZoomBtn.textContent = zoomed ? 'Thu gọn vừa màn hình' : 'Phóng to 100%';
+      });
+      lightboxImg.addEventListener('click', () => lightboxZoomBtn.click());
+
+      document.querySelectorAll('.space-plate img').forEach(img => {
+        img.addEventListener('click', () => {
+          openLightbox(img.getAttribute('src'), img.dataset.zoomCaption || img.alt);
+        });
+      });
+
+      // Booking Summary Modal
+      const summaryModal = document.getElementById('summaryModal');
+      const summaryText = document.getElementById('summaryText');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      document.getElementById('openSummaryBtn').addEventListener('click', () => {
+        const res = computeTotals();
+        const lines = [
+          'Chào anh Công (Sky-View — Thiên Đường Mây),',
+          `Nhóm mình dự kiến đi ${state.guests} người (${state.nights} đêm), xin nhờ anh kiểm tra lịch & chốt giúp:`
+        ];
+        if (res.stayLines.length > 0) {
+          lines.push('', '1. Lưu trú:');
+          res.stayLines.forEach(l => lines.push(`- ${l.name} (${l.meta}): ${fmtVND(l.amount)}`));
+        }
+        if (res.foodLines.length > 0) {
+          lines.push('', '2. Dự kiến món ăn tại quán:');
+          res.foodLines.forEach(l => lines.push(`- ${l.name} (${l.meta}): ${l.amount === null ? 'Theo thời giá' : fmtVND(l.amount)}`));
+        }
+        if (res.foodLines.length === 0 && res.stayLines.length === 0) {
+          lines.push('', '- Nhờ anh Công tư vấn giúp gói lưu trú & combo ăn uống phù hợp nhất cho nhóm.');
+        } else {
+          lines.push('', `Tổng dự toán tạm tính: ${fmtVND(res.grandTotal)} (khoảng ${fmtVND(res.perPerson)}/người).`);
+        }
+        lines.push('Ngày dự kiến lên đồi: [điền ngày/tháng]. Cảm ơn anh Công!');
+        summaryText.value = lines.join('\n');
+        copyFeedback.textContent = '';
+        summaryModal.classList.add('open');
+      });
+
+      function closeSummary() {
+        summaryModal.classList.remove('open');
+      }
+      document.getElementById('summaryCloseBtn').addEventListener('click', closeSummary);
+      document.getElementById('summaryDoneBtn').addEventListener('click', closeSummary);
+      summaryModal.addEventListener('click', e => {
+        if (e.target === summaryModal) closeSummary();
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(summaryText.value);
+          copyFeedback.textContent = 'Đã sao chép! Bạn chỉ cần mở Zalo anh Công và dán để gửi ngay.';
+        } catch (err) {
+          summaryText.select();
+          document.execCommand('copy');
+          copyFeedback.textContent = 'Đã chọn & sao chép nội dung. Dán vào Zalo anh Công để gửi nhé.';
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeSummary();
+        }
+      });
+
+      // Start with a realistic 4-person showcase preset so visitors immediately see the feast ledger alive
+      applyPreset('family4');
+    })();
+  </script>
+</body>
+</html>
