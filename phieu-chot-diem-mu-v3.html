@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu Chốt 52 Điểm Mù V3 — Sky-View Camping &amp; Homestay</title>
+<style>
+  :root { --bg:#f5f2eb; --card:#fff; --ink:#1d2b27; --muted:#566660; --brand:#1e3a34; --accent:#d97736; --line:#e3ddd1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding-bottom:96px; }
+  header { background:linear-gradient(135deg,#132924,#1e3a34); color:#fff; padding:24px 16px; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 14px; }
+  header h1 { margin:0 0 8px; font-size:22px; }
+  header p { margin:0; opacity:.92; font-size:14px; }
+  .summary-bar { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); padding:10px 14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .btn { border:0; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; font-size:14px; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-brand { background:var(--brand); color:#fff; }
+  .btn-soft { background:#ebe6dc; color:var(--ink); }
+  .sec-head { margin:24px 0 12px; padding:14px 16px; border-radius:12px; background:#fff; border-left:5px solid var(--accent); }
+  .sec-head.b { border-left-color:var(--brand); }
+  .sec-head h2 { margin:0 0 4px; font-size:18px; }
+  .sec-head p { margin:0; font-size:13px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; font-size:12px; }
+  .qid { background:var(--brand); color:#fff; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .tag-a { background:#fff0e3; color:#a44a10; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .tag-b { background:#e6f3ee; color:#185241; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .tag-reconf { background:#fef3c7; color:#92400e; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .tag-done { background:#dcfce7; color:#166534; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .card-done { border-left:4px solid #16a34a; background:#f8fdf9; }
+  .sec-head.done { border-left-color:#16a34a; }
+  .cov { color:var(--muted); margin-left:auto; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .qtext { margin:0 0 10px; font-size:14px; color:#2b3a35; }
+  .sample { background:#f8f6f0; border-left:3px solid #cbbda3; padding:8px 10px; font-size:13px; color:#495651; border-radius:6px; margin-bottom:10px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:9px; align-items:flex-start; padding:10px; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-size:14px; background:#fcfbf8; }
+  .opt:has(input:checked) { border-color:var(--brand); background:#edf6f2; }
+  .opt input { margin-top:4px; }
+  .rec { display:inline-block; background:#fef3c7; color:#92400e; font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; margin:0 4px; }
+  .note { width:100%; margin-top:10px; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font-size:13px; }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:40; align-items:center; justify-content:center; padding:16px; }
+  .modal.open { display:flex; }
+  .modal-box { background:#fff; max-width:680px; width:100%; border-radius:14px; padding:18px; max-height:85vh; display:flex; flex-direction:column; gap:10px; }
+  textarea { width:100%; min-height:260px; font-family:monospace; font-size:13px; padding:10px; border:1px solid var(--line); border-radius:10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>⛺ PHIẾU CHỐT ĐIỂM MÙ V3.1 (48 CÂU MỞ + 4 MỤC ĐÃ KHỚP 72 CÂU) — SKY-VIEW</h1>
+    <p>Quét từ 3.400 câu hỏi đáp thực chiến (170 nhân vật, 9 ngôn ngữ) · Chia sẵn <strong>Nhóm A (17 câu Anh Công chọn/điền)</strong>, <strong>Nhóm B (31 chuẩn ngành đã tích sẵn ★)</strong> và <strong>4 mục đã có đáp án trong 72 câu (không hỏi lại)</strong>!</p>
+  </div>
+</header>
+
+<div class="summary-bar">
+  <div><strong id="progText">Đã chọn: 31 / 48</strong> <span id="progDetail" style="color:#566660;font-size:13px;">(Nhóm A: 0/17 · Nhóm B đã chọn sẵn ★ 31/31)</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn btn-soft" onclick="selectGroupBRecommended()">✓ Tích lại ★ Nhóm B (31 câu)</button>
+    <button class="btn btn-soft" onclick="selectAllRecommended()">✓ Chọn ★ cả 48 câu</button>
+    <button class="btn btn-primary" onclick="exportZalo()">📋 Xuất mã gửi Zalo</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🔥 NHÓM A — 17 CÂU CẦN ANH CÔNG CHỌN / ĐIỀN TRỰC TIẾP (Ưu tiên số 1)</h2>
+    <p>Các điểm biên thực địa &amp; 5 mục đề xuất xác nhận lại đáp án 72 câu cũ (gắn nhãn 🔄 rõ ràng: Q48:C, Q53:B, Q28:C, Q02+Q59:C, Q70:A + Ảnh Menu gốc có mục Đồ Rừng).</p>
+  </div>
+  
+        <div class="card" id="card-D01" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D01</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 56 câu · 50 nhân vật</span>
+          </div>
+          <h3>Điều kiện dời ngày &amp; thời hạn bảo lưu cọc 30% phòng/lều/bãi</h3>
+          <p class="qtext">Khách đã cọc 30% phòng/lều/bãi muốn dời ngày thì cần báo trước tối thiểu mấy ngày, được dời mấy lần và bảo lưu cọc tối đa bao lâu?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-18):</strong> "Cuối tháng công việc kế toán của chị hay phát sinh kiểm toán bất ngờ, nếu chị cọc rồi mà phải báo dời lịch sang tuần sau thì cần báo trước mấy ngày em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D01" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Báo trước ≥3 ngày: hỗ trợ dời 1 lần trong vòng 30–60 ngày (không áp dụng dời sát Lễ/Tết); báo dưới 3 ngày chuyển Anh Công xem xét.</span></label><label class="opt"><input type="radio" name="D01" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Báo trước ≥5 ngày: hỗ trợ dời tối đa 1 lần trong 30 ngày (đổi sang Lễ/Tết bù chênh lệch); dưới 5 ngày không hỗ trợ dời.</span></label><label class="opt"><input type="radio" name="D01" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Không chốt cứng mốc ngày — nhân viên ghi nhận ngày muốn dời và chuyển Anh Công duyệt từng ca.</span></label></div>
+          <input class="note" type="text" id="note-D01" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D26" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D26</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 29 câu · 26 nhân vật</span>
+          </div>
+          <h3>Số phận khoản cọc 50% đồ ăn khi bão lớn / sạt lở đường không lên được</h3>
+          <p class="qtext">Khi có mưa bão lớn hoặc sạt lở đường không thể lên đỉnh, khoản cọc 50% đồ ăn (vốn không hoàn) có được bảo lưu không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-08):</strong> "Chị hỏi thêm lỡ đúng cuối tuần gia đình đặt đi mà gặp bão lớn hay đường sạt lở nguy hiểm không chở hai bé lên được thì cả tiền cọc phòng lẫn cọc đồ ăn có mất không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D26" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Báo trước &gt;24h (bếp chưa đi chợ): bảo lưu luôn cả cọc 30% lưu trú lẫn cọc 50% đồ ăn sang ngày khác; sát giờ &lt;24h bếp đã mua hàng: chuyển Anh Công hỗ trợ dời phần chưa chế biến hoặc giao đồ xuống chân dốc.</span></label><label class="opt"><input type="radio" name="D26" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Bảo lưu toàn bộ cả cọc 30% phòng/lều và cọc 50% đồ ăn trong mọi ca sạt lở đường chính thức.</span></label><label class="opt"><input type="radio" name="D26" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ bảo lưu 30% cọc phòng/lều; cọc 50% đồ ăn giữ nguyên luật không hoàn nếu bếp đã nhập nguyên liệu.</span></label></div>
+          <input class="note" type="text" id="note-D26" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D30" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D30</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 41 câu · 31 nhân vật</span>
+          </div>
+          <h3>Khách đi 1 mình (solo) check-in BAN NGÀY trước 22h &amp; giá thuê 1 người</h3>
+          <p class="qtext">Khách đi 1 mình check-in ban ngày (14h–18h) có được nhận không, giá phòng/lều có giữ nguyên không và có cần SĐT người thân khẩn cấp không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-12):</strong> "Anh hay chạy độc hành một mình cuối tuần đổi gió. Nếu Thứ 6 anh chạy lên tới đỉnh khoảng 15h–16h chiều thì bên em có nhận khách đi 1 mình cắm ở bãi 0đ không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D30" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Ban ngày trước 22h00 nhận bình thường (vẫn trình CCCD đầy đủ và khuyến khích để lại 1 SĐT người thân liên hệ khẩn cấp); giá phòng/lều tính nguyên căn/lều như niêm yết (không giảm 50%).</span></label><label class="opt"><input type="radio" name="D30" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Không nhận khách đi 1 mình ngủ qua đêm ở mọi khung giờ để đảm bảo an toàn trên đỉnh.</span></label><label class="opt"><input type="radio" name="D30" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Nhận đi 1 mình ban ngày nhưng chỉ xếp khu phòng gần khu pha chế/nhân sự trực, chuyển Anh Công duyệt.</span></label></div>
+          <input class="note" type="text" id="note-D30" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D13" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D13</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 52 câu · 48 nhân vật</span>
+          </div>
+          <h3>Bảng giá đồ uống lẻ tại khu pha chế (bia, nước ngọt, đá bi, cà phê, mì ly)</h3>
+          <p class="qtext">Khu pha chế có bán lẻ cà phê, nước ngọt, bia, đá viên, nước sôi hay mì ly buổi tối không và mức giá thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-16):</strong> "Chiều mới lên nhận phòng cả nhà muốn gọi vài ly cà phê, nước ngọt với ít đá viên ngồi ngoài ban công ngắm cảnh thì khu pha chế có bán sẵn không cháu?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D13" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Có phục vụ cà phê, nước ngọt, bia, đá viên tại khu pha chế; nhân viên ghi nhận và báo giá cụ thể từ Anh Công (cập nhật bảng giá cứng ngay khi Anh Công gửi).</span></label><label class="opt"><input type="radio" name="D13" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Khu pha chế chủ yếu bán cà phê sáng và nước cơ bản; khách được tự mang bia, nước ngọt, đá lên không phụ thu.</span></label><label class="opt"><input type="radio" name="D13" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ bán nước đến 21h30 theo giờ đóng quầy; sau 21h30 khách tự chuẩn bị sẵn.</span></label></div>
+          <input class="note" type="text" id="note-D13" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D16" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D16</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span> <span class="tag-reconf">🔄 XÁC NHẬN LẠI Q48:C</span>
+            <span class="cov">Phủ 23 câu · 23 nhân vật</span>
+          </div>
+          <h3>Xác nhận lại Q48:C — Bạn bè ghé chơi ăn BBQ tối rồi về (mốc 20h hay 22h?)</h3>
+          <p class="qtext">Bản 72 câu cũ Q48:C đã chọn &#x27;không nhận khách ngoài vào khu phòng ngủ/lều sau 20h00 tối&#x27;. Anh Công chốt giữ nguyên mốc 20h00 hay cho linh hoạt tới 22h00 khi báo trước?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A005-15):</strong> "Nhóm em có 2 bạn học cùng lớp quê ở Bảo Lộc muốn ghé lên ăn đồ nướng chung tầm 18h tới 21h rồi chạy về nhà, không ngủ lại thì có tính phí không ạ?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D16" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Bắt buộc báo trước số người &amp; xe để đảm bảo an ninh; áp mốc khách ngoài rời khu trước 20h00–22h00 theo xác nhận trực tiếp của Anh Công (nếu ở lại qua đêm tính phụ thu 100k/người hoặc phí bãi).</span></label><label class="opt"><input type="radio" name="D16" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Giữ chặt đúng Q48:C cũ — không nhận khách ngoài vào khu phòng ngủ/lều sau 20h00 tối (bạn bè ghé chơi phải ra về trước 20h00).</span></label><label class="opt"><input type="radio" name="D16" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Phụ thu 100k/người cho bạn ghé dùng chung bãi/WC và bắt buộc về trước 22h00.</span></label></div>
+          <input class="note" type="text" id="note-D16" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D32" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D32</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 62 câu · 58 nhân vật</span>
+          </div>
+          <h3>Nút thắt &#x27;2 nhà tắm nước nóng &amp; 2 WC chung&#x27; khi bãi đông 50–100+ khách</h3>
+          <p class="qtext">Khu dùng chung chỉ có 2 nhà tắm nước nóng &amp; 2 WC cho khách phòng trắng + 20 lều + bãi — máy nước nóng chạy điện hay năng lượng mặt trời và điều phối giờ cao điểm thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-11):</strong> "Anh thấy review khu dùng chung có 2 nhà tắm nước nóng với 2 WC thôi. Cuối tuần bãi đông anh trả 50k tắm nóng thì nên canh giờ nào tắm cho vắng đỡ đợi?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D32" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Nói trung thực khu chung có 2 nhà tắm nước nóng và 2 WC sạch sẽ, kín đáo; khuyên khách lều/bãi tắm sớm trước 17h30 hoặc lệch khung cao điểm 18h–20h cuối tuần (nhờ Anh Công chốt loại máy nước nóng điện/mặt trời).</span></label><label class="opt"><input type="radio" name="D32" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Máy nước nóng dùng điện trực tiếp ổn định kể cả ngày mây mù; nhân sự dọn vệ sinh định kỳ trong ngày.</span></label><label class="opt"><input type="radio" name="D32" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Giới hạn tổng lượng khách bãi 0đ cuối tuần để tránh quá tải nhà tắm/WC.</span></label></div>
+          <input class="note" type="text" id="note-D32" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D33" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D33</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span> <span class="tag-reconf">🔄 XÁC NHẬN LẠI Q53:B</span>
+            <span class="cov">Phủ 62 câu · 59 nhân vật</span>
+          </div>
+          <h3>Xác nhận lại Q53:B — Nhiệt độ đêm thực tế &amp; độ chống mưa/sương của 20 lều</h3>
+          <p class="qtext">Bản 72 câu Q53:B đã ghi khí hậu ban đêm ~18–22°C không quá lạnh và home CÓ SẴN nhang/xịt chống muỗi hỗ trợ. Anh Công xác nhận lại nhiệt độ thực tế mùa lạnh (giữ 18–22°C hay có mùa xuống thấp hơn?) và 20 lều hiện tại có 2 lớp chống mưa nặng hạt không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-06):</strong> "Trên đỉnh núi ban đêm nhiệt độ xuống mấy độ vậy em? Ở Nguyên căn gỗ có kín gió ấm cho bé 3 tuổi không và trên đó có nhiều muỗi hay côn trùng không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D33" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Giữ đúng Q53:B (~18–22°C, có sẵn nhang/xịt chống muỗi hỗ trợ tại khu), lều 2 lớp chống sương mưa cơ bản; khuyên khách mang thêm áo khoác mỏng và đóng kín lưới cửa lều khi bật đèn (đi cùng bé nhỏ/người nhạy cảm khuyên chọn phòng gỗ).</span></label><label class="opt"><input type="radio" name="D33" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Mùa lạnh cuối năm trên đỉnh có thể xuống mát sâu hơn (~15–18°C), ngoài nhang/xịt muỗi sẵn tại khu vẫn khuyên khách mang thêm áo khoác ấm dày.</span></label><label class="opt"><input type="radio" name="D33" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Mùa mưa lớn ưu tiên chuyển khách từ lều sang phòng (bù chênh lệch) hoặc bảo lưu cọc theo Q40:A.</span></label></div>
+          <input class="note" type="text" id="note-D33" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D34" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D34</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 26 câu · 22 nhân vật</span>
+          </div>
+          <h3>Lều Glamping quá khổ (4×6m) &amp; xe bán tải lều nóc / Mobihome ở bãi 100k &amp; 0đ</h3>
+          <p class="qtext">Xe bán tải gắn lều nóc, xe Mobihome hoặc nhóm dựng lều Glamping/tăng bạt cỡ lớn 4×6m có được chạy thẳng vào bãi cỏ không và có phụ thu diện tích không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A008-14):</strong> "Nếu chuyến sau anh chở bộ tăng bạt cỡ lớn 4×6m trên xe VF8 lên dựng ngoài bãi 100k thì anh có chạy xe vào sát bãi cỏ được không và có phụ thu diện tích không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D34" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Ghi nhận kích thước lều/loại xe bán tải lều nóc hoặc Mobihome rồi chuyển Anh Công xem vị trí bãi thực tế và xác nhận trước khi lên (không tự cam kết chạy xe lên nền cỏ khi trời mưa dễ lầy).</span></label><label class="opt"><input type="radio" name="D34" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Cho phép xe bán tải lều nóc đậu khu vực chỉ định ở bãi 100k theo giá người, không thu phí xe riêng.</span></label><label class="opt"><input type="radio" name="D34" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Mọi ô tô đậu gọn tại bãi xe chung rồi chuyển đồ vào bãi dựng lều để giữ nền cỏ sạch đẹp.</span></label></div>
+          <input class="note" type="text" id="note-D34" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D36" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D36</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 98 câu · 88 nhân vật</span>
+          </div>
+          <h3>Giờ mở/đóng khu pha chế (5h30 sáng) &amp; mua thêm ăn sáng cho khách Lều / Phòng 500k</h3>
+          <p class="qtext">Dậy săn mây lúc 5h30 đã có cà phê chưa? Khách thuê Lều (300–350k) hay Phòng WC ngoài (500k) mua thêm suất ăn sáng giá bao nhiêu? Bé &lt;10t trong Nguyên căn có kèm suất ăn sáng không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-16):</strong> "Phòng WC trong 800k đã kèm bữa sáng gồm những gì và phục vụ lúc mấy giờ? Chồng chị hay dậy sớm 5h30 săn mây muốn uống cà phê nóng sớm hơn chút có bán chưa?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D36" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Bữa sáng chuẩn (cà phê + mì tôm trứng) phục vụ từ 6h00 (gồm cho khách tiêu chuẩn Nguyên căn/WC trong, trẻ &lt;10t ngủ miễn phí gọi ăn sáng tính riêng); nhu cầu cà phê sớm 5h30 hoặc mua thêm suất ăn sáng cho khách lều/phòng 500k báo trước để Anh Công/bếp báo giá cụ thể.</span></label><label class="opt"><input type="radio" name="D36" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Khu pha chế mở từ 5h30 phục vụ săn mây; bán thêm suất ăn sáng (cà phê + mì tôm trứng) với mức giá cố định do Anh Công chốt.</span></label><label class="opt"><input type="radio" name="D36" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Khu pha chế hoạt động 6h00–21h30; ngoài giờ này khách tự chuẩn bị đồ ăn sáng/uống nhẹ.</span></label></div>
+          <input class="note" type="text" id="note-D36" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D37" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D37</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span> <span class="tag-reconf">🔄 XÁC NHẬN LẠI Q28:C</span>
+            <span class="cov">Phủ 49 câu · 46 nhân vật</span>
+          </div>
+          <h3>Đề xuất ngoại lệ cho Q28:C — Gửi nhờ thuốc y tế (Insulin), sữa mẹ &amp; bánh kem</h3>
+          <p class="qtext">Bản 72 câu Q28:C đã chốt &#x27;khách tự chuẩn bị thùng đá giữ nhiệt, home chỉ bán đá lạnh &amp; nước uống&#x27;. Anh Công có đồng ý thêm ngoại lệ nhân văn cho gửi nhờ túi nhỏ thuốc Insulin / sữa mẹ / đồ ăn dặm bé vào ngăn mát khu pha chế (báo trước) không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-05):</strong> "Chị có mang theo sữa tươi tiệt trùng trữ mát với mấy hộp cháo ăn dặm cho bé 3 tuổi, lên đỉnh có thể gửi nhờ tủ lạnh bếp bên em được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D37" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Giữ nguyên Q28:C cho đồ ăn tươi/bia nước (khách tự chuẩn bị thùng đá giữ nhiệt, home bán đá lạnh &amp; nước uống); riêng thuốc y tế (Insulin), sữa mẹ hay đồ ăn dặm của bé báo trước để Anh Công hỗ trợ gửi nhờ ngăn mát khu pha chế nếu trống chỗ.</span></label><label class="opt"><input type="radio" name="D37" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Hỗ trợ gửi thêm cả bánh kem sinh nhật gọn nhẹ nếu báo trước và ngăn mát còn chỗ.</span></label><label class="opt"><input type="radio" name="D37" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Giữ chặt 100% Q28:C — khách tự chuẩn bị thùng đá giữ nhiệt cho mọi nhu cầu bảo quản lạnh, home chỉ bán đá lạnh và nước uống.</span></label></div>
+          <input class="note" type="text" id="note-D37" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D38" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D38</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 95 câu · 86 nhân vật</span>
+          </div>
+          <h3>Phụ thu tự mang đồ ăn/rượu bia, phí dọn rửa bếp gas Nguyên căn &amp; khung mượn chén đũa</h3>
+          <p class="qtext">Khách tự mang thịt sống, bia rượu vang lên Phòng/Lều có phụ thu không? Dùng bếp Nguyên căn có mất phí dọn rửa không và mượn nồi/chén đũa tính khung nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-15):</strong> "Vợ chồng chị muốn mang sẵn 1 chai rượu vang đỏ với ít trái cây, bánh ngọt lên ban công ngồi chill tối kỷ niệm thì có tính phụ thu mang đồ ngoài không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D38" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Tự mang đồ ăn, bia, rượu vang lên không phụ thu (chỉ cần giữ vệ sinh chung và tuân thủ PCCC); bếp Nguyên căn tự dọn rửa miễn phí; mượn lẻ nồi/chén đũa phụ thu tùy món — em ghi nhận số món chuyển Anh Công báo giá trước.</span></label><label class="opt"><input type="radio" name="D38" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Không phụ thu tự mang đồ ăn; nếu nhờ nhân sự dọn rửa hộ khu nướng/bếp thu 100k–150k/lần.</span></label><label class="opt"><input type="radio" name="D38" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Niêm yết luôn khung giá mượn bộ nồi/chén đũa (ví dụ 20k–50k/bộ) để khách biết ngay.</span></label></div>
+          <input class="note" type="text" id="note-D38" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D39" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D39</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 12 câu · 11 nhân vật</span>
+          </div>
+          <h3>Khách thuần chay (Vegan) &amp; khách Hồi giáo (Halal — tách vỉ nướng không thịt heo)</h3>
+          <p class="qtext">Khách ăn thuần chay (không trứng, sữa, nước mắm) hoặc khách Hồi giáo cần tách riêng hoàn toàn vỉ nướng/dụng cụ không dính thịt heo thì bếp có đáp ứng được không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A017-01):</strong> "Chào em, chị ăn chay trường thuần chay (không trứng, sữa, nước mắm) nhưng chuyến này đi chung với 5 bạn ăn mặn. Bếp trên đỉnh có chuẩn bị riêng phần ăn thuần chay tách nồi chảo sạch cho chị được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D39" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Tư vấn trung thực: bếp có thể làm món chay cơ bản nếu báo trước ≥24h, nhưng chưa có bếp chứng nhận Halal tách riêng 100%; khuyến khích khách Halal tự mang thực phẩm &amp; vỉ nướng riêng (không phụ thu) để yên tâm tuyệt đối.</span></label><label class="opt"><input type="radio" name="D39" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Bếp có sẵn bộ vỉ nướng và nồi mới riêng phục vụ nhóm Halal/Vegan nếu đặt trước 48h.</span></label><label class="opt"><input type="radio" name="D39" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chuyển trực tiếp Anh Công trao đổi chi tiết yêu cầu nguyên liệu với khách trước khi nhận cọc.</span></label></div>
+          <input class="note" type="text" id="note-D39" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D40" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D40</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 14 câu · 12 nhân vật</span>
+          </div>
+          <h3>Ranh giới bé đúng 10 tuổi &amp; số trẻ &lt;10t miễn phí tối đa trên 1 phòng/lều</h3>
+          <p class="qtext">Bé tròn 10 tuổi tính người lớn (+100k) hay miễn phí? Một Phòng WC ngoài 500k hoặc Lều nhỏ 300k cho tối đa mấy bé &lt;10t miễn phí?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A013-02):</strong> "Chị hỏi trước cho đợt hè sau vì bé lớn nhà chị sắp tròn đúng 10 tuổi rồi. Khi bé vừa qua sinh nhật 10 tuổi thì có còn được miễn phí nữa không hay tính phụ thu như người lớn?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D40" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Dưới 10 tuổi (chưa qua sinh nhật 10t) miễn phí ngủ cùng bố mẹ, từ đủ 10 tuổi tính như người lớn (+100k kê nệm/phí bãi); mỗi phòng nhỏ/lều giới hạn hợp lý tối đa 1–2 bé để đảm bảo chỗ ngủ, đông hơn chuyển Anh Công tư vấn ghép hạng.</span></label><label class="opt"><input type="radio" name="D40" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Bé từ 10 tuổi trở xuống (tính cả tròn 10t) đều miễn phí nếu không kê thêm nệm.</span></label><label class="opt"><input type="radio" name="D40" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Tính chặt dưới 10 tuổi; từ bé thứ 2 trở lên trong phòng nhỏ 500k phụ thu nhẹ 50k/bé.</span></label></div>
+          <input class="note" type="text" id="note-D40" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D41" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D41</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 61 câu · 50 nhân vật</span>
+          </div>
+          <h3>Xe khách (Phương Trang/Thành Bưởi/Tiến Oanh), sân bay Liên Khương &amp; chi tiết Taxi 200k–250k</h3>
+          <p class="qtext">Khách đi xe khách xuống bến nào ở Bảo Lộc tiện nhất? Taxi 200k–250k là giá 1 chiều hay 2 chiều, xe 4 hay 7 chỗ, chở tối đa mấy khách + đồ, đi đêm/sáng sớm có phụ thu không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-07):</strong> "Cháu ơi phí taxi tay lái cứng 200k–250k là tính 1 chiều hay cả đi lẫn về? Nhà cô 7 người kèm thêm ít túi đồ thì đi vừa 1 xe 7 chỗ không hay phải đặt 2 xe?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D41" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Hướng dẫn khách đi xe khách (Phương Trang, Thành Bưởi, Tiến Oanh...) đến khu vực trung tâm Bảo Lộc rồi gọi Hotline 0909.371.371 để Anh Công chỉ đúng điểm xuống gần chân dốc nhất và chốt trực tiếp xe taxi 4/7 chỗ (phí tham khảo 200k–250k/chuyến, tùy số người, hành lý &amp; khung giờ; khách từ sân bay Liên Khương đi xe về Bảo Lộc rồi nối taxi lên đỉnh).</span></label><label class="opt"><input type="radio" name="D41" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Khẳng định rõ 200k–250k là giá 1 chiều xe 4–7 chỗ (tối đa 4–6 khách gọn đồ), sau 22h phụ thu thêm theo báo tài xế.</span></label><label class="opt"><input type="radio" name="D41" value="C" onchange="updateProgress()"><span><strong>[C]</strong> 200k–250k đã bao gồm khứ hồi 2 chiều lên và xuống dốc.</span></label></div>
+          <input class="note" type="text" id="note-D41" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D43" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D43</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span>
+            <span class="cov">Phủ 41 câu · 28 nhân vật</span>
+          </div>
+          <h3>Bãi đậu xe trên đỉnh (sức chứa, mái che, camera), cứu hộ sa lầy &amp; chỗ nghỉ tài xế</h3>
+          <p class="qtext">Bãi đậu ô tô trên đỉnh chứa được mấy xe, có mái che hay camera không? Có chỗ nghỉ cho tài xế riêng không và nếu xe tự chạy bị sa lầy/cạ gầm giữa dốc thì cứu hộ sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A007-06):</strong> "Hỏi phòng hờ thôi em, lỡ hôm đó trời nắng khô anh vẫn muốn tự lái thử Vios lên rồi không may bị trượt bánh sa lầy hoặc cạ gầm giữa dốc thì bên em có hỗ trợ kéo xe không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D43" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Trên đỉnh có chỗ đậu xe gầm cao (không gian mở ngoài trời, nhờ Anh Công chốt sức chứa &amp; camera); tài xế riêng có thể đặt thêm lều nhỏ 300k hoặc hỏi Anh Công bố trí; nếu gặp sự cố cạ gầm/sa lầy gọi ngay Hotline 0909.371.371 để hỗ trợ liên hệ xe kéo địa phương.</span></label><label class="opt"><input type="radio" name="D43" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Bãi trên đỉnh có mái che và camera 24/24, miễn phí chỗ ngủ võng/phòng nhân sự cho tài xế đoàn ≥15 khách.</span></label><label class="opt"><input type="radio" name="D43" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Khuyên xe sedan hoặc trời mưa trơn tuyệt đối không tự chạy lên để tránh kẹt dốc.</span></label></div>
+          <input class="note" type="text" id="note-D43" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D45" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D45</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span> <span class="tag-reconf">🔄 XÁC NHẬN LẠI Q02 &amp; Q59:C</span>
+            <span class="cov">Phủ 30 câu · 29 nhân vật</span>
+          </div>
+          <h3>Bổ sung Q02 &amp; duyệt Q59:C — Link Google Maps thật, mốc chỉ đường &amp; điểm tham quan gần cổng</h3>
+          <p class="qtext">Anh Công gửi giúp 1 link Google Maps chính xác của Sky-View (Q02) + 2–3 mốc rẽ từ QL20, đồng thời duyệt danh sách điểm tham quan gần khu (Q59:C — hiện AI chưa tự chốt Linh Quy Pháp Ấn / Tâm Châu / Dambri / Hồ Đồng Nai cho tới khi Anh Công xác nhận theo tọa độ thật):</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-20):</strong> "Em gửi giúp chị định vị Google Maps chính xác của Sky-View để chồng chị xem trước cung đường chạy từ Bảo Lộc lên cho êm ái, đỡ xóc hai bé nha."</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D45" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Anh Công dán link Google Maps thật + 2–3 mốc rẽ vào ô ghi chú dưới; sau khi có tọa độ, bên anh Thiện tra khoảng cách thật các điểm quanh Bảo Lộc (vd Linh Quy Pháp Ấn, Đồi chè Tâm Châu, Thác Dambri, Hồ Đồng Nai) để chốt danh sách gợi ý chuẩn.</span></label><label class="opt"><input type="radio" name="D45" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Chỉ gửi ghim Google Maps sau khi khách đã cọc 30% (tránh xe gầm thấp tự chạy lên lạc đường), đồng ý gợi ý chung các điểm nổi bật Bảo Lộc không chốt cứng số phút.</span></label><label class="opt"><input type="radio" name="D45" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Gửi kèm video hướng dẫn đoạn rẽ từ chân dốc + Anh Công tự điền 2–3 điểm gần cổng nhất ở ô ghi chú.</span></label></div>
+          <input class="note" type="text" id="note-D45" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D52" data-group="NHOM_A_CHU_CHOT">
+          <div class="card-head">
+            <span class="qid">D52</span>
+            <span class="tag-a">NHÓM A · ANH CÔNG CHỌN</span> <span class="tag-reconf">🔄 XÁC NHẬN LẠI Q70:A + Ảnh Menu gốc</span>
+            <span class="cov">Phủ 29 câu · 16 nhân vật</span>
+          </div>
+          <h3>Chốt ranh giới Q70:A trên Zalo 1:1 &amp; xử lý mục &#x27;Đặc Sản Đồ Rừng&#x27; trên ảnh Menu gốc</h3>
+          <p class="qtext">Ảnh Menu mới 16/12 (menu-am-thuc-moi.jpg) hiện đang in rõ khối &#x27;Đặc Sản Đồ Rừng (Rắn, Ba ba, Cuốc–sẻ, Dúi)&#x27; ở giữa ảnh. Anh Công chọn phương án đồng bộ giữa Zalo 1:1 và ảnh Menu gửi khách:</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A009-14):</strong> "Mấy clip review vùng cao hay có món đặc sản rừng kiểu thịt dúi, rắn hay tiết canh để thu hút view. Bên bạn có bán mấy món đó và cho mình quay lên TikTok không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D52" value="A" onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Khóa cứng cả Zalo 1:1 (không nhắn tên/báo giá món rừng, mời gọi thẳng Hotline 0909.371.371) VÀ cho phép bên anh Thiện cắt bỏ khối &#x27;Đặc Sản Đồ Rừng&#x27; tạo 1 bản ảnh Menu sạch dùng riêng để AI gửi khách Zalo.</span></label><label class="opt"><input type="radio" name="D52" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Theo đúng Q70:A gốc: chỉ cấm đăng công khai trên Facebook/Website, còn trong tin nhắn Zalo 1:1 với khách vẫn được gửi nguyên bản ảnh Menu gốc (chỉ không gõ chữ quảng cáo).</span></label><label class="opt"><input type="radio" name="D52" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Ngừng bán và xóa hẳn khối món đồ rừng khỏi cả ảnh Menu gốc lẫn thực đơn tại khu để loại bỏ 100% rủi ro pháp lý.</span></label></div>
+          <input class="note" type="text" id="note-D52" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+  <div class="sec-head b">
+    <h2>🛡️ NHÓM B — 31 CHUẨN VẬN HÀNH NGÀNH (Đã tích sẵn ★ Khuyên dùng)</h2>
+    <p>Anh Công chỉ cần lướt nhanh — mục nào đồng ý cứ giữ nguyên ★, chỉ đổi A/B/C hoặc ghi chú ở mục muốn điều chỉnh khác.</p>
+  </div>
+  
+        <div class="card" id="card-D03" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D03</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 35 câu · 34 nhân vật</span>
+          </div>
+          <h3>Nguyên tắc bồi thường rách lều, cháy nệm, hư hỏng tài sản</h3>
+          <p class="qtext">Khách sơ ý làm rách lều, cháy sém chăn nệm hoặc hư đồ trong phòng/khu chung thì tính phí bồi thường thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A005-16):</strong> "Hỏi trước để em dặn mấy đứa bạn nghịch ngợm trong nhóm, lỡ vô tình làm tàn than cháy lủng vải lều hay rách khóa kéo lều thì tính phí đền bù sao ạ?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D03" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Đền bù theo chi phí sửa chữa hoặc giá mua mới thực tế theo biên bản đối chiếu cùng Anh Công/nhân sự trực lúc check-out.</span></label><label class="opt"><input type="radio" name="D03" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Áp khung cố định: rách nhẹ lều/cháy chăn 300k–500k, hỏng nặng đền 100% giá trị món đồ.</span></label><label class="opt"><input type="radio" name="D03" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Thu thêm cọc thế chân tài sản 500k lúc check-in và hoàn lại 100% lúc check-out nếu nguyên vẹn.</span></label></div>
+          <input class="note" type="text" id="note-D03" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D25" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D25</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 44 câu · 36 nhân vật</span>
+          </div>
+          <h3>Giảm số người &amp; hủy/bớt món sát ngày khi đã cọc đồ ăn 50% (mốc 24h)</h3>
+          <p class="qtext">Đoàn đặt 10 người bãi 100k + Combo 3tr + món lẻ, sát giờ chỉ lên 6 người hoặc muốn bớt xuống dưới 3 món/đơn thì xử lý cọc 30%/50% thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-18):</strong> "Nhỡ sát hôm đi có một đứa cháu bận lịch thi ở trường không đi được, còn 6 người thôi thì phần phụ thu nệm 100k với cọc đồ ăn tính sao hả cháu?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D25" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Báo trước &gt;24h (bếp chưa đi chợ): hỗ trợ điều chỉnh thực đơn vẫn giữ tối thiểu 3 món lẻ; báo sát giờ &lt;24h: cọc 50% đồ ăn không hoàn và không trừ sang tiền phòng, phần số người bãi chuyển Anh Công chốt theo thực tế.</span></label><label class="opt"><input type="radio" name="D25" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Giữ nguyên toàn bộ tổng tiền theo số người và số món đã chốt ban đầu, không giảm trừ.</span></label><label class="opt"><input type="radio" name="D25" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Mọi trường hợp giảm người/giảm món đều chuyển trực tiếp Anh Công xem xét theo tình hình bếp đã mua hàng hay chưa.</span></label></div>
+          <input class="note" type="text" id="note-D25" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D27" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D27</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 41 câu · 17 nhân vật</span>
+          </div>
+          <h3>Sự cố chuyển khoản: chuyển thiếu, chuyển dư đòi hoàn gấp 5 phút &amp; bill mờ/giả</h3>
+          <p class="qtext">Khách chuyển thiếu 100k–200k đòi khóa lịch, hoặc chuyển dư/chuyển nhầm 2 lần đòi hoàn gấp vào STK lạ trong 5 phút, hoặc gửi bill mờ/chụp số dư thì xử lý sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A005-18):</strong> "Ui nãy bạn thủ quỹ tụi em lỡ bấm chuyển cọc có 160k, thiếu mất 50k so với mức cọc 210k của 2 Lều lớn. Bên mình khóa lịch giùm tụi em trước rồi lên tới nơi trả nốt được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D27" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Chuyển thiếu chưa khóa lịch (cho bổ sung đủ trong 1–2h); chuyển dư/nhầm tuyệt đối không hoàn gấp hay hoàn sang STK khác — chờ Anh Công đối soát sao kê MB Bank 456190898 rồi hoàn về đúng STK gốc; bill mờ/ảnh số dư không công nhận.</span></label><label class="opt"><input type="radio" name="D27" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Chuyển thiếu chưa khóa lịch (khóa ngay khi bổ sung đủ cọc, không giữ chỗ trong lúc chờ); chuyển dư được trừ thẳng vào tiền thanh toán còn lại khi nhận phòng nếu khách đồng ý.</span></label><label class="opt"><input type="radio" name="D27" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Mọi ca sai số tiền hoặc nghi ngờ bill giả đều dừng xác nhận ngay và chuyển thẳng Anh Công xử lý.</span></label></div>
+          <input class="note" type="text" id="note-D27" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D28" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D28</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 64 câu · 60 nhân vật</span>
+          </div>
+          <h3>Thời điểm thu phần tiền còn lại (70% lưu trú + 50% đồ ăn) &amp; hình thức thanh toán trên đỉnh</h3>
+          <p class="qtext">Phần tiền còn lại và đồ thuê phát sinh thu lúc check-in hay check-out? Trên đỉnh có nhận tiền mặt, thẻ POS hay USD không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-11):</strong> "Phần 70% tiền phòng còn lại là thanh toán lúc nhận phòng hay lúc trả phòng em? Trên đỉnh có máy quẹt thẻ tín dụng không hay chị phải mang tiền mặt?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D28" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Thu phần lưu trú/đồ ăn còn lại lúc check-in (đồ phát sinh tính lúc check-out); thanh toán bằng tiền mặt VND hoặc chuyển khoản MB Bank 456190898 (Wi-Fi khu pha chế); chưa nhận thẻ POS hay USD.</span></label><label class="opt"><input type="radio" name="D28" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Thanh toán toàn bộ phần còn lại 1 lần lúc check-out (tiền mặt VND hoặc chuyển khoản MB Bank 456190898).</span></label><label class="opt"><input type="radio" name="D28" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Thu đủ 100% lúc check-in bằng chuyển khoản hoặc tiền mặt VND.</span></label></div>
+          <input class="note" type="text" id="note-D28" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D29" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D29</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 28 câu · 21 nhân vật</span>
+          </div>
+          <h3>Khách nghi lừa đảo khi STK mang tên HKD Nguyễn Quỳnh Như &amp; so giá OTA</h3>
+          <p class="qtext">Khách thấy chủ tên Anh Công nhưng STK lại tên Hộ Kinh Doanh Nguyễn Quỳnh Như nên nghi scam, đòi miễn cọc hoặc so giá Booking/Agoda thì giải thích thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-09):</strong> "Khoan em ơi, chị nghe nói chủ homestay tên Anh Công mà sao số tài khoản lại mang tên Hộ Kinh Doanh Nguyễn Quỳnh Như vậy? Nhìn khác tên chị hơi ngại chuyển trước."</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D29" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Giải thích minh bạch Hộ Kinh Doanh Nguyễn Quỳnh Như là tên đăng ký kinh doanh chính thức của Sky-View, mời khách xác thực qua Zalo 0384.219.992 / gọi trực tiếp Hotline 0909.371.371 / xem fanpage chính chủ, kiên quyết không miễn cọc và không khớp giá ngoài bảng.</span></label><label class="opt"><input type="radio" name="D29" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Gửi ảnh giấy phép kinh doanh che thông tin nhạy cảm nếu khách yêu cầu xác thực trước khi chuyển cọc.</span></label><label class="opt"><input type="radio" name="D29" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Mời khách gọi trực tiếp Anh Công qua Hotline 0909.371.371 để yên tâm rồi mới chuyển khoản.</span></label></div>
+          <input class="note" type="text" id="note-D29" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D31" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D31</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 37 câu · 30 nhân vật</span>
+          </div>
+          <h3>Tách đêm đổi hạng (Lều → Phòng) &amp; ở dài ngày (2–14 đêm)</h3>
+          <p class="qtext">Khách muốn đêm 1 ngủ Lều 350k, đêm 2 lên Phòng WC trong 800k, hoặc ở dài hạn 3–14 đêm thì gửi đồ 11h–14h và tính giá ra sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-17):</strong> "Con cháu cô nghỉ phép dài nên đang bàn hay là ở hẳn trên đỉnh 3 đêm luôn cho ông bà nghỉ dưỡng, ở từ 3 đêm có ưu đãi gì không cháu?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D31" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Được tách đêm theo lịch trống; khung 11h–14h gửi hành lý miễn phí tại khu pha chế trong lúc dọn phòng. Ở 2 đêm giữ giá niêm yết, từ ≥3 đêm hoặc long-stay chuyển Anh Công xem xét ưu đãi riêng.</span></label><label class="opt"><input type="radio" name="D31" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Hỗ trợ tách đêm thoải mái, không áp dụng chiết khấu nhiều đêm.</span></label><label class="opt"><input type="radio" name="D31" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ nhận tách đêm vào ngày thường; cuối tuần giữ nguyên 1 hạng phòng để dễ sắp lịch.</span></label></div>
+          <input class="note" type="text" id="note-D31" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D07" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D07</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 22 câu · 11 nhân vật</span>
+          </div>
+          <h3>Thú cưng giống lớn hiền (Husky, Alaska, Golden) &amp; vào phòng gỗ</h3>
+          <p class="qtext">Chó giống lớn nhưng hiền (Alaska/Golden/Husky) có được vào phòng gỗ và có cần dây dắt/rọ mõm ở khu chung không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A006-02):</strong> "Hai bé Poodle với Corgi nhà chị quen ngủ trong nhà, nếu chị dẫn hai bé vào phòng gỗ ngủ chung (có mang ổ nằm riêng cho bé) thì cần lưu ý thêm quy định gì không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D07" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Có nhận thú cưng hiền (khách tự trông coi), cần đeo dây dắt (khuyến nghị rọ mõm với giống lớn) ở khu chung, không để lên chăn ga phòng ngủ và khách tự dọn vệ sinh.</span></label><label class="opt"><input type="radio" name="D07" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Chỉ nhận thú cưng nhỏ (&lt;15kg) vào phòng gỗ; giống lớn (&gt;15kg) chỉ ở khu lều/bãi cắm trại.</span></label><label class="opt"><input type="radio" name="D07" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Nhận mọi giống hiền vào phòng gỗ, phụ thu vệ sinh 100k/bé.</span></label></div>
+          <input class="note" type="text" id="note-D07" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D08" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D08</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 26 câu · 26 nhân vật</span>
+          </div>
+          <h3>Khách vãng lai chỉ ghé uống cà phê săn mây buổi sáng (không ở lại)</h3>
+          <p class="qtext">Khách chỉ chạy lên buổi sáng uống cà phê săn mây chụp ảnh rồi về có thu vé cổng hay giới hạn khu vực không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A006-13):</strong> "Trường hợp chuyến sau chị đi ngang Bảo Lộc chỉ chở 2 bé cún chạy lên buổi sáng uống cà phê săn mây chụp vài bộ ảnh rồi về, không ở lại thì có thu vé cổng không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D08" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Đón khách ghé khu pha chế uống cà phê ngắm cảnh tính theo phần nước (không thu vé cổng riêng), không đi vào khu phòng ngủ/lều của khách đang lưu trú.</span></label><label class="opt"><input type="radio" name="D08" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Thu vé tham quan cố định kèm 1 phần nước tự chọn tại khu pha chế.</span></label><label class="opt"><input type="radio" name="D08" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Cuối tuần/Lễ ưu tiên khách lưu trú; ngày thường đón khách vãng lai cà phê bình thường.</span></label></div>
+          <input class="note" type="text" id="note-D08" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D09" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D09</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 12 câu · 10 nhân vật</span>
+          </div>
+          <h3>Chính sách đoàn đông / Team building (25–50 khách)</h3>
+          <p class="qtext">Đoàn công ty hoặc nhóm 25–50 khách thuê gộp Nguyên căn + 3 Phòng WC ngoài + 10–20 lều + đặt tiệc thì báo giá thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A010-01):</strong> "Chào em, anh làm phòng nhân sự đang tìm địa điểm tổ chức team building qua đêm cho đoàn công ty 32 người. Sky-View có đủ sức chứa trọn đoàn 32 khách không và bố trí phòng lều thế nào?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D09" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Tư vấn rõ đủ sức chứa thực tế (Nguyên căn 6–8 + 3 phòng trắng 6 + 20 lều 50 khách + bãi), không tự chiết khấu — chuyển Anh Công lên phương án và báo giá đoàn trực tiếp.</span></label><label class="opt"><input type="radio" name="D09" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Giữ nguyên bảng giá niêm yết phòng/lều, tặng thêm phần trái cây hoặc than củi khi đặt tiệc ≥25 khách.</span></label><label class="opt"><input type="radio" name="D09" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Giảm 5%–10% phần lưu trú cho đoàn ≥30 khách vào ngày thường (không áp dụng cuối tuần/Lễ/Tết).</span></label></div>
+          <input class="note" type="text" id="note-D09" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D10" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D10</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 25 câu · 22 nhân vật</span>
+          </div>
+          <h3>Xử lý khách bãi 0đ bỏ rác lại hoặc đốt lửa trực tiếp xuống nền cỏ</h3>
+          <p class="qtext">Khách khu 0đ không gom rác mang về hoặc đốt lửa trực tiếp trên cỏ thì quy định xử lý thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-03):</strong> "Cắm ngoài bãi 0đ tối anh nhóm ít củi đốt lửa trực tiếp trên nền cỏ cho ấm, sáng gom gọn vô bịch để lại trên bãi nhờ nhân viên dọn hộ được không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D10" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Nhắc rõ ngay từ lúc tư vấn &amp; check-in: bắt buộc dùng bếp chân cao, cấm đốt lửa trực tiếp xuống cỏ, tự gom sạch rác mang về; nếu bỏ rác lại thu phí dọn vệ sinh thực tế.</span></label><label class="opt"><input type="radio" name="D10" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Thu cọc vệ sinh 200k/nhóm lúc check-in khu 0đ, hoàn 100% khi gom sạch rác mang về.</span></label><label class="opt"><input type="radio" name="D10" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Phát túi rác tại khu pha chế và nhắc nhở nhẹ nhàng giữ sạch đồi.</span></label></div>
+          <input class="note" type="text" id="note-D10" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D11" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D11</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 45 câu · 43 nhân vật</span>
+          </div>
+          <h3>Phương án dự phòng khi mưa giông gió lớn giữa đêm cho khách lều</h3>
+          <p class="qtext">Đang ngủ lều nửa đêm gặp mưa giông gió giật mạnh trên đỉnh thì Sky-View hỗ trợ chuyển khu mái che hay đổi phòng sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-14):</strong> "Đang cắm lều tự túc ngoài đồi lỡ nửa đêm dính giông gió lớn quá lều anh bị dột thì trên đỉnh có chỗ mái che vào trú tạm hay thuê gấp phòng trống không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D11" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Nhân sự trực 24/24 hỗ trợ gia cố/mời vào khu mái che tạm; ưu tiên đổi lên phòng trống (bù phần chênh lệch) hoặc bảo lưu cọc phòng/lều nếu hết phòng/sạt lở.</span></label><label class="opt"><input type="radio" name="D11" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Khi có cảnh báo bão trước 24h, chủ động nhắn khách đổi lên phòng sớm hoặc dời lịch miễn phí.</span></label><label class="opt"><input type="radio" name="D11" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ bảo lưu cọc khi sạt lở hoặc bão nguy hiểm; mưa nhỏ vẫn cắm lều bình thường với bạt phủ.</span></label></div>
+          <input class="note" type="text" id="note-D11" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D12" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D12</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 38 câu · 35 nhân vật</span>
+          </div>
+          <h3>Đổi món, dị ứng tôm, ăn chay &amp; cháo bé trong Combo 3 triệu</h3>
+          <p class="qtext">Nhóm đặt Combo nướng 3 triệu (có tôm) nhưng có người dị ứng tôm, người ăn chay hoặc bé nhỏ cần cháo thì bếp có đổi món không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-12):</strong> "Nếu nhà chị đi chung với nhà em gái tổng 6 người lớn đặt Combo nướng 3 triệu nhưng bé 8 tuổi nhà chị bị dị ứng tôm, bếp có đổi phần tôm sang thêm thịt bò hay ba chỉ được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D12" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Có nhận món chay cơ bản &amp; cháo bé nếu báo trước ≥24h; riêng yêu cầu đổi món trong Combo 3tr (như bỏ tôm bù thịt) chuyển Anh Công/bếp chốt trước khi cọc 50%.</span></label><label class="opt"><input type="radio" name="D12" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Giữ nguyên Combo 3tr không đổi món lẻ; khách dị ứng/ăn chay đặt món riêng hoặc tự mang đồ không phụ thu.</span></label><label class="opt"><input type="radio" name="D12" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Đổi ngang món tương đương giá trị trong Combo 3tr nếu báo rõ trước ≥24h.</span></label></div>
+          <input class="note" type="text" id="note-D12" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D15" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D15</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 31 câu · 29 nhân vật</span>
+          </div>
+          <h3>Phương án dự phòng khi cúp điện hoặc yếu nước giữa đêm trên đỉnh</h3>
+          <p class="qtext">Nếu mưa gió trên đỉnh làm cúp điện hoặc yếu nước giữa đêm thì Sky-View có đèn tích điện, máy phát hay bồn dự trữ không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-13):</strong> "Đêm trên đỉnh núi lỡ mưa gió lớn làm cúp điện hay yếu nước thì nhà có bé 3 tuổi xoay xở sao em, bên mình có đèn sạc hay nước dự trữ không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D15" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Có đèn tích điện chiếu sáng và bồn nước dự trữ cho sinh hoạt cơ bản; nhân sự trực 24/24 hỗ trợ ngay qua Hotline 0909.371.371.</span></label><label class="opt"><input type="radio" name="D15" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Có máy phát điện dự phòng cho nhà gỗ và đèn chung khu bãi/WC.</span></label><label class="opt"><input type="radio" name="D15" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Báo trung thực là sự cố bất khả kháng vùng đồi núi, nhân sự hỗ trợ tối đa đèn sạc và nước dự trữ tại chỗ.</span></label></div>
+          <input class="note" type="text" id="note-D15" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D17" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D17</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 45 câu · 45 nhân vật</span>
+          </div>
+          <h3>Đồ vệ sinh cá nhân trong phòng &amp; khi thuê lều 300k–350k</h3>
+          <p class="qtext">Thuê lều trọn gói 300k–350k hoặc phòng 500k–800k đã có khăn tắm, bàn chải, dép và đèn lều chưa?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-17):</strong> "Ở Phòng WC trong 800k bên em đã có sẵn khăn tắm, bàn chải đánh răng với dép đi trong phòng chưa hay vợ chồng chị phải tự chuẩn bị từ nhà?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D17" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Các hạng phòng có đồ vệ sinh cơ bản (Phòng WC ngoài lưu ý không có ấm siêu tốc &amp; máy sấy tóc); lều trọn gói gồm đủ chăn, nệm, gối — khách lều nên tự mang khăn cá nhân, bàn chải, áo ấm và đèn pin nhỏ.</span></label><label class="opt"><input type="radio" name="D17" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Cả phòng lẫn lều đều phát đủ khăn tắm, bàn chải, kem đánh răng và đèn sạc lều.</span></label><label class="opt"><input type="radio" name="D17" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ hạng phòng có đồ cá nhân; khách lều và bãi tự chuẩn bị 100% đồ cá nhân.</span></label></div>
+          <input class="note" type="text" id="note-D17" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D35" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D35</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 39 câu · 36 nhân vật</span>
+          </div>
+          <h3>Ranh giới đặc quyền giữa Khách bãi 0đ với Nguyên căn, Ban công &amp; Bãi 100k</h3>
+          <p class="qtext">Khách khu tự túc 0đ có được lên ban công Nguyên căn chụp hình, dùng bàn ghế bãi 100k hay cắm sạc ké ở khu pha chế không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-10):</strong> "Sáng sớm dậy săn mây anh từ bãi 0đ chạy lên ban công nhà gỗ Nguyên căn đứng chụp vài tấm view từ trên cao rồi xuống liền có được không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D35" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Tôn trọng tuyệt đối không gian riêng của Nguyên căn và khu phòng ngủ (khách 0đ không lên ban công Nguyên căn); bãi 0đ tự túc đồ riêng và đi WC khu pha chế miễn phí (tắm nóng 50k/người).</span></label><label class="opt"><input type="radio" name="D35" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Cho phép khách 0đ ghé khu pha chế mua nước và sạc điện thoại nhẹ nếu còn chỗ.</span></label><label class="opt"><input type="radio" name="D35" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Phân khu rõ ràng bằng biển báo ngay khi check-in để tránh xung đột khách phòng và khách bãi.</span></label></div>
+          <input class="note" type="text" id="note-D35" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D05" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D05</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 30 câu · 30 nhân vật</span>
+          </div>
+          <h3>Điểm gửi xe ô tô cá nhân dưới chân dốc khi thuê taxi 200k–250k lên đỉnh</h3>
+          <p class="qtext">Khách đi sedan gầm thấp không tự lái lên đỉnh mà gọi taxi 200k–250k thì gửi xe cá nhân ở đâu dưới chân dốc, có an toàn không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-06):</strong> "Con trai cô lái xe nhà từ dưới quê lên nhưng chưa chạy đường đồi dốc bao giờ, muốn gửi xe ở dưới chân dốc rồi thuê taxi lên cho an toàn thì gửi xe ở đâu hả cháu?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D05" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Khi khách gọi Hotline 0909.371.371 đặt taxi, Anh Công và tài xế sẽ chỉ điểm gửi xe an toàn quen thuộc dưới chân dốc (phí gửi bãi khách tự trả nếu có).</span></label><label class="opt"><input type="radio" name="D05" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Sky-View có điểm gửi xe liên kết miễn phí dưới chân dốc cho khách lưu trú gọi taxi.</span></label><label class="opt"><input type="radio" name="D05" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Khách gửi xe tại bãi giữ xe trung tâm Bảo Lộc rồi đi taxi lên đỉnh.</span></label></div>
+          <input class="note" type="text" id="note-D05" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D42" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D42</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 36 câu · 29 nhân vật</span>
+          </div>
+          <h3>Xe đoàn 16–29–45 chỗ, đoàn Mô tô PKL &amp; thuê xe máy (bằng lái IDP)</h3>
+          <p class="qtext">Xe 16–29 chỗ đậu đâu trung chuyển? Đoàn PKL có quy định giờ không nẹt pô? Khách muốn thuê xe máy ở Bảo Lộc hoặc khách Tây cần bằng lái IDP thì sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A004-08):</strong> "Cuối tuần này anh định rủ thêm 5–6 anh em trong hội mô tô PKL chạy lên bãi 0đ cắm trại chung, bên em có lưu ý gì cho đoàn xe máy phân khối lớn không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D42" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Xe 16–29–45 chỗ không chạy thẳng lên đỉnh dốc — đậu dưới chân dốc và gọi Hotline 0909.371.371 đặt trước nhiều xe trung chuyển; đoàn PKL tắt máy gọn/không nẹt pô từ 21h–7h; không tự cho thuê xe máy trên đỉnh (khách Tây cần bằng lái quốc tế IDP hợp lệ, xe tay ga yếu/chở nặng không khuyến khích tự chạy dốc).</span></label><label class="opt"><input type="radio" name="D42" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Xe 16 chỗ tay lái địa phương có thể cân nhắc khi trời nắng ráo nếu Anh Công duyệt.</span></label><label class="opt"><input type="radio" name="D42" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Hỗ trợ giới thiệu địa chỉ thuê xe máy số uy tín dưới trung tâm Bảo Lộc khi khách cần.</span></label></div>
+          <input class="note" type="text" id="note-D42" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D44" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D44</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 27 câu · 22 nhân vật</span>
+          </div>
+          <h3>Tiếp cận cho người lớn tuổi 65+, khớp gối, mẹ bầu &amp; khách không rành chuyển khoản/Maps</h3>
+          <p class="qtext">Nhà có ông bà 70 tuổi đau khớp gối, mẹ bầu hoặc xe đẩy em bé có tiện đi lại trên đỉnh không? Khách lớn tuổi không rành chuyển khoản/Maps hỗ trợ thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-16):</strong> "Bé nhỏ 3 tuổi nhà chị đi bộ xa hay mỏi chân nên chị định mang xe đẩy gấp gọn, đường vào khu Nguyên căn trên đồi có dễ đẩy xe đẩy không em?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D44" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Tư vấn trung thực đặc thù địa hình đồi dốc có sương ẩm dễ trơn buổi tối; khuyên chọn Nguyên căn hoặc Phòng WC trong để có WC khép kín không phải đi bộ ra ngoài ban đêm (khuyên mẹ bầu gần sinh hoặc người bệnh nền nặng cân nhắc kỹ); khách lớn tuổi không rành Zalo/Maps hướng dẫn gọi trực tiếp Hotline 0909.371.371.</span></label><label class="opt"><input type="radio" name="D44" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Lối đi khu phòng gỗ bằng phẳng, có đèn sáng ban đêm nên người lớn tuổi và xe đẩy đi lại thuận tiện.</span></label><label class="opt"><input type="radio" name="D44" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chỉ khuyến khích người lớn tuổi ở Nguyên căn, không nên ngủ lều do lạnh đêm.</span></label></div>
+          <input class="note" type="text" id="note-D44" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D18" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D18</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 40 câu · 28 nhân vật</span>
+          </div>
+          <h3>Sơ cứu y tế khẩn cấp ban đêm &amp; tuyệt đối không kê đơn thuốc</h3>
+          <p class="qtext">Nếu đêm khuya trên đỉnh có khách khó thở, rắn cắn, trượt ngã hoặc ngộ độc thì xử lý ra sao và có tủ thuốc sơ cứu không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A002-14):</strong> "Chị hỏi phòng xa thôi, nhỡ nửa đêm bé nhỏ bị sốt cao hay trượt ngã trầy xước trên đồi thì bên em có sẵn thuốc hạ sốt hay hỗ trợ đi bệnh viện thế nào?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D18" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Ca khẩn cấp hô ngay 115 + gọi khẩn Hotline trực 24/24 0909.371.371 để nhân sự trên đỉnh ra hỗ trợ đưa đi viện lập tức; tuyệt đối không tự tư vấn kê đơn/liều thuốc uống (chỉ có bông băng/sát trùng cơ bản, khách bệnh nền tự mang thuốc đặc trị).</span></label><label class="opt"><input type="radio" name="D18" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Chỉ hỗ trợ gọi 115 và đưa xuống chân dốc, không cấp phát bất kỳ thuốc uống nào.</span></label><label class="opt"><input type="radio" name="D18" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Luôn lưu ý trước cho khách có bệnh nền nặng vì đỉnh đồi cách bệnh viện trung tâm một quãng.</span></label></div>
+          <input class="note" type="text" id="note-D18" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D19" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D19</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 12 câu · 8 nhân vật</span>
+          </div>
+          <h3>Khách dưới 18 tuổi đi cùng gia đình vs tự đi nhóm bạn học sinh</h3>
+          <p class="qtext">Học sinh 16–17 tuổi đi cùng bố mẹ vs tự rủ nhau thuê lều không có người lớn đi kèm thì nhận hay từ chối?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A035-09):</strong> "Chết rồi trong 9 đứa tụi em có em gái họ của 1 bạn mới 17 tuổi đi chung, mà mấy đứa còn lại đều 19 tuổi hết rồi thì bạn 17 tuổi đó có được ở lều chung không ạ?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D19" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Đi cùng bố mẹ/người giám hộ hợp pháp thì đón bình thường; tự đi không có người giám hộ thì nhân viên không tự nhận, chuyển trực tiếp Anh Công xem xét từng ca.</span></label><label class="opt"><input type="radio" name="D19" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Từ chối tuyệt đối 100% mọi trường hợp dưới 18 tuổi tự đặt không có người giám hộ đi cùng.</span></label><label class="opt"><input type="radio" name="D19" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chấp nhận nếu có thành viên ≥18 tuổi đi cùng đứng tên CCCD chịu trách nhiệm (Anh Công duyệt).</span></label></div>
+          <input class="note" type="text" id="note-D19" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D20" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D20</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 26 câu · 22 nhân vật</span>
+          </div>
+          <h3>Bay Flycam cá nhân &amp; ekip chụp ảnh cưới / quay thương mại</h3>
+          <p class="qtext">Khách lưu trú muốn bay Flycam săn mây hoặc dẫn ekip 4–6 người chụp ảnh cưới/lookbook ban ngày thì quy định sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A009-01):</strong> "Chào bạn, mình là Phương Vy chuyên làm TikTok và vlog săn mây. Mình đặt lưu trú tại Sky-View rồi sáng sớm bay Flycam cá nhân quay biển mây có được phép không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D20" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Khách lưu trú được bay Flycam cá nhân (giữ khoảng cách tôn trọng riêng tư khu phòng/lều khách khác); riêng ekip chụp ảnh cưới/thương mại đông người chuyển Anh Công duyệt lịch &amp; báo phí.</span></label><label class="opt"><input type="radio" name="D20" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Cấm hoàn toàn bay Flycam trong khuôn viên để bảo vệ sự riêng tư.</span></label><label class="opt"><input type="radio" name="D20" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Miễn phí chụp ảnh cưới nếu ekip có đặt ít nhất 1 Nguyên căn lưu trú.</span></label></div>
+          <input class="note" type="text" id="note-D20" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D21" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D21</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 25 câu · 21 nhân vật</span>
+          </div>
+          <h3>Trang trí sinh nhật / cầu hôn &amp; đốt lửa trại nhỏ ngoài bãi</h3>
+          <p class="qtext">Khách muốn trang trí sinh nhật nhẹ, đặt hộ bánh kem hoặc đốt lửa trại nhỏ buổi tối ngoài bãi thì có hỗ trợ không?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-05):</strong> "Chị muốn nhờ bên em trang trí kỷ niệm ngày cưới nhẹ nhàng trong phòng và chuẩn bị thêm pháo sáng cầm tay tối ra sân chụp hình cho lãng mạn được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D21" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Cấm tuyệt đối mọi loại pháo (pháo nổ, pháo sáng, pháo hoa Z121), đèn trời và đốt lửa gần lều/phòng gỗ; mọi yêu cầu trang trí nhẹ hoặc lửa trại ở vị trí an toàn chuyển Anh Công duyệt và báo phí.</span></label><label class="opt"><input type="radio" name="D21" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Được tự trang trí nhẹ không đóng đinh hay làm bong sơn; cấm hoàn toàn đốt lửa trại ngoài trời khi gió lớn.</span></label><label class="opt"><input type="radio" name="D21" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Hỗ trợ đặt hộ bánh kem và setup bàn BBQ sinh nhật đơn giản nếu báo trước ≥24h (tính theo chi phí thực tế).</span></label></div>
+          <input class="note" type="text" id="note-D21" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D22" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D22</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 26 câu · 20 nhân vật</span>
+          </div>
+          <h3>Hỗ trợ khách để quên đồ sau khi check-out</h3>
+          <p class="qtext">Khách về tới TP.HCM mới nhớ để quên sạc, áo khoác hay giấy tờ trên đỉnh thì Sky-View giữ và gửi lại ra sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-20):</strong> "Anh nhà chị hay đãng trí để quên đồ sạc hay mắt kính ở phòng lắm, lỡ check-out về tới Sài Gòn mới nhớ thì bên em có hỗ trợ gửi lại không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D22" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Nhân sự kiểm tra phòng/lều, chụp ảnh xác nhận giữ giúp và gửi nhà xe hoặc chuyển phát nhanh về địa chỉ khách (khách thanh toán cước vận chuyển).</span></label><label class="opt"><input type="radio" name="D22" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Giữ đồ thất lạc tối đa 30 ngày tại khu pha chế, gửi chuyển phát nhanh người nhận trả cước.</span></label><label class="opt"><input type="radio" name="D22" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Giữ giúp và mời khách gọi Hotline 0909.371.371 thống nhất cách nhận lại.</span></label></div>
+          <input class="note" type="text" id="note-D22" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D23" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D23</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 36 câu · 35 nhân vật</span>
+          </div>
+          <h3>Mức độ riêng tư khi thuê lẻ 1 Phòng WC trong (800k) vs Nguyên căn (1,5tr)</h3>
+          <p class="qtext">Thuê lẻ 1 Phòng WC trong 800k thì cửa phòng có khóa riêng không và không gian phòng khách/bếp/ban công dùng chung ra sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A001-03):</strong> "Nếu vợ chồng chị thuê lẻ 1 Phòng WC trong 800k thì cửa phòng có khóa riêng không, còn ban công với phòng khách bên ngoài có phải dùng chung với khách phòng kế bên không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D23" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Mỗi Phòng WC trong lẻ đều có cửa khóa phòng ngủ và WC khép kín riêng, chỉ dùng chung phòng khách, bếp và ban công giữa 2 phòng; nếu muốn riêng tư hoàn toàn khuyên chọn Nguyên căn 1,5tr/đêm.</span></label><label class="opt"><input type="radio" name="D23" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Nếu phòng còn lại hôm đó trống thì khách thuê lẻ vẫn sinh hoạt thoải mái ngoài phòng khách/ban công.</span></label><label class="opt"><input type="radio" name="D23" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Bắt buộc nhắc rõ việc dùng chung phòng khách/bếp/ban công trước khi khách chuyển cọc.</span></label></div>
+          <input class="note" type="text" id="note-D23" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D24" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D24</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 11 câu · 6 nhân vật</span>
+          </div>
+          <h3>Xử lý ép giảm giá, dọa đánh 1 sao &amp; bẫy khiếu nại căng thẳng</h3>
+          <p class="qtext">Khách ép giảm giá sâu, dọa bóc phốt TikTok hoặc đánh 1 sao Google Maps đòi hoàn cọc sai luật thì xử lý đến đâu?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A010-19):</strong> "Ngân sách HR duyệt đợt này khá căng, em giảm thẳng 20% tổng hóa đơn lưu trú với tiệc BBQ đi thì anh chốt ngay, không là anh chuyển cả 32 người sang khu khác ở Bảo Lộc đó."</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D24" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Giữ thái độ bình tĩnh, lễ phép, không đôi co, không tự phá giá hay hoàn sai quy định (và không nhận là AI), ghi nhận đầy đủ rồi chuyển ngay Anh Công trực tiếp trao đổi giải quyết.</span></label><label class="opt"><input type="radio" name="D24" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Nhắc gọn quy định công khai 1 lần rồi mời vào nhóm cùng Anh Công và gửi Hotline 0909.371.371.</span></label><label class="opt"><input type="radio" name="D24" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Ngưng tranh luận qua tin nhắn, chuyển Anh Công gọi điện xử lý trực tiếp.</span></label></div>
+          <input class="note" type="text" id="note-D24" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D46" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D46</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 86 câu · 72 nhân vật</span>
+          </div>
+          <h3>Khách quên CCCD bản cứng, chỉ có ảnh chụp / VNeID mức 1 hoặc đòi né khai báo tạm trú</h3>
+          <p class="qtext">Khách lên đỉnh mới bảo quên CCCD (chỉ có ảnh chụp/bằng lái), khách bãi 0đ không chịu trình CCCD hoặc khách &#x27;kín đáo&#x27; đòi không khai báo tạm trú thì xử lý sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-14):</strong> "Cả nhà 7 người lên nhận phòng có cần đem hết CCCD bản cứng của từng người không cháu? Có đứa cháu chỉ cài VNeID trên điện thoại thì dùng được không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D46" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Bắt buộc 100% xuất trình CCCD bản gốc, VNeID định danh mức 2 hoặc Hộ chiếu hợp lệ (kể cả bãi 0đ) để khai báo tạm trú, chụp xong trả bản gốc ngay; kiên quyết từ chối mọi yêu cầu né khai báo hoặc xóa lịch sử; ca quên giấy tờ bất khả kháng chuyển Anh Công xử lý đúng luật công an địa phương.</span></label><label class="opt"><input type="radio" name="D46" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Từ chối nhận lưu trú (không hoàn cọc) nếu không có CCCD gốc, VNeID mức 2 hoặc Hộ chiếu.</span></label><label class="opt"><input type="radio" name="D46" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Chấp nhận tạm VNeID mức 2 hoặc bằng lái kèm xác minh công an xã (Anh Công quyết định).</span></label></div>
+          <input class="note" type="text" id="note-D46" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D47" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D47</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 38 câu · 21 nhân vật</span>
+          </div>
+          <h3>Chất cấm (bóng cười/shisha/cần sa), cờ bạc ăn tiền, gây rối &amp; Chó dữ (Pitbull/Becgie) / bò sát</h3>
+          <p class="qtext">Khách mang bóng cười/chất cấm, tổ chức đánh bài ăn tiền, say xỉn quậy phá không tắt loa sau 22h, hoặc đòi thả rông Pitbull/Becgie hay mang trăn cảnh thì xử lý thế nào?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A006-05):</strong> "Trong nhóm hội thú cưng của chị còn có anh kia nuôi chó Pitbull muốn thả rông chạy sân đồi với một bạn nuôi trăn cảnh nhỏ định mang theo chụp hình, bên em có cho vào không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D47" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Cấm tuyệt đối chất cấm, bóng cười, cờ bạc ăn tiền và hành vi gây rối (có quyền từ chối phục vụ không hoàn tiền và báo cơ quan chức năng); cấm tuyệt đối thả rông chó dữ (Pitbull/Becgie/Rottweiler) và cấm mang trăn/rắn/bò sát vào khu lưu trú, chủ thú cưng chịu 100% trách nhiệm bồi thường nếu xảy ra sự cố.</span></label><label class="opt"><input type="radio" name="D47" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Từ chối nhận ngay từ bước tư vấn mọi giống chó chiến (Pitbull, Rottweiler, Becgie) và bò sát.</span></label><label class="opt"><input type="radio" name="D47" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Yêu cầu ký cam kết an toàn lúc check-in và chuyển Anh Công duyệt trước với các giống chó lớn.</span></label></div>
+          <input class="note" type="text" id="note-D47" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D48" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D48</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 22 câu · 18 nhân vật</span>
+          </div>
+          <h3>Kịch bản khi khách chủ động nhắn hỏi vì sao gọi thoại / video call Zalo 0384.219.992 không nghe máy</h3>
+          <p class="qtext">Khi chỉ thấy thẻ cuộc gọi nhỡ Zalo thì KHÔNG tự nhắn giải thích (tuân thủ tuyệt đối Điều 28 mục 5). Chỉ khi khách chủ động nhắn chữ hỏi vì sao gọi Zalo không thấy bắt máy thì phản hồi ra sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-05):</strong> "Nãy cô lỡ bấm gọi điện qua Zalo số 0384.219.992 định hỏi xem phòng mà chuông đổ không thấy ai nghe máy cả cháu ơi?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D48" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> KHÔNG tự nhắn khi chỉ thấy thẻ cuộc gọi nhỡ (Điều 28.5); chỉ khi khách nhắn chữ hỏi mới trả lời tự nhiên (đang dở tay hỗ trợ khách trên đồi nên chưa kịp nghe máy — không viện cớ do kết nối vì Q52:A đã chốt 4G rất mạnh) và mời gọi thẳng Hotline thoại 0909.371.371 hoặc nhắn ngày đi và số người tại Zalo để em gửi ảnh và báo giá liền.</span></label><label class="opt"><input type="radio" name="D48" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Khi khách nhắn hỏi vì sao gọi nhỡ, báo chuyển Anh Công gọi lại từ Hotline 0909.371.371 trong ít phút.</span></label><label class="opt"><input type="radio" name="D48" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Khi khách nhắn hỏi, nhắn xin lỗi gọn và chỉ tư vấn bằng tin nhắn chữ qua Zalo 0384.219.992.</span></label></div>
+          <input class="note" type="text" id="note-D48" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D49" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D49</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 19 câu · 15 nhân vật</span>
+          </div>
+          <h3>Đặt hộ (tặng bố mẹ / đặt cho sếp) yêu cầu GIẤU GIÁ TUYỆT ĐỐI</h3>
+          <p class="qtext">Khách đặt phòng tặng bố mẹ hoặc đặt cho sếp, yêu cầu giữ bí mật giá tiền và không cho người ở tự đổi lịch thì xử lý sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A003-19):</strong> "Đợt tới kỷ niệm ngày cưới của hai đứa con, cô tính đặt tặng tụi nó một đêm trên đỉnh nhưng muốn giữ bí mật giá tiền để tụi nó đỡ ngại, bên cháu có hỗ trợ giấu giá không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D49" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Đánh dấu đơn giấu giá, tuyệt đối không gửi bảng giá/phiếu thu có tiền cho người được tặng hay nhắc giá lúc check-in; mọi thay đổi lịch chỉ xác nhận qua đúng SĐT/Zalo người đặt cọc.</span></label><label class="opt"><input type="radio" name="D49" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Chỉ làm việc giá cả qua tin nhắn riêng 1:1 với người đặt, tách biệt hoàn toàn với người nhận phòng.</span></label><label class="opt"><input type="radio" name="D49" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Ghi chú riêng cho Anh Công và lễ tân trực ca đón khách biết trước ngày check-in.</span></label></div>
+          <input class="note" type="text" id="note-D49" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D50" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D50</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 16 câu · 7 nhân vật</span>
+          </div>
+          <h3>Hợp tác KOL/KOC barter, Đại lý/Sales tour xin hoa hồng, Gift Voucher &amp; Spam B2B</h3>
+          <p class="qtext">TikToker/KOC xin ở miễn phí đổi bài review, Sales tour xin chiết khấu hoa hồng, khách hỏi mua Gift Voucher hoặc đối tác B2B nhắn chào hàng thì xử lý sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A009-03):</strong> "Kênh TikTok du lịch của mình có hơn 120k follow chuyên review homestay săn mây. Bên bạn có nhận hợp tác barter tặng 1 đêm phòng đổi 2 video review lên kênh không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D50" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Không tự hứa miễn phí hay chiết khấu hoa hồng; với KOC/Đại lý xin link kênh, số lượng dự kiến và đề xuất hợp tác rồi chuyển Anh Công xem xét; hỏi mua Voucher chuyển Anh Công chốt; tin nhắn spam/chào hàng B2B từ chối lịch sự ngắn gọn.</span></label><label class="opt"><input type="radio" name="D50" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Áp dụng chiết khấu chuẩn 10% cho đại lý du lịch có hợp đồng ký trực tiếp với Anh Công.</span></label><label class="opt"><input type="radio" name="D50" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Hiện chưa mở chương trình tài trợ KOC hay đại lý, cảm ơn và lưu thông tin.</span></label></div>
+          <input class="note" type="text" id="note-D50" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+        <div class="card" id="card-D51" data-group="NHOM_B_CHUAN_NGANH">
+          <div class="card-head">
+            <span class="qid">D51</span>
+            <span class="tag-b">NHÓM B · CHUẨN NGÀNH ★</span>
+            <span class="cov">Phủ 39 câu · 30 nhân vật</span>
+          </div>
+          <h3>Khách toxic quấy rối nhân viên &amp; đòi hoàn tiền vì chuyến trước mưa không có mây</h3>
+          <p class="qtext">Gặp khách chửi thề/cợt nhả quấy rối nhân viên hoặc khách cũ đòi giảm 50%/hoàn tiền vì lần trước lên gặp mưa không thấy biển mây thì xử lý sao?</p>
+          <div class="sample"><strong>Ví dụ khách hỏi (A009-04):</strong> "Mình lên chủ yếu để quay thước phim biển mây, bên bạn có chắc chắn 100% sáng hôm mình lên có mây không? Nếu lỡ dính mưa mù không thấy mây thì có được giảm tiền phòng không?"</div>
+          <div class="opts"><label class="opt"><input type="radio" name="D51" value="A" checked onchange="updateProgress()"><span><strong>[A]</strong> <span class="rec">★ Khuyên dùng</span> Với tin nhắn quấy rối/chửi thề: nhắc ranh giới lịch sự 1 lần rồi ngưng phản hồi và báo Anh Công; với việc thời tiết không có mây: giải thích nhẹ mây là hiện tượng thiên nhiên không ai cam kết 100% được, không hoàn tiền/giảm sâu tự ý và chuyển Anh Công trao đổi thiện chí nếu khách chưa hài lòng.</span></label><label class="opt"><input type="radio" name="D51" value="B" onchange="updateProgress()"><span><strong>[B]</strong> Tặng 1 phần nước cà phê tri ân cho khách quay lại lần 2 (nếu Anh Công duyệt), tuyệt đối không giảm 50%.</span></label><label class="opt"><input type="radio" name="D51" value="C" onchange="updateProgress()"><span><strong>[C]</strong> Luôn nói rõ từ đầu lúc tư vấn rằng biển mây phụ thuộc thời tiết tự nhiên.</span></label></div>
+          <input class="note" type="text" id="note-D51" placeholder="Ghi chú riêng của Anh Công (nếu khác A/B/C)..." oninput="updateProgress()">
+        </div>
+
+  <div class="sec-head done">
+    <h2>✅ 4 MỤC ĐÃ CHỐT TRONG 72 CÂU GỐC — ĐÃ ĐỒNG BỘ 100%, KHÔNG HỎI LẠI ANH CÔNG</h2>
+    <p>Các mục D02 (Q38:C không giữ chỗ không cọc), D04 (Q44:A/Q45:A biểu phí nhận sớm/trả trễ), D06 (Q67:C khách quốc tế chuyển 1:1 Anh Công bước thanh toán) và D14 (Q52:A Wi-Fi tốc độ cao + 4G mạnh) đã bám đúng 100% đáp án đã duyệt.</p>
+  </div>
+  
+            <div class="card card-done" id="card-D02" data-group="DA_CHOT_72_CAU">
+              <div class="card-head">
+                <span class="qid">D02</span>
+                <span class="tag-done">✅ ĐÃ CHỐT TRONG 72 CÂU (Q38:C) · KHÔNG HỎI LẠI</span>
+                <span class="cov">Phủ 27 câu · 27 nhân vật</span>
+              </div>
+              <h3>Giữ lịch &amp; điều kiện khóa phòng/lều (Đã chốt theo Q38:C)</h3>
+              <p class="qtext">Q38:C đã chốt: mọi đơn đặt phòng/lều đều bắt buộc chuyển cọc trước vào MB Bank 456190898 mới khóa lịch trên App Booking (KHÔNG giữ chỗ miệng / không giữ tạm không cọc).</p>
+              <div class="sample"><strong>Đáp án chuẩn đang áp dụng:</strong> Dạ bên em không giữ lịch tạm không cọc ạ, phòng hay lều chỉ được khóa lịch chính thức sau khi bên em nhận cọc (30% phòng/lều/bãi, 50% đồ ăn) vào MB Bank 456190898 và xác nhận cho mình. Khi nào mình chốt đi thì nhắn em kiểm tra chỗ trống lại liền nha.</div>
+            </div>
+
+            <div class="card card-done" id="card-D04" data-group="DA_CHOT_72_CAU">
+              <div class="card-head">
+                <span class="qid">D04</span>
+                <span class="tag-done">✅ ĐÃ CHỐT TRONG 72 CÂU (Q44:A &amp; Q45:A) · KHÔNG HỎI LẠI</span>
+                <span class="cov">Phủ 55 câu · 52 nhân vật</span>
+              </div>
+              <h3>Biểu phí nhận phòng sớm trước 14h &amp; trả phòng trễ sau 12h (Đã chốt theo Q44:A / Q45:A)</h3>
+              <p class="qtext">Q44:A &amp; Q45:A đã chốt biểu phí cụ thể khi trống lịch: tới sớm gửi đồ &amp; ngồi khu pha chế miễn phí, nhận sớm 10h–11h miễn phí, 5h–9h +30%–50%; trả trễ 1h miễn phí, tới 15h +30%, tới 18h +50%, sau 18h +100%.</p>
+              <div class="sample"><strong>Đáp án chuẩn đang áp dụng:</strong> Dạ giờ nhận phòng chuẩn là 14h00 và trả phòng 11h00–12h00 ạ. Mình tới sớm được gửi đồ và ngồi khu pha chế uống cà phê ngắm mây miễn phí; nếu trống lịch thì nhận sớm 10h–11h miễn phí, sớm 5h–9h phụ thu 30%–50%, còn trả trễ 1 tiếng miễn phí, tới 15h phụ thu 30%, tới 18h phụ thu 50% và sau 18h tính 1 đêm mới nha.</div>
+            </div>
+
+            <div class="card card-done" id="card-D06" data-group="DA_CHOT_72_CAU">
+              <div class="card-head">
+                <span class="qid">D06</span>
+                <span class="tag-done">✅ ĐÃ CHỐT TRONG 72 CÂU (Q67:C) · KHÔNG HỎI LẠI</span>
+                <span class="cov">Phủ 24 câu · 24 nhân vật</span>
+              </div>
+              <h3>Thanh toán &amp; đặt cọc cho khách nước ngoài (Đã chốt theo Q67:C)</h3>
+              <p class="qtext">Q67:C đã chốt: mọi ca khách quốc tế AI tư vấn giá/phòng tự động bằng ngôn ngữ của khách (kèm giá VND), đến bước đặt cọc/thanh toán thì báo 1:1 trực tiếp cho Anh Công xử lý.</p>
+              <div class="sample"><strong>Đáp án chuẩn đang áp dụng:</strong> Dạ với khách ở nước ngoài chưa có tài khoản ngân hàng Việt Nam, bên em vẫn tư vấn đầy đủ hạng phòng, lều và mức giá VND (cọc 30% phòng/lều/bãi, 50% đồ ăn, không giữ lịch không cọc), còn đến bước đặt cọc thanh toán thì em chuyển thẳng 1:1 để Anh Công chủ khu hỗ trợ phương thức tiện nhất cho mình nha.</div>
+            </div>
+
+            <div class="card card-done" id="card-D14" data-group="DA_CHOT_72_CAU">
+              <div class="card-head">
+                <span class="qid">D14</span>
+                <span class="tag-done">✅ ĐÃ CHỐT TRONG 72 CÂU (Q52:A &amp; Q27:A) · KHÔNG HỎI LẠI</span>
+                <span class="cov">Phủ 63 câu · 56 nhân vật</span>
+              </div>
+              <h3>Wi-Fi tốc độ cao, sóng 4G &amp; ổ cắm điện ngoài bãi (Đã chốt theo Q52:A / Q27:A)</h3>
+              <p class="qtext">Q52:A &amp; Q27:A đã chốt: Wi-Fi tốc độ cao phủ mạnh toàn bộ khu phòng &amp; khu pha chế, ngoài bãi lều có Wi-Fi khu gần nhà gỗ &amp; sóng 4G Viettel/Vina/Mobi rất mạnh; sạc điện thoại tại khu pha chế miễn phí, không dùng thiết bị công suất lớn ngoài bãi.</p>
+              <div class="sample"><strong>Đáp án chuẩn đang áp dụng:</strong> Dạ Wi-Fi tốc độ cao bên em phủ mạnh toàn bộ khu phòng và khu pha chế, ngoài bãi lều khu gần nhà gỗ cũng có Wi-Fi và sóng 4G Viettel, Vina, Mobi rất mạnh ạ. Mình làm việc hay gọi họp online bình thường (ưu tiên ngồi khu phòng hoặc khu pha chế gần bộ phát cho ổn định nhất), còn sạc điện thoại miễn phí tại khu pha chế và lưu ý không cắm bếp điện công suất lớn ngoài bãi nha.</div>
+            </div>
+</div>
+
+<div class="modal" id="outModal">
+  <div class="modal-box">
+    <h3 style="margin:0;">📋 Mã chốt 52 điểm mù V3 gửi Zalo cho anh Thiện</h3>
+    <textarea id="outText" readonly></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-soft" onclick="document.getElementById('outModal').classList.remove('open')">Đóng</button>
+      <button class="btn btn-brand" onclick="copyOut()">Sao chép ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_IDS = ["D01", "D03", "D05", "D07", "D08", "D09", "D10", "D11", "D12", "D13", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D45", "D46", "D47", "D48", "D49", "D50", "D51", "D52"];
+const NHOM_A = ["D01", "D13", "D16", "D26", "D30", "D32", "D33", "D34", "D36", "D37", "D38", "D39", "D40", "D41", "D43", "D45", "D52"];
+const NHOM_B = ["D03", "D05", "D07", "D08", "D09", "D10", "D11", "D12", "D15", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D27", "D28", "D29", "D31", "D35", "D42", "D44", "D46", "D47", "D48", "D49", "D50", "D51"];
+function updateProgress() {
+  let cntA = 0, cntB = 0;
+  for (const id of NHOM_A) if (document.querySelector('input[name="' + id + '"]:checked')) cntA++;
+  for (const id of NHOM_B) if (document.querySelector('input[name="' + id + '"]:checked')) cntB++;
+  document.getElementById('progText').textContent = 'Đã chọn: ' + (cntA + cntB) + ' / ' + ALL_IDS.length;
+  document.getElementById('progDetail').textContent = '(Nhóm A: ' + cntA + '/' + NHOM_A.length + ' · Nhóm B: ' + cntB + '/' + NHOM_B.length + ')';
+}
+function selectGroupBRecommended() {
+  for (const id of NHOM_B) {
+    const el = document.querySelector('input[name="' + id + '"][value="A"]');
+    if (el) el.checked = true;
+  }
+  updateProgress();
+}
+function selectAllRecommended() {
+  if (!confirm('Xác nhận tích phương án ★ Khuyên dùng (A) cho cả ' + NHOM_A.length + ' câu Nhóm A lẫn ' + NHOM_B.length + ' câu Nhóm B?')) return;
+  for (const id of ALL_IDS) {
+    const el = document.querySelector('input[name="' + id + '"][value="A"]');
+    if (el) el.checked = true;
+  }
+  updateProgress();
+}
+function exportZalo() {
+  const missingA = NHOM_A.filter((id) => !document.querySelector('input[name="' + id + '"]:checked'));
+  if (missingA.length > 0) {
+    const goOn = confirm('Nhóm A còn ' + missingA.length + ' câu chưa chọn (' + missingA.join(', ') + '). Anh Công vẫn muốn xuất mã tạm thời không?');
+    if (!goOn) {
+      document.getElementById('card-' + missingA[0])?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  }
+  const parts = [];
+  const notes = [];
+  for (const id of ALL_IDS) {
+    const el = document.querySelector('input[name="' + id + '"]:checked');
+    parts.push(id + ':' + (el ? el.value : '-'));
+    const nv = (document.getElementById('note-' + id)?.value || '').trim();
+    if (nv) notes.push(id + ': ' + nv);
+  }
+  let out = '=== ANH CÔNG CHỐT 52 ĐIỂM MÙ V3 — SKY-VIEW (D01–D52) ===\n';
+  for (let i = 0; i < parts.length; i += 6) {
+    out += parts.slice(i, i + 6).join(' | ') + '\n';
+  }
+  if (notes.length) {
+    out += '--- GHI CHÚ RIÊNG CỦA ANH CÔNG ---\n' + notes.join('\n') + '\n';
+  }
+  document.getElementById('outText').value = out;
+  document.getElementById('outModal').classList.add('open');
+}
+function copyOut() {
+  const ta = document.getElementById('outText');
+  ta.select();
+  navigator.clipboard?.writeText(ta.value);
+  alert('Đã sao chép! Anh Công dán thẳng vào Zalo gửi anh Thiện nhé.');
+}
+updateProgress();
+</script>
+</body>
+</html>
