@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bảng Duyệt 72 Mục — Kính gửi Anh Công (Sky-View Camping &amp; Homestay)</title>
+<style>
+  :root {
+    --bg:#f4f7f5; --surface:#fff; --line:#dce4df; --ink:#17221c; --muted:#5a6b61;
+    --pine:#164a35; --pine-soft:#e8f3ee; --amber:#b45309; --amber-bg:#fffbeb; --amber-bd:#f59e0b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar {
+    position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .bar-title { font-weight:700; font-size:14px; color:var(--pine); }
+  .bar-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  button, a.btn-link {
+    cursor:pointer; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+    padding:8px 13px; border-radius:9px; font-weight:600; font-size:13px; font-family:inherit;
+  }
+  button.zalo { background:#0068ff; color:#fff; border-color:#0068ff; }
+  .wrap { max-width:1060px; margin:18px auto 80px; padding:0 14px; }
+  .hero { background:linear-gradient(135deg,#103827,#1b5b41); color:#fff; border-radius:16px; padding:22px 24px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:22px; line-height:1.3; }
+  .hero p { margin:4px 0; color:rgba(255,255,255,0.9); font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-top:14px; }
+  .kpi { background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.2); border-radius:11px; padding:10px 12px; }
+  .kpi b { display:block; font-size:18px; color:#ffe08a; }
+  .kpi span { font-size:12px; color:rgba(255,255,255,0.88); }
+
+  .boss-box { background:var(--amber-bg); border:2px solid var(--amber-bd); border-radius:16px; padding:18px; margin-bottom:24px; }
+  .boss-box h2 { margin:0 0 6px; font-size:18px; color:#92400e; }
+  .boss-box > p { margin:0 0 14px; font-size:13.5px; color:#78350f; }
+  .bcard { background:#fff; border:1px solid #f2d59c; border-radius:12px; padding:14px; margin-bottom:12px; }
+  .btop { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+  .bnum { background:#b45309; color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .btop h3 { margin:0; font-size:15px; color:#1f2937; }
+  .bdesc { margin:0 0 9px; font-size:13px; color:#57534e; }
+  .bopts { display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+  .copt { display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border:1px solid #e7e5e4; border-radius:8px; font-size:13.5px; cursor:pointer; background:#fafaf9; }
+  .copt input { margin-top:3px; accent-color:#164a35; transform:scale(1.15); }
+  .binp { width:100%; padding:9px 11px; border:1px solid #d6d3d1; border-radius:8px; font-size:13.5px; }
+  .boss-foot { display:flex; justify-content:flex-end; margin-top:12px; }
+
+  .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; }
+  .fbtn { background:#fff; border:1px solid var(--line); padding:7px 13px; border-radius:99px; font-size:13px; font-weight:600; color:var(--muted); }
+  .fbtn.active { background:var(--pine); color:#fff; border-color:var(--pine); }
+
+  .tsec { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .tsec h2 { margin:0 0 10px; font-size:16px; color:var(--pine); border-bottom:2px solid var(--pine); padding-bottom:6px; }
+  .tscroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:620px; }
+  th, td { border:1px solid #e4ebe7; padding:9px 10px; vertical-align:top; text-align:left; }
+  th { background:var(--pine-soft); color:var(--pine); }
+  .col-code { width:14%; white-space:nowrap; }
+  .col-q { width:34%; }
+  .col-a { width:52%; }
+  .ch-tag { font-size:12px; color:var(--muted); margin:2px 0 4px; }
+  .qsub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:99px; }
+  .p-same { background:#e6f6ec; color:#15623a; }
+  .p-diff { background:#fef3c7; color:#92400e; }
+  .p-flag { background:#fee2e2; color:#b91c1c; }
+  .nv-note { margin-top:6px; background:#eff6ff; border-left:3px solid #2563eb; padding:6px 9px; border-radius:4px; font-size:13px; color:#1e3a8a; }
+
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:90; }
+  .modal.open { display:flex; }
+  .mbox { background:#fff; border-radius:16px; max-width:540px; width:100%; padding:18px; }
+  .mbox h3 { margin:0 0 6px; font-size:16px; color:var(--pine); }
+  .mbox textarea { width:100%; height:220px; padding:10px; border:1px solid var(--line); border-radius:10px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; background:#f8faf9; }
+  .mact { display:flex; justify-content:flex-end; gap:8px; margin-top:10px; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#15623a; color:#fff; padding:10px 18px; border-radius:99px; font-weight:700; font-size:13.5px; display:none; z-index:100; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-title">Duyệt 72 Mục Sky-View — Kính gửi Anh Công</div>
+  <div class="bar-btns">
+    <a class="btn-link" href="index.html">Xem 10 Web Demo</a>
+    <button class="zalo" onclick="copyBossResult()">📋 Copy phần anh Công chốt gửi Zalo</button>
+    <button onclick="window.print()">In / PDF</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Tổng Hợp 72 Mục Nhân Viên Đã Điền — Kính gửi Anh Công Duyệt Chốt</h1>
+    <p>Nhân viên bên anh đã điền đầy đủ <b>72/72 mục</b> rất cẩn thận. Để Trợ lý AI Zalo, App Booking và Website chạy chuẩn xác 100%, mời anh Công lướt nhanh <b>11 điểm cần xác nhận/bổ sung</b> ngay bên dưới rồi bấm <b>Copy gửi Zalo</b> lại giúp em nhé!</p>
+    <div class="kpis">
+      <div class="kpi"><b>72 / 72 mục</b><span>Nhân viên đã hoàn thành</span></div>
+      <div class="kpi"><b>11 điểm</b><span>Cần anh Công duyệt &amp; bổ sung</span></div>
+      <div class="kpi"><b>17 ghi chú</b><span>Chi tiết thực tế đã ghi nhận</span></div>
+      <div class="kpi"><b>2 phút</b><span>Chốt xong là lên sóng hệ thống</span></div>
+    </div>
+  </div>
+
+  <div class="boss-box">
+    <h2>Phần 1 — 11 Điểm Cần Anh Công Xác Nhận &amp; Bổ Sung Nhanh</h2>
+    <p>Anh Công chỉ cần chạm chọn hoặc gõ ngắn vào các ô dưới đây (tự động lưu), xong bấm nút xanh <b>Copy phần anh Công chốt gửi Zalo</b>:</p>
+    
+    <div class="bcard" data-code="Q09">
+      <div class="btop"><span class="bnum">#01 · Q09</span><h3>Sức chứa tiêu chuẩn Nguyên căn (1,5 triệu — 2 phòng WC trong)</h3></div>
+      <p class="bdesc">Phòng lẻ 800k đang ở 4 khách (có bé 6 khách), còn Nguyên căn (2 phòng, 1,5tr) nhân viên ghi tiêu chuẩn 4 khách, từ khách thứ 5 phụ thu 100k/đêm.</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q09" value="Đúng tiêu chuẩn 4 khách (tối đa 6–8 khách, thêm 100k/khách)" onchange="saveBoss('Q09')"><span>Đúng tiêu chuẩn 4 khách (tối đa 6–8 khách, thêm 100k/khách)</span></label><label class="copt"><input type="radio" name="b_Q09" value="Tiêu chuẩn 8 khách (2 phòng × 4 khách), vượt 8 mới phụ thu 100k" onchange="saveBoss('Q09')"><span>Tiêu chuẩn 8 khách (2 phòng × 4 khách), vượt 8 mới phụ thu 100k</span></label></div>
+      <input class="binp" id="inp_Q09" type="text" placeholder="Nhập số khách chuẩn khác (nếu có)..." oninput="saveBoss('Q09')" />
+    </div>
+    <div class="bcard" data-code="Q15">
+      <div class="btop"><span class="bnum">#02 · Q15</span><h3>Chốt ranh giới ngày tăng giá Tết Âm lịch (tránh trùng M5 &amp; M8)</h3></div>
+      <p class="bdesc">Nhân viên ghi M1–M5 (+100%), M5–M8 (+70%), M8–M10 (+30%) đang bị trùng mốc Mùng 5 và Mùng 8.</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q15" value="Mùng 1–5 (+100%) · Mùng 6–8 (+70%) · Mùng 9–10 (+30%)" onchange="saveBoss('Q15')"><span>Mùng 1–5 (+100%) · Mùng 6–8 (+70%) · Mùng 9–10 (+30%)</span></label><label class="copt"><input type="radio" name="b_Q15" value="Mùng 1–4 (+100%) · Mùng 5–7 (+70%) · Mùng 8–10 (+30%)" onchange="saveBoss('Q15')"><span>Mùng 1–4 (+100%) · Mùng 5–7 (+70%) · Mùng 8–10 (+30%)</span></label></div>
+      <input class="binp" id="inp_Q15" type="text" placeholder="Hoặc ghi mốc ngày khác..." oninput="saveBoss('Q15')" />
+    </div>
+    <div class="bcard" data-code="Q32">
+      <div class="btop"><span class="bnum">#03 · Q32</span><h3>Xác nhận giá Combo Nướng 4–6 người (3.000.000đ)</h3></div>
+      <p class="bdesc">Nhân viên ghi Combo 4–6 người = 3 triệu (ba chỉ heo, bò tảng, nầm heo, gù bò, tôm, rau/bắp/đậu bắp, quýt).</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q32" value="Đúng giá 3.000.000đ / combo 4–6 người" onchange="saveBoss('Q32')"><span>Đúng giá 3.000.000đ / combo 4–6 người</span></label><label class="copt"><input type="radio" name="b_Q32" value="Sửa lại giá (ghi số đúng ở ô bên dưới)" onchange="saveBoss('Q32')"><span>Sửa lại giá (ghi số đúng ở ô bên dưới)</span></label></div>
+      <input class="binp" id="inp_Q32" type="text" placeholder="Ghi giá chuẩn nếu cần sửa..." oninput="saveBoss('Q32')" />
+    </div>
+    <div class="bcard" data-code="Q26">
+      <div class="btop"><span class="bnum">#04 · Q26</span><h3>Báo giá bảng thuê lẻ đồ camping (bếp 30k, than 30k/kg, bàn ghế 10k, nệm 50k)</h3></div>
+      <p class="bdesc">Nhân viên đã ghi đủ giá từng món nhưng lại tích chọn &#x27;không báo giá cứng trên Zalo&#x27;.</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q26" value="Cho AI báo thẳng bảng giá 30k / 10k / 50k này (riêng chén đũa ly báo thực tế)" onchange="saveBoss('Q26')"><span>Cho AI báo thẳng bảng giá 30k / 10k / 50k này (riêng chén đũa ly báo thực tế)</span></label><label class="copt"><input type="radio" name="b_Q26" value="Giữ ẩn giá, khách hỏi thì chuyển chủ báo tay" onchange="saveBoss('Q26')"><span>Giữ ẩn giá, khách hỏi thì chuyển chủ báo tay</span></label></div>
+      <input class="binp" id="inp_Q26" type="text" placeholder="Ghi chú thêm nếu có..." oninput="saveBoss('Q26')" />
+    </div>
+    <div class="bcard" data-code="Q65">
+      <div class="btop"><span class="bnum">#05 · Q65</span><h3>Chính sách Thú cưng (chó/mèo)</h3></div>
+      <p class="bdesc">Nhân viên chọn C: Không nhận thú cưng ở toàn bộ khuôn viên Sky-View.</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q65" value="Đúng — Không nhận thú cưng toàn khu" onchange="saveBoss('Q65')"><span>Đúng — Không nhận thú cưng toàn khu</span></label><label class="copt"><input type="radio" name="b_Q65" value="Cho mang ra bãi cắm trại (có dây xích), chỉ cấm vào phòng ngủ" onchange="saveBoss('Q65')"><span>Cho mang ra bãi cắm trại (có dây xích), chỉ cấm vào phòng ngủ</span></label></div>
+      <input class="binp" id="inp_Q65" type="text" placeholder="Quy định khác của anh Công..." oninput="saveBoss('Q65')" />
+    </div>
+    <div class="bcard" data-code="Q39">
+      <div class="btop"><span class="bnum">#06 · Q39</span><h3>Chính sách Cọc 50% &amp; Không hoàn cọc</h3></div>
+      <p class="bdesc">Nhân viên chọn: Bắt buộc cọc 50% mọi đơn; không hoàn cọc; dời lịch báo trước ≥3 ngày (không áp dụng cuối tuần/Lễ).</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q39" value="Đồng ý giữ đúng quy định này" onchange="saveBoss('Q39')"><span>Đồng ý giữ đúng quy định này</span></label><label class="copt"><input type="radio" name="b_Q39" value="Điều chỉnh linh động hơn (ghi ở ô bên dưới)" onchange="saveBoss('Q39')"><span>Điều chỉnh linh động hơn (ghi ở ô bên dưới)</span></label></div>
+      <input class="binp" id="inp_Q39" type="text" placeholder="Ghi chỉnh sửa nếu cần..." oninput="saveBoss('Q39')" />
+    </div>
+    <div class="bcard" data-code="Q48">
+      <div class="btop"><span class="bnum">#07 · Q48</span><h3>Khách ngoài ghé chơi / ăn tối cùng bạn</h3></div>
+      <p class="bdesc">Nhân viên chọn C: Không nhận khách ngoài không lưu trú vào khu phòng/lều sau 20h tối.</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q48" value="Đồng ý — Không nhận khách ngoài sau 20h" onchange="saveBoss('Q48')"><span>Đồng ý — Không nhận khách ngoài sau 20h</span></label><label class="copt"><input type="radio" name="b_Q48" value="Cho bạn ghé ăn tối tới 22h rồi về (đăng ký trước)" onchange="saveBoss('Q48')"><span>Cho bạn ghé ăn tối tới 22h rồi về (đăng ký trước)</span></label></div>
+      <input class="binp" id="inp_Q48" type="text" placeholder="Ghi chú thêm..." oninput="saveBoss('Q48')" />
+    </div>
+    <div class="bcard" data-code="Q07">
+      <div class="btop"><span class="bnum">#08 · Q07</span><h3>Bổ sung số lượng Lều nhỏ (300k) &amp; Lều lớn (350k)</h3></div>
+      <p class="bdesc">Đã có số phòng (3 Phòng WC ngoài + 1 Nguyên căn 2 phòng WC trong), còn thiếu tổng số lều để nhập App Booking.</p>
+      
+      <input class="binp" id="inp_Q07" type="text" placeholder="VD: 5 lều nhỏ, 6 lều lớn..." oninput="saveBoss('Q07')" />
+    </div>
+    <div class="bcard" data-code="Q03">
+      <div class="btop"><span class="bnum">#09 · Q03</span><h3>Bổ sung Tên Ngân hàng cho STK 456190898</h3></div>
+      <p class="bdesc">Đã có STK 456190898 — Chủ TK: Hộ Kinh Doanh Nguyễn Quỳnh Như, cần thêm tên Ngân hàng để tạo mã VietQR.</p>
+      
+      <input class="binp" id="inp_Q03" type="text" placeholder="VD: Vietcombank / ACB / MB Bank / Techcombank..." oninput="saveBoss('Q03')" />
+    </div>
+    <div class="bcard" data-code="Q02">
+      <div class="btop"><span class="bnum">#10 · Q02</span><h3>Bổ sung Link Google Maps &amp; Số Zalo trực khách</h3></div>
+      <p class="bdesc">Đã có Hotline gọi thoại 0909.371.371 (không phải Zalo). Cần thêm số Zalo trực khách &amp; link Maps.</p>
+      
+      <input class="binp" id="inp_Q02" type="text" placeholder="Dán số Zalo trực khách + link Google Maps..." oninput="saveBoss('Q02')" />
+    </div>
+    <div class="bcard" data-code="Q72">
+      <div class="btop"><span class="bnum">#11 · Q72</span><h3>Menu Ẩm Thực mới &amp; Mẫu Website yêu thích</h3></div>
+      <p class="bdesc">Nhân viên báo Menu hiện tại đã thay đổi — anh Công gửi ảnh Menu mới qua Zalo giúp em nhé!</p>
+      <div class="bopts"><label class="copt"><input type="radio" name="b_Q72" value="Sẽ gửi ảnh Menu mới qua Zalo · Nhờ anh Thiện chọn mẫu Web tối ưu (Mẫu 05/06)" onchange="saveBoss('Q72')"><span>Sẽ gửi ảnh Menu mới qua Zalo · Nhờ anh Thiện chọn mẫu Web tối ưu (Mẫu 05/06)</span></label><label class="copt"><input type="radio" name="b_Q72" value="Sẽ gửi ảnh Menu mới + chọn mẫu Web riêng (ghi số Mẫu 01–10 ở ô dưới)" onchange="saveBoss('Q72')"><span>Sẽ gửi ảnh Menu mới + chọn mẫu Web riêng (ghi số Mẫu 01–10 ở ô dưới)</span></label></div>
+      <input class="binp" id="inp_Q72" type="text" placeholder="Ghi số mẫu Web ưng ý (01–10) hoặc ghi chú thêm..." oninput="saveBoss('Q72')" />
+    </div>
+    <div class="boss-foot">
+      <button class="zalo" onclick="copyBossResult()">📋 Copy toàn bộ 11 chốt của Anh Công gửi Zalo</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <strong style="font-size:14px;color:var(--pine);">Phần 2 — Bảng chi tiết 72 mục nhân viên đã điền:</strong>
+    <button class="fbtn active" onclick="filterRows('all', this)">Tất cả (72)</button>
+    <button class="fbtn" onclick="filterRows('flag', this)">11 mục cần duyệt</button>
+    <button class="fbtn" onclick="filterRows('note', this)">17 mục có ghi chú riêng</button>
+    <button class="fbtn" onclick="filterRows('diff', this)">29 mục chọn khác gợi ý</button>
+  </div>
+
+  
+    <section class="tsec">
+      <h2>Bảng 01 — Thông tin Cơ bản, Nhận diện &amp; Thương hiệu Sky-View</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q01</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Tên hiển thị chính thức &amp; Tên gọi Trợ lý AI</b><div class="qsub">Trên Website, Zalo và Fanpage mình dùng tên chuẩn nào, và đặt tên Trợ lý AI trực khách là gì?</div></td>
+          <td class="col-a">
+            <div>Thương hiệu: Sky-View Camping &amp; Homestay · Trợ lý AI: CSKH Sky-View.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note">
+          <td class="col-code"><b>Q02</b><div class="ch-tag">Chọn: A</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Địa chỉ chính xác, Link Google Maps &amp; Hotline trực khách</b><div class="qsub">Địa chỉ hiển thị trên Website/Zalo, đường link Google Maps chuẩn và số Hotline chính thức là gì?</div></td>
+          <td class="col-a">
+            <div>Gửi kèm 1 số Hotline/Zalo chính chủ + link Google Maps định vị thẳng cổng Sky-View (ghi ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> 0909.371.371 (số Hotline gọi thoại, không phải Zalo)</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note diff">
+          <td class="col-code"><b>Q03</b><div class="ch-tag">Chọn: B</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Tài khoản Ngân hàng nhận cọc &amp; Zalo 1:1 báo chốt cọc cho Anh Công</b><div class="qsub">Khi khách chốt cọc, AI gửi số tài khoản nào và bắn thông báo riêng về nick Zalo nào của anh Công?</div></td>
+          <td class="col-a">
+            <div>Gửi mã QR VietQR cố định kèm nội dung chuyển khoản chuẩn (Tên + SĐT + Ngày đi).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> 456190898 — Hộ Kinh Doanh Nguyễn Quỳnh Như</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q04</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Tên miền Website mong muốn &amp; Link Fanpage Facebook</b><div class="qsub">Anh Công đã mua tên miền website hay có sẵn Fanpage Facebook chưa?</div></td>
+          <td class="col-a">
+            <div>Nhờ bên anh Thiện tư vấn chọn &amp; mua mới tên miền đẹp, gọn, dễ nhớ.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q05</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Danh sách nhân sự dùng App Booking &amp; Phân quyền</b><div class="qsub">Ngoài anh Công (tài khoản Chủ/Admin), có nhân viên lễ tân/bếp/dọn phòng nào cần cấp tài khoản xem lịch &amp; việc không?</div></td>
+          <td class="col-a">
+            <div>Cấp thêm 1 tài khoản Đồng quản lý (xem đủ lịch + thu chi giống chủ).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q06</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Xác nhận phân loại bộ ảnh phòng trắng (#08–#10) &amp; Bổ sung ảnh Lều/Bãi</b><div class="qsub">Trong 10 ảnh anh gửi, 3 ảnh phòng tông trắng cửa kính (#08–#10) là Phòng WC ngoài (500k) hay Phòng lẻ WC trong (800k)?</div></td>
+          <td class="col-a">
+            <div>Ảnh phòng trắng (#08–#10) là Phòng WC ngoài (500k); ảnh ốp gỗ (#03–#07) là Phòng WC trong/Nguyên căn (800k–1,5tr).</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 02 — Quy mô Số lượng Lều, Phòng &amp; Cơ cấu Nguyên căn (App Booking)</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="flag">
+          <td class="col-code"><b>Q07</b><div class="ch-tag">Chọn: A</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Tổng số lượng Lều nhỏ (300k) &amp; Lều lớn (350k)</b><div class="qsub">Sky-View hiện có sẵn tổng cộng bao nhiêu Lều nhỏ (2 người) và bao nhiêu Lều lớn (3 người)?</div></td>
+          <td class="col-a">
+            <div>Ghi rõ số lượng cố định (vd: 5 lều nhỏ, 5 lều lớn — điền số thật ở ô dưới) để App tự đếm trống.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q08</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Tổng số lượng Phòng WC ngoài (500k) &amp; Sức chứa chuẩn</b><div class="qsub">Có tổng cộng bao nhiêu Phòng WC ngoài (500k/phòng) và mỗi phòng ở chuẩn/tối đa bao nhiêu người?</div></td>
+          <td class="col-a">
+            <div>Chuẩn 2 người lớn/phòng (tối đa 3 người hoặc 2 NL + 1 bé, phụ thu thêm người) — điền số lượng phòng ở ô dưới.</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> 3 phòng</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note">
+          <td class="col-code"><b>Q09</b><div class="ch-tag">Chọn: A</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Cơ cấu Nguyên căn (1,5 triệu) &amp; Phòng WC trong lẻ (800k)</b><div class="qsub">Nguyên căn 1,5 triệu gồm đúng 2 phòng WC trong (mỗi phòng lẻ 800k) đúng không? Tổng sức chứa Nguyên căn tối đa bao nhiêu người?</div></td>
+          <td class="col-a">
+            <div>Nguyên căn 1,5tr gồm 2 phòng WC trong + phòng khách + bếp + ban công; ở chuẩn 8 NL (tối đa 10–12 người nếu có bé nhỏ).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Nguyên căn 2 phòng ngủ, tiêu chuẩn 4 khách, ở tối đa 6-8 khách kê thêm nệm (phụ thu 100k/khách/đêm)</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q10</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quy tắc khóa lịch khi có khách thuê lẻ 1 Phòng WC trong (800k)</b><div class="qsub">Khi 1 nhóm đã đặt lẻ 1 Phòng WC trong (800k), phòng WC trong còn lại trong căn có mở bán cho nhóm khách lạ khác không?</div></td>
+          <td class="col-a">
+            <div>Vẫn bán phòng lẻ còn lại bình thường, và AI nói rõ ngay lúc tư vấn là dùng chung phòng khách/ban công/bếp (muốn riêng tư 100% thì thuê Nguyên căn 1,5tr).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q11</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quyền sử dụng Khu bếp gỗ &amp; Ban công bàn ăn 6 ghế (#02, #06, #07)</b><div class="qsub">Khu bếp gas ốp gỗ &amp; ban công săn mây trong ảnh dành riêng cho khách thuê Nguyên căn/Phòng WC trong, hay khách Phòng WC ngoài &amp; Lều cũng lên ngồi được?</div></td>
+          <td class="col-a">
+            <div>Khu bếp &amp; ban công gắn với Nguyên căn/Phòng WC trong ưu tiên khách phòng đó; khách lều/cắm trại có sân chung &amp; khu pha chế riêng.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q12</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Sức chứa tối đa Bãi Nhà gỗ, Bãi Khu pha chế &amp; Khu Miễn phí</b><div class="qsub">Mỗi khu bãi cắm trại (Nhà gỗ, Khu pha chế 100k, và Khu miễn phí 0đ) chứa tối đa khoảng bao nhiêu lều / bao nhiêu khách để tránh quá tải?</div></td>
+          <td class="col-a">
+            <div>Bãi thu phí (Nhà gỗ + Pha chế): tối đa ~30–40 khách; Khu miễn phí: rộng thoáng ~50+ khách (điền con số thực tế ở ô dưới).</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 03 — Bảng giá Lưu trú, Cuối tuần, Lễ/Tết &amp; Phụ thu Người / Trẻ em</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q13</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Phòng WC ngoài (500k) có bao ăn sáng &amp; cà phê không?</b><div class="qsub">Bảng giá ghi Phòng WC trong (800k/1,5tr) bao ăn sáng + cà phê; vậy Phòng WC ngoài (500k) chỉ lưu trú hay có kèm ăn sáng + cà phê?</div></td>
+          <td class="col-a">
+            <div>Phòng WC ngoài 500k chỉ gồm lưu trú (chưa bao gồm ăn sáng &amp; cà phê — khách có thể gọi thêm tại khu pha chế).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q14</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Giá Thứ 7, Cuối tuần &amp; Các dịp Lễ lớn (30/4, 2/9, 1/1)</b><div class="qsub">Bảng giá anh cung cấp áp dụng đồng giá mọi ngày trong tuần, hay Thứ 7 và các dịp Lễ lớn có phụ thu tăng giá?</div></td>
+          <td class="col-a">
+            <div>Ngày thường &amp; Thứ 7/CN đồng giá như bảng niêm yết; riêng Lễ lớn (30/4, 2/9, 1/1) phụ thu nhẹ +10%–20%.</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Các ngày lễ lớn tăng 50%</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note">
+          <td class="col-code"><b>Q15</b><div class="ch-tag">Chọn: A</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Chính sách giá dịp Tết Âm lịch</b><div class="qsub">Dịp Tết Nguyên Đán (từ 29/30 Tết đến Mùng 5–6 Tết) bên Sky-View có mở cửa đón khách không và mức giá tính thế nào?</div></td>
+          <td class="col-a">
+            <div>Mở cửa xuyên Tết; phụ thu +20% (hoặc áp bảng giá Tết riêng) từ Mùng 1 đến Mùng 5 Tết.</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Tăng 100% từ M1 tới M5 / tăng 70% từ M5 tới M8 / tăng 30% từ M8-M10</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note diff">
+          <td class="col-code"><b>Q16</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Phụ thu thêm người lớn vượt sức chứa chuẩn</b><div class="qsub">Nếu khách ở vượt sức chứa tiêu chuẩn (vd: Phòng WC trong 800k muốn ở 5 người lớn, hoặc Lều lớn 350k ở 4 người) thì có nhận không và phụ thu bao nhiêu?</div></td>
+          <td class="col-a">
+            <div>Nhận thêm người ở ghép, phụ thu cố định 100k/người (chưa gồm ăn sáng).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Có thể kê thêm nệm gấp</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q17</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Chính sách Trẻ em theo từng mốc tuổi</b><div class="qsub">Trẻ em tính phụ thu theo mốc tuổi nào cho (1) Phòng nghỉ có ăn sáng, (2) Bãi cắm trại 100k/người, và (3) Phí tắm 50k?</div></td>
+          <td class="col-a">
+            <div>Dưới 10 tuổi: miễn phí toàn bộ phí bãi &amp; ngủ cùng bố mẹ; chỉ tính nếu gọi suất ăn riêng.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q18</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Ưu đãi ở nhiều đêm (2+ đêm) &amp; Đoàn lớn bao trọn khu</b><div class="qsub">Khách ở từ 2–3 đêm liên tiếp hoặc đoàn công ty/nhóm bạn 15–25 người đặt nhiều phòng + lều + ăn uống có chính sách chiết khấu không?</div></td>
+          <td class="col-a">
+            <div>AI báo đúng giá niêm yết chuẩn; riêng đoàn lớn ≥15 khách hoặc ở ≥3 đêm chuyển anh Công duyệt ưu đãi riêng (không tự hứa giảm).</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 04 — Cắm trại Tự túc Miễn phí (0đ), Bãi Thu phí (100k) &amp; Thuê Lều</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q19</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Thuê Lều 300k / 350k ĐÃ GỒM phí bãi (100k/người) &amp; nhà tắm WC chưa?</b><div class="qsub">Đây là câu hỏi số 1 khách sẽ hỏi: &#x27;Em thuê 1 lều nhỏ 2 người 300k là tổng đúng 300k đã gồm bãi + tắm WC luôn, hay phải cộng thêm 200k phí bãi (100k × 2 người) nữa?&#x27;</div></td>
+          <td class="col-a">
+            <div>ĐÃ BAO GỒM trọn gói (thuê lều nhỏ 300k/2 người hoặc lều lớn 350k/3 người là trọn gói lều + chăn nệm gối + chỗ dựng bãi + nhà tắm WC chung, KHÔNG cộng thêm 100k/người).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q20</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Khách thuê Lều (300k / 350k) có bao ăn sáng &amp; cà phê không?</b><div class="qsub">Giá thuê lều đã bao gồm ăn sáng/cà phê chưa, hay chỉ riêng Phòng WC trong (800k/1,5tr) mới bao ăn sáng + cà phê?</div></td>
+          <td class="col-a">
+            <div>Thuê lều chưa gồm ăn sáng &amp; cà phê (khách gọi nước &amp; đồ ăn sáng riêng tại khu pha chế).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q21</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Điều kiện &amp; cách đăng ký vào Khu cắm trại Miễn phí (0đ)</b><div class="qsub">Khách tự mang đủ đồ lên khu cắm trại miễn phí có cần nhắn Zalo đăng ký trước không, có giới hạn số người hay giờ lên không?</div></td>
+          <td class="col-a">
+            <div>Miễn phí bãi, khuyến khích mỗi người ủng hộ 1 phần nước tại khu pha chế (không bắt buộc).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q22</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Thu phí tắm rửa (50k/người) ở Khu miễn phí &amp; Giờ mở nhà tắm</b><div class="qsub">Khách ở khu miễn phí muốn tắm rửa phụ thu 50k/người là tính trọn chuyến (1 đêm) hay tính mỗi lần tắm? Nhà tắm chung có nước nóng không?</div></td>
+          <td class="col-a">
+            <div>50k/người tính trọn 1 đêm lưu trú (tắm chiều + sáng thoải mái), đã có nước nóng sạch sẽ; đi WC khu pha chế miễn phí.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q23</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Quy định dọn rác bắt buộc tại Khu cắm trại Miễn phí</b><div class="qsub">Bảng giá ghi &#x27;chơi xong dọn sạch rác về là được&#x27; — bên mình có phát túi đựng rác / điểm tập kết rác hay khách tự mang rác ra khỏi khu, và có thu tiền cọc vệ sinh không?</div></td>
+          <td class="col-a">
+            <div>Khách tự gom rác gọn gàng mang theo về khỏi khu đồi (không để lại rác tại bãi).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q24</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>So sánh nhanh Khu Miễn phí (0đ) vs Bãi Nhà gỗ / Khu pha chế (100k/người)</b><div class="qsub">Khách hỏi: &#x27;Bãi 100k/người khác gì bãi miễn phí 0đ mà phải trả thêm 100k?&#x27; — AI nên nhấn mạnh điểm khác biệt nào?</div></td>
+          <td class="col-a">
+            <div>Bãi 100k ngay sát Nhà gỗ &amp; Khu pha chế: view đẹp/địa hình bằng phẳng hơn, gần nguồn điện–nước, gần nhà tắm nước nóng &amp; WC tiện đi lại ban đêm, bao sẵn phí tắm rửa.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 05 — Cho mượn Đồ Camping, Phụ thu Dụng cụ &amp; Điện/Nước ngoài bãi</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q25</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Chính sách mượn đồ cho khách đã thuê Lều / Phòng</b><div class="qsub">Khách đã thuê Lều (300k–350k) hoặc Phòng (500k–1,5tr) muốn mượn thêm bếp nướng, bàn ghế xếp, chén đũa, ấm siêu tốc thì miễn phí hay phụ thu?</div></td>
+          <td class="col-a">
+            <div>Khách đặt đồ ăn/combo của bếp Sky-View thì miễn phí 100% bếp, than, chén đũa; nếu tự mang đồ ăn mới phụ thu.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note diff">
+          <td class="col-code"><b>Q26</b><div class="ch-tag">Chọn: C</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Khung giá thuê/mượn lẻ dụng cụ cho khách cắm trại tự túc</b><div class="qsub">Khách cắm tự túc thiếu vài món (bếp nướng, than, bàn ghế, đèn, bạt tăng, chăn gối lẻ) muốn thuê thêm thì có khung giá tham khảo không?</div></td>
+          <td class="col-a">
+            <div>Không báo giá cứng trên Zalo — AI hỏi khách cần món gì + mấy người rồi chuyển anh Công báo trực tiếp.</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Bếp nướng 30k, than 30k/kg, bàn ghế 10k/cái, nệm 50k; chén đũa, ly tùy tình hình thực tế để tính</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q27</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Sử dụng điện chiếu sáng &amp; sạc thiết bị ngoài bãi cắm trại</b><div class="qsub">Khách cắm trại tự túc (0đ hoặc bãi 100k) muốn kéo dây điện thắp sáng lều, dùng quạt nhỏ hay sạc điện thoại có được không và có tính phí không?</div></td>
+          <td class="col-a">
+            <div>Sạc điện thoại tại khu pha chế miễn phí; kéo dây điện chiếu sáng ra bãi 100k hỗ trợ miễn phí/phụ thu nhẹ (không dùng thiết bị công suất lớn như bếp từ/nồi lẩu điện).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q28</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Hỗ trợ nước sôi, đá viên, bảo quản đồ tươi trong tủ lạnh</b><div class="qsub">Khách tự mang thịt ướp BBQ hoặc sữa cho bé muốn gửi nhờ tủ lạnh, xin nước sôi pha mì/sữa hoặc mua đá viên thì tính thế nào?</div></td>
+          <td class="col-a">
+            <div>Khách tự chuẩn bị thùng đá giữ nhiệt, home chỉ bán đá lạnh và nước uống.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q29</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quy định bảo quản &amp; đền bù hư hỏng Lều / Đồ mượn</b><div class="qsub">Nếu khách vô tình làm rách lều, cháy tàn than thủng bạt/chăn nệm hoặc làm vỡ đồ dùng thì xử lý thế nào?</div></td>
+          <td class="col-a">
+            <div>Không thu cọc thế chân khi nhận lều; nếu làm hư hỏng/rách cháy do bất cẩn thì đền theo chi phí sửa chữa/thay mới thực tế.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q30</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Nguyên tắc AI báo giá các khoản &#x27;linh hoạt theo nhóm&#x27;</b><div class="qsub">Với những mục linh hoạt (như mượn nhiều đồ, thuê bãi đoàn lớn), anh Công muốn AI xử lý theo cách nào?</div></td>
+          <td class="col-a">
+            <div>AI gom đủ nhu cầu (số người + danh sách đồ cần mượn) rồi báo 1:1 về Zalo anh Công duyệt giá trước khi trả lời.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 06 — Ẩm thực, Menu Món ăn Sky-View, Combo Đoàn &amp; Đồ ăn ngoài</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q31</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Xác nhận dòng &#x27;Rau, khoai, bắp, tráng miệng: 350.000đ&#x27; trên Menu</b><div class="qsub">Trên ảnh Menu Ẩm Thực, dòng cuối mục Món Nướng ghi &#x27;Rau, khoai, bắp, tráng miệng ...... 350.000&#x27; — đây là combo rau củ + trái cây cho đoàn lớn hay có nhầm số 0/mức giá không ạ?</div></td>
+          <td class="col-a">
+            <div>Đúng là set đầy đủ rau củ nướng + khoai bắp + đĩa trái cây tráng miệng lớn cho bàn/đoàn (AI sẽ giải thích rõ khẩu phần khi khách hỏi).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Giá 250k-350k khách có thể chọn phần nhỏ, lớn</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note diff">
+          <td class="col-code"><b>Q32</b><div class="ch-tag">Chọn: -</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Khung giá Combo Ăn uống theo số người (BBQ / Lẩu / Tiệc)</b><div class="qsub">Bảng giá có ghi &#x27;ăn uống có combo tùy theo số lượng người&#x27; — anh Công có các gói mẫu (vd 200k–300k/người) để AI gợi ý nhanh cho khách không?</div></td>
+          <td class="col-a">
+            <div>(Xem ghi chú riêng bên dưới)</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Combo nướng cho 4-6 người (3 triệu): ba chỉ heo, bò tảng, nầm heo, gù bò, tôm, rau/bắp/đậu bắp, tráng miệng quýt (đi ít hơn liên hệ tư vấn; đi đông hơn thêm món lẻ hoặc đặt gấp đôi combo)</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q33</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Quy định đặt trước các món &#x27;Đặc sản Đồ Rừng / Gà đồi theo thời giá&#x27;</b><div class="qsub">Các món Gà H&#x27;mông, Gà tre, Gà ta, Bồ câu, đặc sản địa phương trên Menu cần đặt trước tối thiểu mấy tiếng, và AI báo &#x27;theo thời giá&#x27; thế nào?</div></td>
+          <td class="col-a">
+            <div>Đặt trước tối thiểu 1 ngày và cọc trước 50% tiền đồ ăn đối với món đặc sản theo thời giá.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note diff">
+          <td class="col-code"><b>Q34</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Thực đơn Ăn sáng &amp; Cà phê (giờ phục vụ &amp; giá bán lẻ)</b><div class="qsub">Bữa sáng + cà phê bao kèm cho Phòng WC trong (800k/1,5tr) gồm những món gì, phục vụ từ mấy giờ đến mấy giờ, và khách lều/phòng 500k muốn mua thêm thì giá bao nhiêu?</div></td>
+          <td class="col-a">
+            <div>Phục vụ sớm từ 6h00 đón khách săn mây (ghi cụ thể món sáng &amp; giá lẻ ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Cà phê, mì tôm trứng</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q35</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Khách tự mang đồ ăn tươi sống / bia rượu từ ngoài vào</b><div class="qsub">Khách thuê Phòng hoặc thuê Lều tự mua thịt, hải sản, thùng bia mang từ ngoài vào tự nướng có thu phụ thu (phí dọn dẹp / phí mang đồ ngoài) không?</div></td>
+          <td class="col-a">
+            <div>Khách cắm trại tự túc hoàn toàn miễn phí mang đồ ăn; khách thuê Phòng/Lều mang đồ ngoài tự nướng không thu phụ thu (hoặc chỉ phụ thu nhẹ 100k–200k nếu mượn bếp/nhờ dọn rửa nhiều).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q36</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Khách ăn chay, dị ứng thực phẩm &amp; đồ ăn cho trẻ nhỏ</b><div class="qsub">Bếp Sky-View có nhận làm món chay (rau bép xào tỏi, bí nụ, cơm chiên chay, lẩu nấm chay) hoặc nấu cháo trắng/trứng cho bé nhỏ không?</div></td>
+          <td class="col-a">
+            <div>Có — nhận làm các món rau xào, cơm/mì chay, lẩu chay và cháo cho bé nếu khách báo trước lúc đặt phòng.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 07 — Chính sách Đặt cọc, Đổi lịch, Hủy phòng &amp; Thời tiết Mưa bão</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q37</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Mức đặt cọc giữ chỗ cho từng hạng mục</b><div class="qsub">Khách đặt Phòng (500k/800k/1,5tr), đặt Lều (300k–350k), Bãi 100k hoặc đặt trước Tiệc ăn uống cần cọc trước bao nhiêu?</div></td>
+          <td class="col-a">
+            <div>Áp chung 1 mức gọn: Cọc 50% tổng tiền dự kiến cho tất cả các đơn đặt phòng, lều và đặt bàn tiệc.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q38</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Có giữ phòng/lều không cọc không? Thời hạn chờ chuyển cọc</b><div class="qsub">Nếu khách nói &#x27;giữ giùm anh 1 căn/2 lều tới tối anh chuyển khoản&#x27; hoặc &#x27;lên nơi trả tiền mặt 100%&#x27; thì AI trả lời thế nào?</div></td>
+          <td class="col-a">
+            <div>Mọi đơn đặt phòng/lều đều bắt buộc chuyển cọc trước mới khóa lịch trên App Booking.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag diff">
+          <td class="col-code"><b>Q39</b><div class="ch-tag">Chọn: C</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Chính sách Đổi ngày &amp; Hủy phòng / Bảo lưu cọc</b><div class="qsub">Khách đã cọc nhưng bận đột xuất muốn dời ngày hoặc hủy thì phải báo trước mấy ngày? Tiền cọc được bảo lưu bao lâu?</div></td>
+          <td class="col-a">
+            <div>Không hoàn tiền cọc trong mọi trường hợp; chỉ hỗ trợ dời ngày nếu báo trước ≥3 ngày (không áp dụng cuối tuần/Lễ).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q40</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Xử lý khi Trời mưa lớn / Bão khiến khách không cắm trại được</b><div class="qsub">Đặc thù cắm trại: nếu khách đã cọc Lều (300k–350k) hoặc Bãi (100k) mà đúng tối đó trời mưa bão lớn không ngủ lều được thì xử lý sao?</div></td>
+          <td class="col-a">
+            <div>Nếu còn phòng trống: ưu tiên chuyển khách lên Phòng WC ngoài (500k) hoặc WC trong (800k) chỉ bù phần chênh lệch; nếu hết phòng hoặc đường sạt lở thì bảo lưu cọc dời ngày miễn phí.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q41</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Thay đổi tăng/giảm số người sát ngày check-in</b><div class="qsub">Nhóm đặt 6 người (phòng/bãi/combo ăn) nhưng sát ngày bận còn 4 người — hoặc phát sinh thêm 2 người đi ké — tính tiền thế nào?</div></td>
+          <td class="col-a">
+            <div>Tiền bãi/người tính đúng theo số người thực tế tới; riêng phần đồ ăn đã đặt trước báo giảm trước ≥24h mới điều chỉnh (sát giờ bếp đã mua đồ vẫn tính đủ).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q42</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Xác minh biên lai chuyển khoản &amp; Lỗi chuyển thiếu/chuyển nhầm</b><div class="qsub">Khi khách nhắn &#x27;đã chuyển cọc rồi&#x27; nhưng chưa gửi ảnh biên lai (hoặc tiền chưa nổi tài khoản), AI xác nhận thế nào?</div></td>
+          <td class="col-a">
+            <div>AI luôn xin ảnh biên lai chuyển khoản và báo &#x27;chờ anh Công xác nhận tiền nổi tài khoản xong bên em gửi tin nhắn chốt phòng chính thức ngay ạ&#x27; (AI không bao giờ tự xác nhận đã nhận tiền).</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 08 — Giờ giấc Check-in / Check-out, Nhận sớm / Trả trễ &amp; Khách ghé chơi</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q43</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Giờ Check-in &amp; Check-out chuẩn cho Phòng và cho Lều/Bãi</b><div class="qsub">Giờ nhận – trả tiêu chuẩn của Phòng nghỉ và của Lều/Bãi cắm trại là mấy giờ?</div></td>
+          <td class="col-a">
+            <div>Nhận phòng/lều từ 14h00 · Trả phòng/lều trước 11h00–12h00 hôm sau (linh động nếu không kẹt lượt khách tiếp theo).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q44</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Khách đi xe đêm tới sớm (5h–9h sáng) săn mây &amp; gửi đồ</b><div class="qsub">Khách từ Sài Gòn đi xe đêm lên tới lúc 6h–7h sáng muốn gửi balo, rửa mặt, uống cà phê đợi nhận phòng/lều (hoặc xin nhận sớm luôn) tính thế nào?</div></td>
+          <td class="col-a">
+            <div>Gửi hành lý &amp; ngồi khu pha chế uống cà phê ngắm mây miễn phí; nếu phòng/lều đã trống cho nhận sớm linh động (từ 10h–11h miễn phí; sớm 5h–9h phụ thu 30%–50% giá phòng).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q45</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Phụ thu trả phòng / trả lều trễ</b><div class="qsub">Khách muốn ở chơi thêm tới 14h–17h chiều mới về (nếu hôm đó không có khách mới đặt nối tiếp) tính phí ra sao?</div></td>
+          <td class="col-a">
+            <div>Trễ 1 tiếng miễn phí nếu trống lịch; trễ tới 15h phụ thu 30%, tới 18h phụ thu 50%, sau 18h tính 100% đêm mới.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q46</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Nhận phòng / dựng lều khuya (sau 22h đêm)</b><div class="qsub">Khách chạy xe từ xa lên trễ lúc 22h30–23h30 mới tới nơi thì còn người mở cổng, giao phòng/lều không?</div></td>
+          <td class="col-a">
+            <div>Có người trực 24/24 đón khách mọi giờ, chỉ cần gọi Hotline trước 30 phút khi gần tới.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q47</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Khách vãng lai chỉ ghé uống cà phê / săn mây / ăn trưa không ngủ lại</b><div class="qsub">Khách đi ngang chỉ muốn ghé khu pha chế uống cà phê săn mây sáng, chụp ảnh hoặc đặt bàn ăn trưa theo Menu (không lưu trú qua đêm) có đón không?</div></td>
+          <td class="col-a">
+            <div>Hoan nghênh đón khách vãng lai uống cà phê, săn mây &amp; đặt bàn ăn theo Menu mỗi ngày (không thu vé cổng, chỉ tính tiền nước/món ăn).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Không có menu ăn món lẻ nếu không đặt trước</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag diff">
+          <td class="col-code"><b>Q48</b><div class="ch-tag">Chọn: C</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Bạn bè của khách ở lại ăn tối cùng rồi về (không ngủ qua đêm)</b><div class="qsub">Khách đang thuê Phòng/Lều có bạn bè ở gần ghé lên ăn tối chung từ 18h–21h rồi về không ngủ lại thì có phụ thu không?</div></td>
+          <td class="col-a">
+            <div>Không nhận khách ngoài vào khu vực phòng ngủ/lều sau 20h tối.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 09 — Tiện nghi Phòng ốc, Khu Bếp riêng, Nhà tắm chung &amp; Wi-Fi</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q49</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Danh mục tiện nghi thật bên trong Phòng WC trong &amp; Phòng WC ngoài</b><div class="qsub">Phòng WC trong (800k) và Phòng WC ngoài (500k) có sẵn những tiện nghi nào (máy lạnh, quạt, nước nóng, máy sấy tóc, khăn tắm, dầu gội, bàn chải, ấm đun, tủ lạnh)?</div></td>
+          <td class="col-a">
+            <div>Khí hậu mát mẻ quanh năm nên dùng quạt (không máy lạnh), có đủ nước nóng, khăn tắm, đồ vệ sinh cá nhân, ấm siêu tốc &amp; máy sấy tóc (ghi cụ thể thêm ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Phòng WC ngoài không có ấm siêu tốc và máy sấy tóc</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q50</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quy định sử dụng Khu bếp gas riêng trong ảnh (#06–#07)</b><div class="qsub">Khách thuê Nguyên căn / Phòng WC trong dùng bếp gas, nồi chảo, chén bát có sẵn trong căn để tự nấu ăn có tính phụ thu gas/dọn rửa không?</div></td>
+          <td class="col-a">
+            <div>Miễn phí sử dụng bếp để nấu ăn nhẹ / nấu cháo cho bé, khách tự dọn rửa sạch sẽ sau khi dùng (nếu nhờ nhân viên dọn rửa phụ thu 100k–150k).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note diff">
+          <td class="col-code"><b>Q51</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Chất lượng Khu nhà tắm &amp; WC chung cho Bãi cắm trại &amp; Phòng 500k</b><div class="qsub">Khu nhà tắm &amp; WC chung có tổng cộng mấy buồng, có máy nước nóng 24/24 và đèn chiếu sáng ban đêm không?</div></td>
+          <td class="col-a">
+            <div>Chi tiết thực tế số buồng &amp; khoảng cách từ bãi/phòng WC ngoài tới nhà tắm (ghi ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Có 2 nhà tắm, 2 WC</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q52</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Tốc độ Wi-Fi &amp; Sóng điện thoại 4G tại Phòng và ngoài Bãi lều</b><div class="qsub">Wi-Fi có phủ tốt trong tất cả các phòng và ngoài bãi cắm trại không? Khách làm việc từ xa (họp Zoom/gửi file) có ổn không?</div></td>
+          <td class="col-a">
+            <div>Wi-Fi tốc độ cao phủ mạnh toàn bộ khu phòng &amp; khu pha chế; ngoài bãi lều có Wi-Fi khu gần nhà gỗ &amp; sóng 4G Viettel/Vina/Mobi rất mạnh.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q53</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Khí hậu ban đêm, côn trùng &amp; độ ấm của chăn nệm trong Lều</b><div class="qsub">Nhiệt độ ban đêm ở Sky-View thường khoảng bao nhiêu độ? Chăn nệm trong lều có đủ ấm không và khách cần chuẩn bị thêm gì?</div></td>
+          <td class="col-a">
+            <div>Trời mát mẻ không quá lạnh (~18–22°C), chăn nệm lều gọn nhẹ sạch sẽ, có sẵn nhang/xịt chống muỗi hỗ trợ.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q54</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Đồ khách để quên &amp; Hỗ trợ gửi trả sau Check-out</b><div class="qsub">Nếu khách về tới nhà mới phát hiện để quên ví, sạc điện thoại, áo khoác tại Sky-View thì bên mình hỗ trợ gửi lại thế nào?</div></td>
+          <td class="col-a">
+            <div>Nhân viên kiểm tra cất giữ cẩn thận, chụp ảnh xác nhận qua Zalo và gửi chuyển phát nhanh/nhà xe về tận nơi (khách thanh toán phí ship).</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 10 — Đường đi, Bãi đậu xe, Phương tiện &amp; Điểm tham quan gần Sky-View</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="note">
+          <td class="col-code"><b>Q55</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Đường vào Sky-View — Xe 4 chỗ, 7 chỗ, 16 chỗ vào tận nơi được không?</b><div class="qsub">Đường vào Sky-View là đường nhựa/bê tông hay đường đất? Xe sedan gầm thấp, xe 7 chỗ, xe 16 chỗ có chạy thẳng vào tận sân/bãi được không?</div></td>
+          <td class="col-a">
+            <div>Xe máy, ô tô 4–7 chỗ (kể cả gầm thấp) chạy thẳng tận sân dễ dàng; xe 16 chỗ vào tận nơi / dừng cách bao nhiêu mét (ghi rõ ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Sky-View trên đỉnh săn mây nên bác tài tay lái phải cứng, ưu tiên xe gầm cao</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q56</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Bãi đậu xe qua đêm, an ninh &amp; Sạc xe điện (VinFast)</b><div class="qsub">Bãi đậu xe ô tô &amp; xe máy tại Sky-View có miễn phí, an toàn qua đêm không? Có hỗ trợ cắm sạc chậm (220V) cho xe ô tô điện VinFast không?</div></td>
+          <td class="col-a">
+            <div>Đậu xe miễn phí an toàn 100%, nhưng hiện chưa hỗ trợ sạc ô tô điện (AI chỉ trạm sạc VinFast gần nhất).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="note diff">
+          <td class="col-code"><b>Q57</b><div class="ch-tag">Chọn: B</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Hướng dẫn di chuyển bằng Xe khách / Limousine / Sân bay</b><div class="qsub">Khách không đi xe riêng mà đi xe khách (Thành Bưởi / Phương Trang / Limousine từ TP.HCM hoặc từ sân bay gần nhất) thì xuống bến nào, đi taxi/xe ôm vào hết bao nhiêu phút?</div></td>
+          <td class="col-a">
+            <div>Có dịch vụ xe đón/tiễn từ trung tâm/bến xe với mức phí cố định (ghi giá ở ô dưới).</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Liên hệ hotline để đặt xe taxi tay lái cứng chở lên tận nơi, phí 200k-250k</div>
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q58</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Đoàn Mô tô phân khối lớn (PKL) &amp; Phượt thủ xe máy</b><div class="qsub">Nhóm phượt xe máy hoặc đoàn mô tô phân khối lớn (8–10 xe) muốn lên cắm trại có nhận không và lưu ý gì?</div></td>
+          <td class="col-a">
+            <div>Hoan nghênh đón đoàn xe máy/PKL — có bãi đậu gọn gàng; chỉ nhắc nhẹ tắt máy/không nẹt pô trong khuôn viên từ 21h–7h sáng để tôn trọng khách phòng.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q59</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Top 3–5 điểm tham quan / check-in gần Sky-View</b><div class="qsub">Xung quanh Sky-View (bán kính 5–20 phút chạy xe) có những điểm chơi, thác, đồi chè, chùa, hồ hay quán ăn nào nổi tiếng để AI gợi ý lịch trình cho khách?</div></td>
+          <td class="col-a">
+            <div>Nhờ bên anh Thiện tự tra bản đồ quanh tọa độ Google Maps của Sky-View rồi gửi anh Công duyệt.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q60</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quy tắc tư vấn về &#x27;Săn mây&#x27; &amp; Thời tiết (chống cam kết 100%)</b><div class="qsub">Khách hay hỏi: &#x27;Tuần này lên chắc chắn có biển mây không em? Không có mây có giảm giá không?&#x27; — AI trả lời theo hướng nào?</div></td>
+          <td class="col-a">
+            <div>Tư vấn trung thực: Sky-View có góc view săn mây cực đẹp (đặc biệt sáng sớm 5h30–7h sau ngày có sương/mưa nhẹ), nhưng mây phụ thuộc thời tiết tự nhiên nên không cam kết 100% và không hoàn tiền nếu không có mây.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 11 — Pháp lý, CCCD, An ninh, Loa kéo, Lửa trại, Thú cưng &amp; PCCC</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q61</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Bắt buộc CCCD / Hộ chiếu &amp; Khai báo tạm trú (cả Phòng lẫn Lều)</b><div class="qsub">Tất cả khách lưu trú qua đêm (kể cả khách cắm trại khu miễn phí 0đ) đều bắt buộc trình CCCD/VNeID hoặc Hộ chiếu để khai báo tạm trú đúng pháp luật đúng không ạ?</div></td>
+          <td class="col-a">
+            <div>BẮT BUỘC 100% mọi khách qua đêm (cả phòng, lều và bãi miễn phí) phải xuất trình CCCD/VNeID/Hộ chiếu để khai báo tạm trú (chụp xong trả lại giấy tờ ngay).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q62</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Nhóm học sinh / khách chưa đủ 18 tuổi tự đi cắm trại</b><div class="qsub">Nhóm học sinh cấp 3 (16–17 tuổi) tự đi cắm trại hoặc thuê phòng không có người lớn đi kèm thì Sky-View có nhận không?</div></td>
+          <td class="col-a">
+            <div>Chuyển trực tiếp anh Công xét duyệt từng trường hợp, AI không tự nhận.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q63</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Quy định Loa kéo / Âm thanh &amp; Giờ yên tĩnh ban đêm</b><div class="qsub">Khách cắm trại và khách phòng có được mang loa kéo hát karaoke không? Nếu có thì tắt lúc mấy giờ để không ảnh hưởng khu phòng nghỉ &amp; hàng xóm?</div></td>
+          <td class="col-a">
+            <div>Cho phép mở nhạc/hát loa vừa phải ngoài khu bãi đến đúng 21h30–22h00, sau 22h bắt buộc tắt loa giữ yên tĩnh chung.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q64</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>An toàn PCCC: Đốt lửa trại, Bếp gas mini trong lều &amp; Pháo hoa</b><div class="qsub">Quy định về đốt lửa trại ngoài bãi, mang bếp gas mini/bếp than vào trong lều/phòng gỗ, và đốt pháo hoa/pháo sáng thế nào?</div></td>
+          <td class="col-a">
+            <div>CẤM TUYỆT ĐỐI bếp than/bếp gas mini bên trong lều &amp; phòng gỗ, CẤM pháo nổ/đèn trời; đốt lửa trại chỉ thực hiện đúng khu bếp lửa quy định &amp; có dập lửa an toàn.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag diff">
+          <td class="col-code"><b>Q65</b><div class="ch-tag">Chọn: C</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Chính sách Thú cưng (Chó / Mèo) tại Bãi cắm trại vs Phòng nghỉ</b><div class="qsub">Khách đi cắm trại rất hay dắt theo cún cưng — Sky-View có cho mang thú cưng ra bãi cắm trại không, và có cho vào Phòng nghỉ (500k/800k/1,5tr) không?</div></td>
+          <td class="col-a">
+            <div>Không nhận thú cưng ở toàn bộ khuôn viên Sky-View.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q66</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Hóa đơn đỏ VAT &amp; Chứng từ thanh toán công ty</b><div class="qsub">Đoàn công ty đặt phòng/tiệc ăn hỏi xuất hóa đơn đỏ VAT thì bên Sky-View có xuất được không, hay cấp phiếu thu/bảng kê chi tiết?</div></td>
+          <td class="col-a">
+            <div>Hiện chưa xuất hóa đơn đỏ VAT; hỗ trợ cấp tin nhắn xác nhận cọc + phiếu thu/bảng kê chi tiết từng khoản (có chữ ký chủ khu) để thanh toán nội bộ.</div>
+            
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="tsec">
+      <h2>Bảng 12 — Khách quốc tế, Khủng hoảng, Hợp tác KOC, Luật Facebook &amp; Gu Website</h2>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Mã</th><th>Nội dung hỏi</th><th>Phương án nhân viên đã chọn</th></tr></thead>
+          <tbody>
+        <tr class="qrow" data-tags="diff">
+          <td class="col-code"><b>Q67</b><div class="ch-tag">Chọn: C</div><span class="pill p-diff">Chọn riêng</span></td>
+          <td class="col-q"><b>Thanh toán &amp; Cọc cho Khách Quốc tế (không có ngân hàng Việt Nam)</b><div class="qsub">Nếu khách nước ngoài nhắn tiếng Anh/Hàn/Trung hỏi đặt phòng/lều mà không có tài khoản ngân hàng VN để chuyển VietQR thì xử lý sao?</div></td>
+          <td class="col-a">
+            <div>Mọi ca khách quốc tế AI vẫn tư vấn giá/phòng tự động bằng ngôn ngữ của khách, đến bước thanh toán báo 1:1 cho anh Công xử lý.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q68</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Xử lý Khủng hoảng: Khiếu nại tại chỗ &amp; Dọa đánh giá 1 sao / Bóc phốt</b><div class="qsub">Nếu có khách bực bội khiếu nại hoặc dọa bóc phốt Facebook/TikTok để ép giảm giá hoặc đòi hoàn cọc sai quy định, AI ứng xử thế nào?</div></td>
+          <td class="col-a">
+            <div>AI giữ thái độ bình tĩnh, lắng nghe, xin lỗi vì trải nghiệm chưa trọn vẹn, KHÔNG đôi co/KHÔNG tự ý hoàn tiền, và bắn cảnh báo khẩn 1:1 ngay về Zalo anh Công giải quyết.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q69</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Hợp tác KOL / KOC xin trải nghiệm miễn phí &amp; Tiệc sự kiện ngoài trời</b><div class="qsub">Khi có TikToker/Reviewer nhắn xin tặng 1 đêm phòng/lều đổi clip review, hoặc khách hỏi tổ chức tiệc sinh nhật/cầu hôn 25–30 người tại bãi thì AI trả lời sao?</div></td>
+          <td class="col-a">
+            <div>AI cảm ơn lịch sự, hỏi thông tin kênh (link TikTok/FB + lượng follow + kịch bản đề xuất) hoặc quy mô tiệc rồi chuyển toàn bộ về Zalo anh Công tự quyết.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q70</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Luật an toàn khi AI tự đăng bài Facebook công khai (Ẩn món đồ rừng)</b><div class="qsub">Trong Menu có mục Đặc Sản Đồ Rừng (Rắn, Baba, Dúi, Cuốc-Sê) — Facebook quét rất gắt nội dung liên quan động vật hoang dã dễ làm bóp tương tác hoặc khóa Fanpage. Anh đồng ý bật luật bảo vệ này không?</div></td>
+          <td class="col-a">
+            <div>ĐỒNG Ý 100%: Bài đăng Facebook công khai &amp; Website chỉ quảng bá Săn mây, Cắm trại 0đ, Lều, Phòng view kính, Nướng BBQ, Lẩu, Gà đồi; tuyệt đối KHÔNG viết tên rắn/dúi/baba/cuốc lên bài Facebook công khai.</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="">
+          <td class="col-code"><b>Q71</b><div class="ch-tag">Chọn: A</div><span class="pill p-same">Theo gợi ý</span></td>
+          <td class="col-q"><b>Giọng điệu &amp; Phong cách xưng hô của Trợ lý AI Sky-View</b><div class="qsub">Anh Công muốn Trợ lý AI nhắn tin với khách theo phong cách nào để đúng chất nhất với Sky-View — Thiên Đường Mây?</div></td>
+          <td class="col-a">
+            <div>Thân thiện, nhiệt tình, gần gũi đúng chất dân camping &amp; miền cao (xưng &#x27;em / anh chị&#x27;, dùng &#x27;dạ / ạ&#x27; gọn gàng, ngắn ý dễ đọc).</div>
+            
+          </td>
+        </tr>
+        <tr class="qrow" data-tags="flag note diff">
+          <td class="col-code"><b>Q72</b><div class="ch-tag">Chọn: C</div><span class="pill p-flag">Cần anh Công chốt</span></td>
+          <td class="col-q"><b>Lựa chọn Phong cách Website trong 10 bản Demo &amp; Điểm muốn chỉnh sửa</b><div class="qsub">Sau khi xem qua 10 bản Website Demo đa phong cách bên anh Thiện gửi kèm, anh Công ưng ý nhất mẫu nào (từ Mẫu 01 đến Mẫu 10) để hoàn thiện bản chạy thật?</div></td>
+          <td class="col-a">
+            <div>Nhờ bên anh Thiện tư vấn mẫu tối ưu chuyển đổi cao nhất cho tệp khách Camping + Homestay.</div>
+            <div class="nv-note"><b>Ghi chú nhân viên:</b> Cập nhật lại menu mới (menu hiện tại đã thay đổi)</div>
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <h3>Kết quả duyệt chốt của Anh Công — Sky-View</h3>
+    <p style="margin:0 0 8px;font-size:13px;color:#5a6b61;">Đã tự động sao chép! Anh Công mở Zalo bấm <b>Dán (Paste)</b> gửi lại là xong ạ:</p>
+    <textarea id="out-ta" readonly></textarea>
+    <div class="mact">
+      <button class="zalo" onclick="reCopy()">📋 Sao chép lại</button>
+      <button onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SKEY = "sky_view_boss_confirm_v1";
+const CODES = ['Q09', 'Q15', 'Q32', 'Q26', 'Q65', 'Q39', 'Q48', 'Q07', 'Q03', 'Q02', 'Q72'];
+
+function loadSt() { try { return JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch { return {}; } }
+function saveBoss(code) {
+  const st = loadSt();
+  const rad = document.querySelector('input[name="b_' + code + '"]:checked');
+  const inp = document.getElementById('inp_' + code);
+  st[code] = { opt: rad ? rad.value : "", note: inp ? inp.value.trim() : "" };
+  try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch {}
+}
+function initBoss() {
+  const st = loadSt();
+  CODES.forEach(c => {
+    if (!st[c]) return;
+    if (st[c].opt) {
+      const r = Array.from(document.querySelectorAll('input[name="b_' + c + '"]')).find(x => x.value === st[c].opt);
+      if (r) r.checked = true;
+    }
+    if (st[c].note) {
+      const inp = document.getElementById('inp_' + c);
+      if (inp) inp.value = st[c].note;
+    }
+  });
+}
+function copyBossResult() {
+  const st = loadSt();
+  const lines = ["=== ANH CÔNG DUYỆT CHỐT SKY-VIEW CAMPING & HOMESTAY ==="];
+  CODES.forEach(c => {
+    const v = st[c] || {};
+    const parts = [v.opt, v.note].filter(Boolean);
+    lines.push(c + ": " + (parts.length ? parts.join(" | ") : "(Giữ như nhân viên đã điền)"));
+  });
+  const txt = lines.join("\n");
+  document.getElementById("out-ta").value = txt;
+  document.getElementById("modal").classList.add("open");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("Đã copy kết quả duyệt! Dán gửi Zalo ngay.")).catch(reCopy);
+  } else reCopy();
+}
+function reCopy() {
+  const ta = document.getElementById("out-ta");
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); showToast("Đã sao chép!"); } catch {}
+}
+function closeModal() { document.getElementById("modal").classList.remove("open"); }
+function showToast(m) {
+  const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block";
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2400);
+}
+function filterRows(mode, btn) {
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".tsec").forEach(sec => {
+    let visible = 0;
+    sec.querySelectorAll(".qrow").forEach(row => {
+      const tags = (row.dataset.tags || "").split(" ");
+      const show = mode === "all" || tags.includes(mode);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    sec.style.display = visible > 0 ? "" : "none";
+  });
+}
+initBoss();
+</script>
+</body>
+</html>
